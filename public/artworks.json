@@ -675,6 +675,39 @@
     }
   },
   {
+    "src": "/images/newimg.jpeg",
+    "metadata": {
+      "title": {
+        "en": "sea (edit this later)",
+        "he": "ים"
+      },
+      "technique": {
+        "en": "No technique",
+        "he": "אין טכניקה"
+      },
+      "en": "",
+      "he": "",
+      "localizedDescription": {
+        "en": "",
+        "he": ""
+      },
+      "description": "",
+      "localizedTags": {
+        "en": [],
+        "he": []
+      },
+      "tags": [],
+      "year": "2026",
+      "width": "123",
+      "height": "123",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-23T16:39:34.514Z",
+      "updatedAt": "2026-12-23T16:39:34.514Z"
+    }
+  },
+  {
     "src": "/images/nov 24 - Copy.jpg",
     "metadata": {
       "title": {
