@@ -1,0 +1,57 @@
+body {
+  --paper: var(--background);
+  --ink: var(--foreground);
+  --ochre: #806039;
+  --hairline: #dcd9cf;
+  --gutter: clamp(22px, 3.5vw, 84px);
+  --header-height: 82px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), var(--font-hebrew), Georgia, serif;
+}
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  min-height: var(--header-height);
+  padding: 0 var(--gutter);
+  display: flex;
+  gap: 2vw;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+.signature {font-size:clamp(26px,2vw,36px);font-weight:500;letter-spacing:-.04em;line-height:1.2}
+.siteHeader nav {display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.05vw,44px);font-size:clamp(15px,1.15vw,19px)}
+.siteHeader nav a {position:relative;padding:7px 0}
+.siteHeader nav a[aria-current],.siteHeader a:hover,.siteHeader button:hover {color:var(--ochre)}
+.siteHeader nav a::after {content:'';position:absolute;inset:auto 0 0;border-bottom:1px solid var(--ochre);transform:scaleX(0);transition:transform .18s}
+.siteHeader nav a[aria-current]::after,.siteHeader nav a:hover::after {transform:scaleX(1)}
+.locale {display:flex;align-items:center;gap:7px;cursor:pointer;font-size:15px}
+.innerPage {width:min(100%,1580px);margin:auto;padding:clamp(18px,3vw,55px) var(--gutter);min-height:calc(100dvh - var(--header-height));display:flex;flex-direction:column}
+.innerPage>div {margin-block:auto}
+.innerPage>section>.sticky {top:var(--header-height);background:var(--paper)}
+.innerPage h1,.innerPage h2 {font-family:var(--font-body),var(--font-hebrew),serif!important}
+@media(max-width:1150px){
+  body {--header-height:103px}
+  .siteHeader {display:grid;grid-template-columns:1fr auto;gap:0;padding-block:10px}
+  .siteHeader nav {grid-column:1/-1;grid-row:2;justify-content:space-between;flex-wrap:wrap;gap:0 14px}
+  .siteHeader nav a {padding:5px 0}
+  .signature {font-size:25px}
+  .innerPage .max-w-100 {max-width:min(40vw,400px)}
+}
+@media(max-width:767px){
+  body {--header-height:119px;--gutter:4vw}
+  .siteHeader nav {justify-content:center;font-size:14px;column-gap:4vw;line-height:1.5}
+  .siteHeader nav a {padding:4px 0}
+  .siteHeader {padding-block:10px 7px;row-gap:6px}
+  .signature {font-size:23px}
+  .innerPage .max-w-100 {max-width:min(100%,400px);margin-top:18px}
+  .innerPage .text-3xl {font-size:clamp(17px,4.9vw,24px)}
+  .innerPage h1.text-2xl {font-size:18px!important;line-height:1.55}
+  .innerPage>section>.sticky {position:static}
+}
+@media(max-width:380px){.siteHeader nav {font-size:13px;column-gap:3vw}}
+@media(max-height:500px){.siteHeader{position:relative}.innerPage>section>.sticky{top:0}}

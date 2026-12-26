@@ -1,43 +1,84 @@
 'use client'
 
-import { createContext } from "vm"
-import { ImagePreview } from "../../../utils/ImagePreview"
-import { STRINGS } from "../../../utils/STRINGS"
-import { useContext } from "react"
+import { useContext } from 'react'
+import Link from 'next/link'
+import { ImagePreview } from '../../../utils/ImagePreview'
+import './about.css'
 
-const about = {
-    "he": <> <p>עבודתי מתחילה בדיו ובציפורן. אני מקווקוות עד שנוצרת רשת צפופה של קוים על הבד.
-</p><br></br><p>
-התהליך לוקח לעיתים שבועות, עד שאני מרגישה שהשלד נבנה. אחר כך, אני עוברת לצבעי שמן. לעיתים השמן מדולל ושקוף, כך שאפשר לראות דרכו את הקווקווים, ולעיתים הוא מכסה אותם לגמרי. גם בעבודות שבהן לא רואים את שכבת הדיו, היא קיימת שם מתחת לעור הצבע.
-</p><br></br><p>
-צבעי השמן הם העור והגידים שנקרמים על גבי סבך הקווקווים. ואז, אני "חופרת" בתוך הצבע, מעבה אותו ומנסה לדייק בצבעוניות שלו. ככל שהצבע מגיע לחומריות עשירה יותר, כך אני מרגישה שהנשמה נכנסת לגוף הציור.
-</p><br></br><p>
-מעניינים אותי מצבי מציאות מינוריים, שוליים ולעיתים גם אבסורדיים, ואני מנסה להאיר אותם ולצקת לתוכם משמעות, לעורר תקווה והתרוממות רוח. עבודותיי משקפות את המצב הפרטי והכלל אנושי בעולם של זרות, ניכור ובדידות ומנסות ליצור קירבה, אהבה ונרטיב בעולם חסר פשר, וסדר בעולם של כאוס. כשזה מצליח העולם הופך לבית.</p></>,
-    "en": <><p> My work begins with ink and pen. I cross-hatch until a dense web of lines forms on the canvas.
-</p><br></br><p>
-The process sometimes takes weeks, until I feel that the skeleton has been built. After that, I move on to oil paints. At times the oil is thinned and transparent, allowing the cross-hatching to show through, and at times it completely covers it. Even in works where the ink layer cannot be seen, it still lives beneath the skin of the paint.
-</p><br></br><p>
-The oil colors are the flesh and sinews woven over the tangle of lines. Then, I “dig” into the paint, thicken it, and try to refine its coloration. The richer the material quality of the paint becomes, the more I feel that the soul enters the body of the painting.
-</p><br></br><p>
-I am drawn to minor, marginal, and sometimes absurd states of reality, and I try to illuminate them and infuse them with meaning, to spark hope and uplift the spirit. My works reflect both the private and the universal human condition in a world of estrangement, alienation, and loneliness, while striving to create closeness, love, and a narrative in a world without meaning, and order in a world of chaos. When it succeeds, the world becomes a home.</p></>
+function Biography({ he }) {
+  return he ? <>
+    <p className="artistLead">
+      ב<Link href="/#work-1">״רחל ולאה״</Link> שתי נשים מביטות זו בזו. יד אחת נחה על לחי, אחרת על כתף. ב<Link href="/#work-3">״שערים״</Link> קהל שלם מקיף כתם של אור. הכמיהה לקרבה נוכחת בציורים של ליזה זברסקי ליטבק גם במחווה הקטנה שבין שתיים וגם בתנועה של המון.
+    </p>
+    <p>
+      זברסקי ליטבק היא ציירת, סופרת ומורה לאמנות. היא נולדה בקייב ב־1980 ועלתה לישראל עם משפחתה ב־1990. היא בוגרת המחלקה לתקשורת חזותית במנשר לאמנות בתל אביב.
+    </p>
+    <p>
+      זברסקי ליטבק מציירת מתוך הדמיון. בציוריה נפגשים אנשים ובעלי חיים בנופים שנעים בין המוכר לזר. בעבודותיה על נייר היא משלבת דיו וצבעי מים. על בד היא בונה רשת של קווי דיו ומניחה עליה שכבות של צבעי שמן. בשנים האחרונות הצטרף גם הפחם.
+    </p>
+    <p>
+      על הציורים לנובלה הגרפית <Link href="/books">״להעיר את שומר המגדלור״</Link> (2015) זכתה בפרס יורי שטרן לאמנות פלסטית לשנת 2016. ב־2019 ראה אור ספר הילדים שלה ״הכוכב של מורו״.
+    </p>
+    <p>
+      בין תערוכות היחיד שלה ״פתוח סגור פתוח״ בגלריה טובה אוסמן בתל אביב (2016), ״צבעי המילים״ בברלין (2018) ו<a href="https://artistshouse.org.il/exhibition/הדרך-לאן/">״הדרך לאן?״</a> בבית האמנים בתל אביב (2025), באוצרות אינה ארואטי.
+    </p>
+  </> : <>
+    <p className="artistLead">
+      In <Link href="/#work-1">Rachel and Leah</Link>, two women look at each other. One hand rests on a cheek, another on a shoulder. In <Link href="/#work-3">Gates</Link>, a crowd gathers around a patch of light. A longing for closeness runs through Liza Zabarsky Litvak’s paintings, from a small gesture between two people to the movement of a crowd.
+    </p>
+    <p>
+      Zabarsky Litvak is a painter, writer and art teacher. Born in Kyiv in 1980, she moved to Israel with her family in 1990. She graduated in visual communication from the Minshar School of Art in Tel Aviv.
+    </p>
+    <p>
+      Zabarsky Litvak paints from imagination. People and animals meet in landscapes that hover between the familiar and the strange. On paper, she combines ink and watercolour. On canvas, she lays oil paint over a web of ink lines. In recent years, she has begun working with charcoal as well.
+    </p>
+    <p>
+      Her paintings for the graphic novella <Link href="/books">Awaken the Lighthouse Guardian</Link> (2015) earned her the 2016 Yuri Stern Prize for Visual Arts. Her children’s book <em>Morrow’s Star</em> appeared in 2019.
+    </p>
+    <p>
+      Her solo exhibitions include <em>Open Closed Open</em> at Tova Osman Gallery in Tel Aviv (2016), <em>The Colours of Words</em> in Berlin (2018) and <a href="https://artistshouse.org.il/exhibition/הדרך-לאן/">Where Does the Road Lead?</a> at the Artists’ House in Tel Aviv (2025), curated by Ina Aroeti.
+    </p>
+  </>
 }
 
-export default function Page() {
-    const context = useContext(ImagePreview)
+function ArtistStatement({ he }) {
+  return he ? <>
+    <p>עבודתי מתחילה בדיו ובציפורן. אני מקווקוות עד שנוצרת רשת צפופה של קווים על הבד.</p>
+    <p>התהליך לוקח לעיתים שבועות, עד שאני מרגישה שהשלד נבנה. אחר כך אני עוברת לצבעי שמן. לעיתים השמן מדולל ושקוף, כך שאפשר לראות דרכו את הקווקווים, ולעיתים הוא מכסה אותם לגמרי. גם בעבודות שבהן לא רואים את שכבת הדיו, היא קיימת שם מתחת לעור הצבע.</p>
+    <p>צבעי השמן הם העור והגידים שנקרמים על גבי סבך הקווקווים. ואז אני ״חופרת״ בתוך הצבע, מעבה אותו ומנסה לדייק בצבעוניות שלו. ככל שהצבע מגיע לחומריות עשירה יותר, כך אני מרגישה שהנשמה נכנסת לגוף הציור.</p>
+    <p>מעניינים אותי מצבי מציאות מינוריים, שוליים ולעיתים גם אבסורדיים, ואני מנסה להאיר אותם ולצקת לתוכם משמעות, לעורר תקווה והתרוממות רוח. עבודותיי משקפות את המצב הפרטי והכלל־אנושי בעולם של זרות, ניכור ובדידות ומנסות ליצור קרבה, אהבה ונרטיב בעולם חסר פשר, וסדר בעולם של כאוס.</p>
+    <p className="artistClosing">כשזה מצליח, העולם הופך לבית.</p>
+  </> : <>
+    <p>My work begins with pen and ink. I cross-hatch until a dense web of lines forms on the canvas.</p>
+    <p>It can take weeks before I feel that the skeleton is in place. Then I turn to oils. Sometimes I thin the paint so that the cross-hatching shows through. At other times the paint covers it completely. Even in works where the ink layer cannot be seen, it still lives beneath the skin of the paint.</p>
+    <p>The oils are the flesh and sinews that form over the tangle of lines. Then I “dig” into the paint, thickening it, trying to get the colour just right. The richer the texture of the paint becomes, the more I feel the soul entering the body of the painting.</p>
+    <p>I’m drawn to small moments at the edges of everyday life, some of them absurd. I try to bring them to light, to give them meaning and to stir a sense of hope and elation. My paintings reflect both my own experience and our shared human condition in a world of estrangement, alienation and loneliness. In them I try to create closeness, love and a story in a world that makes little sense, and order in a world of chaos.</p>
+    <p className="artistClosing">When it works, the world becomes a home.</p>
+  </>
+}
 
-    return <div className=" h-full mx-auto items-center flex md:flex-row flex-col md:pt-0 pt-10">
-        <div className="flex-1 md:mr-12">
-        <h1 className="text-zinc-900 text-2xl mb-4 font-bold" dir="auto" style={{ fontFamily: "var(--font-heading) var(--font-hebrew)"}}>{STRINGS.titles.about[context.language]}</h1>
-        <h1 className="text-zinc-900 text-2xl mb-4" dir="auto" style={{ fontFamily: "var(--font-heading) var(--font-hebrew)", fontSize: 22}}>
-            {
-                about[context.language]
-            }
-        </h1>
-        </div>
-        <div className="flex-none flex flex-col max-w-100">
-            <img className="max-h-full" src="/pfp.jpg"/>
-        </div>
+export default function About() {
+  const { language } = useContext(ImagePreview)
+  const he = language === 'he'
+  const name = he ? 'ליזה זברסקי ליטבק' : 'Liza Zabarsky Litvak'
+  return <article className="artistPage" dir={he ? 'rtl' : 'ltr'}>
+    <div className="artistIntro">
+      <div className="artistName">
+        <span>{he ? 'על האומנית' : 'About the artist'}</span>
+        <h1>{name}</h1>
+      </div>
+      <img className="artistPortrait" src="/liza-zabarsky.png" width="1235" height="1495"
+        alt={(he ? 'דיוקן של ' : 'Portrait of ') + name} />
+      <div className="artistBio"><Biography he={he}/></div>
     </div>
-    
-
+    <section className="artistStatement">
+      <h2>{he ? 'במילים שלי' : 'In my own words'}</h2>
+      <div><ArtistStatement he={he}/></div>
+    </section>
+    <nav className="artistLinks" aria-label={he ? 'המשך באתר' : 'Explore'}>
+      <Link href="/oil">{he ? 'לציורי השמן ←' : 'Oil paintings →'}</Link>
+      <Link href="/mixed">{he ? 'לטכניקה מעורבת ←' : 'Mixed technique →'}</Link>
+      <Link href="/contact">{he ? 'צור קשר ←' : 'Contact →'}</Link>
+    </nav>
+  </article>
 }

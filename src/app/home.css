@@ -1,0 +1,78 @@
+.portfolio {padding:0 var(--gutter);max-width:2300px;margin:auto}
+.showcase {
+  --breath:clamp(16px, 3dvh, 42px);
+  --picture:calc(100dvh - var(--header-height) - 2 * var(--breath));
+  display:grid;
+  grid-template-columns:clamp(370px,32vw,530px) minmax(0,1fr);
+  gap:clamp(20px,3.4vw,86px);
+  align-items:center;
+  padding-block:var(--breath);
+  min-height:calc(100dvh - var(--header-height));
+}
+.folio {min-width:0}
+.canvas {cursor:zoom-in;display:flex;align-items:center;justify-content:center;width:100%;height:max(465px,var(--picture))}
+.canvas img {object-fit:contain;width:100%;height:100%;display:block}
+.workInfo p,.workActions,.collectionName,.paging,.portfolio footer,.artistNote p {font-family:Arial,sans-serif}
+.collectionName {font-size:15px;color:var(--ochre);display:flex;align-items:center;gap:13px;margin-bottom:clamp(9px,2vh,26px)}
+.collectionName:before {content:"";height:1px;width:34px;background:#a78a64}
+.workInfo h1 {font-family:var(--font-heading),var(--font-hebrew),serif;font-size:clamp(42px,3.9vw,78px);letter-spacing:-.032em;line-height:1.16;margin-bottom:14px;font-weight:400;text-wrap:balance}
+.workInfo h1.longTitle {font-size:clamp(33px,3vw,55px)}
+.workInfo p {color:#51534e;line-height:1.55;font-size:clamp(16px,1.22vw,20px)}
+.workActions,.paging,.portfolio footer {display:flex;justify-content:space-between;align-items:center;gap:10px}
+.workActions {margin:clamp(14px,2.6vh,36px) 0 clamp(21px,4vh,52px);font-size:clamp(16px,1.1vw,20px)}
+.workActions a,.workActions button,.paging button {display:inline-flex;align-items:center;gap:9px;cursor:pointer;padding:6px 0}
+.workActions a {border-bottom:1px solid currentColor}
+.workActions button {font-size:.95em}
+.portfolio a:hover,.portfolio button:hover {color:var(--ochre)}
+.miniatures {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1vh,13px) clamp(6px,0.75vw,15px)}
+.miniatures button {padding:4px;border:1px solid transparent;height:clamp(78px,min(13.5vh,8.4vw),146px);cursor:pointer}
+.miniatures button[aria-pressed=true] {border-color:var(--ochre)}
+.miniatures button:hover {background:#ede9df}
+.miniatures img {width:100%;height:100%;object-fit:contain}
+.paging {border-top:1px solid var(--hairline);margin-top:clamp(12px,2.2vh,32px);padding-top:10px;font-size:16px}
+.paging span {font-size:14px;color:var(--ochre);font-variant-numeric:tabular-nums}
+.artistNote {border-block:1px solid var(--hairline);padding:6vh 0 8vh;display:grid;grid-template-columns:1fr 2fr;gap:5vw}
+.artistNote h2 {font:normal clamp(26px,2.2vw,39px) var(--font-body),var(--font-hebrew),serif}
+.artistNote blockquote {max-width:34em;font-size:clamp(23px,2vw,36px);line-height:1.5;margin-bottom:16px}
+.artistNote p {font-size:17px;line-height:1.75;max-width:46em;color:#51534e}
+.portfolio footer {flex-wrap:wrap;font-size:15px;padding:24px 0}
+body:has(.blackRoom[open]) {overflow:hidden}
+.blackRoom,.blackRoom::backdrop {background:#000}
+.blackRoom {position:fixed;inset:0;margin:0;padding:0;border:0;color:white;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+.zoomArea {position:absolute;inset:0;direction:ltr;overflow:auto;overscroll-behavior:contain}
+.zoomArea img {width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.zoomArea img.magnified {height:auto;width:auto;min-width:160%;min-height:160%;max-width:none;cursor:zoom-out}
+.blackRoom button {display:grid;place-items:center;position:absolute;top:calc(50% - 23px);background:#1119;color:#fff;cursor:pointer;width:46px;height:46px;border-radius:50%;transition:opacity .3s}
+.blackRoom .exitRoom {top:14px;right:14px}
+.toLeft {left:14px}
+.toRight {right:14px}
+.blackRoom.quiet button:not(:hover):not(:focus-visible) {opacity:0}
+.blackRoom button:hover {background:#000d;color:white}
+@media(min-width:768px) and (max-width:1050px){
+ .showcase {grid-template-columns:clamp(285px,35vw,348px) minmax(0,1fr);gap:20px}
+ .miniatures {gap:5px}
+ .miniatures button {height:clamp(74px,10vw,100px);padding:3px}
+ .workActions {font-size:15px}
+}
+@media(min-width:768px) and (max-height:750px) {
+ .workActions {margin:10px 0 14px}
+ .collectionName,.workInfo h1 {margin-bottom:7px}
+ .workInfo h1 {font-size:38px}
+ .workInfo h1.longTitle {font-size:30px}
+ .paging {margin-top:9px;padding-top:5px}
+ .miniatures button {height:clamp(65px,12.5vh,94px)}
+}
+@media(max-width:767px) {
+ .showcase {display:flex;flex-direction:column;gap:20px;padding-block:16px 28px;min-height:0}
+ .canvas {order:-1;height:clamp(260px, min(55svh,102vw),630px)}
+ .folio {width:100%;display:flex;flex-direction:column}
+ .workInfo h1 {font-size:36px;margin-bottom:8px}
+ .workInfo h1.longTitle {font-size:31px}
+ .collectionName {margin-bottom:6px;font-size:14px}
+ .workActions {margin:10px 0 18px}
+ .miniatures {gap:6px}
+ .miniatures button {height:clamp(76px,23vw,145px);padding:3px}
+ .artistNote {display:flex;flex-direction:column;padding:28px 0}
+ .portfolio footer {font-size:14px}
+}
+@media(max-width:380px){.workActions {font-size:14px}}

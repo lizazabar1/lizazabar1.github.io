@@ -1,22 +1,20 @@
 'use client'
 
-import ReactCountryFlag from "react-country-flag";
+import "./navigation.css";
 import localFont from "next/font/local";
 import "../app/globals.css";
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
 import { useContext, useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, X, Menu } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Globe } from "lucide-react";
 import { formats } from "../../utils/formats";
-import Image from "next/image";
+
 import { STRINGS } from "../../utils/STRINGS";
 import { ImagePreview } from "../../utils/ImagePreview";
 import { useSelection, SelectionButton } from "./selection";
 import { classify } from "../../utils/curation.mjs";
-import Head from "next/head";
 
-const LANGUAGES = ['en', 'he']
-const FLAGS = { 'en': '🇬🇧', 'he': '' }
+
 const playfair = localFont({
   src: "../fonts/playfairdisplay.woff2",
   variable: "--font-heading",
@@ -35,87 +33,27 @@ const notoSerifHebrew = localFont({
   weight: "400 700",
 });
 
-function LanguageSwitch() {
-  const context = useContext(ImagePreview)
+const routes = ['home', 'oil', 'mixed', 'books', 'additional', 'about', 'contact'];
 
-  const otherLanguage = LANGUAGES[(LANGUAGES.findIndex((v) => v === context.language) + 1) % LANGUAGES.length]
-
-  return <h1
-    className={`hover:text-neutral-500 transition-colors duration-150 text-zinc-900 text-1xl font-thin`}
-    style={{ fontFamily: "var(--font-heading) var(--font-hebrew)" }}
-    onClick={() => context.setLanguage(otherLanguage)}
-  >
-    <ReactCountryFlag className="me-2" countryCode={STRINGS.misc.cc[context.language]} svg style={{ width: "1em", height: "1em" }} />
-    <u>{STRINGS.misc.lang[context.language]}</u>
-    /
-    <span className="text-neutral-500">{STRINGS.misc.lang[otherLanguage]}</span>
-
-  </h1>
-}
-
-function Sidenav() {
-
-  const language = useContext(ImagePreview).language;
+function SiteHeader() {
+  const {language,setLanguage} = useContext(ImagePreview);
   const pathname = usePathname();
-
-  function Navbutton({ title, link }) {
-    return <Link
-      href={link}
-      className={`hover:text-neutral-500 transition-colors duration-150 text-zinc-900 text-2xl font-thin ${lora.variable} ` + (pathname === link ? "underline decoration-slate-500" : "")}
-      style={{ fontFamily: "var(--font-heading) var(--font-hebrew)", textShadow: "2px 2px 2px rgba(0, 0, 0, 0.2)" }}
-    >
-      {title}
-    </Link>
-  }
-
-  return (<div className="flex flex-col" dir={language === "he" ? "rtl" : "ltr"}>
-    <h1
-      style={{ fontFamily: "var(--font-body) var(--font-hebrew)" }}
-      className="text-3xl text-shadow-black text-zinc-900 font-semibold md:block hidden">
-      Liza Zabarsky<br></br>
-      ליזה זברסקי
-
-    </h1>
-
-    <div className="h-8 md:block hidden" ></div>
-
-    <div className="flex-col flex">
-      <Navbutton title={STRINGS.titles.home[language]} link="/"></Navbutton>
-      <Navbutton title={STRINGS.titles.oil[language]} link="/oil"></Navbutton>
-      <Navbutton title={STRINGS.titles.mixed[language]} link="/mixed"></Navbutton>
-      <Navbutton title={STRINGS.titles.additional[language]} link="/additional"></Navbutton>
-      {/* <div className="h-4"></div> */}
-      <Navbutton title={STRINGS.titles.books[language]} link="/books"></Navbutton>
-      <div className="h-4"></div>
-      <Navbutton title={STRINGS.titles.about[language]} link="/about"></Navbutton>
-      <Navbutton title={STRINGS.titles.contact[language]} link="/contact"></Navbutton>
-    </div>
-
-    <div className="h-8">
-
-    </div>
-
-    <LanguageSwitch></LanguageSwitch>
-
-  </div>)
-}
-
-function MobileNav({ openNav }) {
-  return <div className="flex flex-row ">
-    <h1
-      style={{ fontFamily: "var(--font-body)" }}
-      className="text-3xl text-shadow-black text-zinc-900 font-semibold">
-      Liza Zabarsky
-    </h1>
-    <div className="flex-1"></div>
-
-    <button
-      onClick={openNav}
-      className="flex-none flex items-center justify-center"
-    >
-      <Menu size={36} color="#222222" />
+  const he = language === 'he';
+  const labels = he ? {oil:'ציורי השמן',about:'על האומנית',contact:'צור קשר'} : {about:'About the artist'};
+  return <header className="siteHeader" dir={he?'rtl':'ltr'}>
+    <Link href="/" className="signature">{he?'ליזה זברסקי':'Liza Zabarsky'}</Link>
+    <nav aria-label={he?'תפריט ראשי':'Main navigation'}>
+      {routes.map(key=>{
+        const url = key==='home' ? '/' : '/'+key;
+        return <Link key={key} href={url} aria-current={pathname===url?'page':undefined}>
+          {labels[key] || STRINGS.titles[key][language]}
+        </Link>
+      })}
+    </nav>
+    <button type="button" className="locale" onClick={()=>setLanguage(he?'en':'he')}>
+      <Globe size={16} strokeWidth={1.5}/>{he?'English':'עברית'}
     </button>
-  </div>
+  </header>
 }
 
 export default function RootLayout({ children }) {
@@ -123,14 +61,14 @@ export default function RootLayout({ children }) {
   const [artworks, setArtworks] = useState([])
   const [previewOpen, setPreviewOpen] = useState(false)
   const [previewIndex, setPreviewIndex] = useState(0)
-  const [sidenavOpen, setSidenavOpen] = useState(false)
   const pathname = usePathname();
 
   const [language, setLanguage] = useState("en");
 
   useEffect(() => {
     const stored = localStorage.getItem("userLocale");
-    if (stored) setLanguage(stored);
+    if (stored === 'he' || stored === 'en') setLanguage(stored);
+    else if (location.hostname === '127.0.0.1' || navigator.language.startsWith('he')) setLanguage('he');
   }, []);
 
   useEffect(() => {
@@ -150,7 +88,7 @@ export default function RootLayout({ children }) {
     setPreviewOpen(false)
   }
 
-  useEffect(() => { setSidenavOpen(false) }, [pathname, previewOpen])
+  useEffect(() => { setPreviewOpen(false) }, [pathname])
 
   return (
     <ImagePreview.Provider value={{
@@ -168,46 +106,11 @@ export default function RootLayout({ children }) {
         <body
           className={`${playfair.variable} ${lora.variable} ${notoSerifHebrew.variable} antialiased max-h-full bg-neutral-50 text-neutral-900`}
         >
-          <Head>
-            <meta property="og:title" content="Liza Zabarsky" />
-            <meta property="og:description" content="Liza Zabarasky" />
-            <meta property="og:image" content="https://lizabar.art/banner.jpg" />
-            <meta property="og:url" content="https://lizabar.art" />
-            <meta property="og:type" content="website" />
-            <link rel="icon" href="/favicon.ico"/>
-
-          </Head>
-          <main className="h-screen flex-1 flex flex-col w-full max-h-fullcenter bg-neutral-50" dir={language === "he" ? "rtl" : "ltr"}>
-            <div className="flex flex-1 gap-6 p-6 w-fill  overflow-y-hidden">
-              <div className="flex-none md:block hidden">
-                <Sidenav setLanguage={setLanguage} />
-              </div>
-
-
-              <div
-                className={`absolute top-17 left-0 h-full w-64 bg-neutral-100 z-50 
-              transform transition-transform duration-300 ease-in-out p-5
-              md:hidden
-              ${sidenavOpen ? "translate-x-0" : "-translate-x-full"}`}
-              >
-                <Sidenav setLanguage={setLanguage} />
-              </div>
-
-
-
-              <div className="w-0.5 max-h-full bg-zinc-400 md:block hidden" />
-
-
-              <div className="flex-1 justify-items-stretch grow-1 items-stretch flex-col flex max-h-full md:pl-[10%] md:pr-[10%] pr-0 pl-0 scroll-auto overflow-y-auto" dir="ltr">
-                <div className="md:hidden block">
-                  <MobileNav openNav={() => setSidenavOpen(!sidenavOpen)}></MobileNav>
-                </div>
-                {children}
-              </div>
-            </div>
-
+          <SiteHeader/>
+          <main className={pathname==='/'?'homePage':'innerPage'} dir="ltr">
+            {children}
             {previewOpen &&
-              <div className="fixed inset-0 h-dvh w-screen z-20 pointer-events-none" dir="ltr">
+              <div className="fixed inset-0 h-dvh w-screen z-50 pointer-events-none" dir="ltr">
                 <div className="absolute h-screen w-screen -z-5 bg-black/90 pointer-events-auto" dir="ltr" onClick={close}></div>
                 <div className="flex-1 flex-col max-h-screen z-10">
                 <div className="flex items-center flex-none">
