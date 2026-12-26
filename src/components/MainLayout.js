@@ -1,11 +1,12 @@
 'use client'
 
 import "./navigation.css";
+import "./viewer.css";
 import localFont from "next/font/local";
 import "../app/globals.css";
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X, Globe } from "lucide-react";
 import { formats } from "../../utils/formats";
 
@@ -54,6 +55,62 @@ function SiteHeader() {
       <Globe size={16} strokeWidth={1.5}/>{he?'English':'עברית'}
     </button>
   </header>
+}
+
+function ArtworkViewer({art, multiple, prev, next, close}) {
+  const {language, selection} = useContext(ImagePreview)
+  const he = language === 'he'
+  const panel = useRef(null)
+  const [imageOnly, setImageOnly] = useState(false)
+  const metadata = art.metadata && classify(art, selection.curation).metadata
+  const title = formats.title(metadata, language)
+  const details = formats.details(metadata, language)
+  const toggleLabel = imageOnly
+    ? (he ? 'הצגת פרטים' : 'Show details')
+    : (he ? 'הצגת הציור בלבד' : 'View image only')
+
+  useEffect(() => {
+    const dialog = panel.current
+    dialog.showModal()
+    return () => dialog.close()
+  }, [])
+
+  function navigate(event) {
+    if (!multiple || event.altKey || event.ctrlKey || event.metaKey) return
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      if (event.key === 'ArrowLeft') prev()
+      else next()
+    }
+  }
+
+  return <dialog ref={panel} className="artViewer" dir="ltr"
+    aria-label={title || (he ? 'תצוגה מוגדלת' : 'Image preview')}
+    onCancel={close} onKeyDown={navigate}>
+    <div className="viewerStage">
+      <button type="button" className="viewerImage" aria-label={toggleLabel}
+        onClick={() => setImageOnly(value => !value)}>
+        <img key={art.src} src={art.src} alt={title} draggable={false} />
+      </button>
+      {!imageOnly && <>
+        <button type="button" className="viewerControl viewerClose" onClick={close}
+          aria-label={he ? 'סגירה' : 'Close'}><X size={26}/></button>
+        {multiple && <>
+          <button type="button" className="viewerControl viewerPrev" onClick={prev}
+            aria-label={he ? 'הקודם' : 'Previous'}><ChevronLeft size={32}/></button>
+          <button type="button" className="viewerControl viewerNext" onClick={next}
+            aria-label={he ? 'הבא' : 'Next'}><ChevronRight size={32}/></button>
+        </>}
+      </>}
+    </div>
+    {!imageOnly && <>
+      {(title || details) && <div className="viewerCaption" dir={he ? 'rtl' : 'ltr'} aria-live="polite">
+        {title && <strong>{title}</strong>}
+        {details && <span>{details}</span>}
+      </div>}
+      <SelectionButton art={art} large/>
+    </>}
+  </dialog>
 }
 
 export default function RootLayout({ children }) {
@@ -109,56 +166,8 @@ export default function RootLayout({ children }) {
           <SiteHeader/>
           <main className={pathname==='/'?'homePage':'innerPage'} dir="ltr">
             {children}
-            {previewOpen &&
-              <div className="fixed inset-0 h-dvh w-screen z-50 pointer-events-none" dir="ltr">
-                <div className="absolute h-screen w-screen -z-5 bg-black/90 pointer-events-auto" dir="ltr" onClick={close}></div>
-                <div className="flex-1 flex-col max-h-screen z-10">
-                <div className="flex items-center flex-none">
-                  <SelectionButton art={artworks[previewIndex]} large/>
-                  <button
-                    onClick={close}
-                    aria-label={language==='he'?'סגירה':'Close'}
-                    className=" pointer-events-auto flex-none flex items-center justify-center ml-auto z-20"
-                  >
-                    <X size={36} color="#DDDDDD" />
-                  </button>
-                </div>
-                <div className="flex grow-1 items-center w-full gap-5 pt-0">
-
-                  <button
-                    onClick={prev}
-                    className=" pointer-events-auto  absolute -translate-y-1/2 md:translate-y-0 top-1/2 md:static flex-none flex items-center justify-center z-20"
-                  >
-                    <ChevronLeft size={36} color="#DDDDDD" />
-                  </button>
-
-                  <div className="scale-96 md:scale-100 -translate-y-1/2 md:translate-y-0 top-[56%] md:static md:flex-1 md:justify-center md:text-center md:flex-col md:gap-4.5">
-                    <img
-                      src={artworks[previewIndex].src}
-                      alt={artworks[previewIndex].metadata?.title[language] || ""}
-                      style={selection.editing ? {maxHeight:'calc(100dvh - 230px)'} : undefined}
-                      className="pointer-events-auto grow-0 w-screen max-h-[calc(100dvh-154px)] object-contain left-0 right-0 md:w-auto md:mx-auto md:max-w-[calc(100vw-120px)] shadow-lg shadow-black/70"
-                    />
-                    {artworks[previewIndex].metadata && <>
-                      <h1 className=" left-0 right-0 md:mt-1 mt-5 text-center md:translate-0 bottom-10 md:text-2xl text-neutral-50" style={{ textShadow: "0px 2px 4px rgba(255,255,255,0.5)", "fontSize": "1.2rem", fontWeight: 700 }}>
-                        {formats.title(artworks[previewIndex].metadata, language)}
-                      </h1>
-                      <h1 dir="auto" className=" left-0 right-0  text-center md:translate-0 bottom-30 md:text-2xl text-neutral-50" style={{ textShadow: "0px 2px 4px rgba(255,255,255,0.5)", "fontSize": "1.2rem" }}>
-                        {formats.details(classify(artworks[previewIndex],selection.curation).metadata, language)}
-                      </h1>
-                    </>
-                    }
-                  </div>
-                  <button
-                    onClick={next}
-                    className=" pointer-events-auto absolute -translate-y-1/2 md:translate-y-0 top-1/2 md:static right-0 flex-none flex items-center justify-center z-20"
-                  >
-                    <ChevronRight size={36} color="#DDDDDD" />
-                  </button>
-</div>
-                </div>
-              </div>
-            }
+            {previewOpen && <ArtworkViewer art={artworks[previewIndex]}
+              multiple={artworks.length > 1} prev={prev} next={next} close={close}/>}
           </main>
         </body>
       </html>
