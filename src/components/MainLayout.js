@@ -2,12 +2,13 @@
 
 import "./navigation.css";
 import "./viewer.css";
+import FullscreenArtwork from "./FullscreenArtwork";
 import localFont from "next/font/local";
 import "../app/globals.css";
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
 import { useContext, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, X, Globe } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Globe, Maximize } from "lucide-react";
 import { formats } from "../../utils/formats";
 
 import { STRINGS } from "../../utils/STRINGS";
@@ -61,6 +62,7 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
   const {language, selection} = useContext(ImagePreview)
   const he = language === 'he'
   const panel = useRef(null)
+  const fullscreen = useRef(null)
   const [imageOnly, setImageOnly] = useState(false)
   const metadata = art.metadata && classify(art, selection.curation).metadata
   const title = formats.title(metadata, language)
@@ -84,23 +86,27 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
     }
   }
 
-  return <dialog ref={panel} className="artViewer" dir="ltr"
+  return <>
+  <dialog ref={panel} className="artViewer" dir="ltr"
     aria-label={title || (he ? 'תצוגה מוגדלת' : 'Image preview')}
     onCancel={close} onKeyDown={navigate}>
+    {!imageOnly && <div className="viewerToolbar">
+      <button type="button" className="viewerFull" onClick={() => fullscreen.current.open()}>
+        <Maximize size={17}/>{he ? 'מסך מלא' : 'Full screen'}
+      </button>
+      <button type="button" className="viewerClose" onClick={close}
+        aria-label={he ? 'סגירה' : 'Close'}><X size={24}/></button>
+    </div>}
     <div className="viewerStage">
       <button type="button" className="viewerImage" aria-label={toggleLabel}
         onClick={() => setImageOnly(value => !value)}>
         <img key={art.src} src={art.src} alt={title} draggable={false} />
       </button>
-      {!imageOnly && <>
-        <button type="button" className="viewerControl viewerClose" onClick={close}
-          aria-label={he ? 'סגירה' : 'Close'}><X size={26}/></button>
-        {multiple && <>
-          <button type="button" className="viewerControl viewerPrev" onClick={prev}
-            aria-label={he ? 'הקודם' : 'Previous'}><ChevronLeft size={32}/></button>
-          <button type="button" className="viewerControl viewerNext" onClick={next}
-            aria-label={he ? 'הבא' : 'Next'}><ChevronRight size={32}/></button>
-        </>}
+      {!imageOnly && multiple && <>
+        <button type="button" className="viewerControl viewerPrev" onClick={prev}
+          aria-label={he ? 'הקודם' : 'Previous'}><ChevronLeft size={32}/></button>
+        <button type="button" className="viewerControl viewerNext" onClick={next}
+          aria-label={he ? 'הבא' : 'Next'}><ChevronRight size={32}/></button>
       </>}
     </div>
     {!imageOnly && <>
@@ -111,6 +117,9 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
       <SelectionButton art={art} large/>
     </>}
   </dialog>
+  <FullscreenArtwork ref={fullscreen} src={art.src} title={title} he={he}
+    left={multiple ? prev : null} right={multiple ? next : null}/>
+  </>
 }
 
 export default function RootLayout({ children }) {

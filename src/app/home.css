@@ -36,18 +36,6 @@
 .artistNote blockquote {max-width:34em;font-size:clamp(23px,2vw,36px);line-height:1.5;margin-bottom:16px}
 .artistNote p {font-size:17px;line-height:1.75;max-width:46em;color:#51534e}
 .portfolio footer {flex-wrap:wrap;font-size:15px;padding:24px 0}
-body:has(.blackRoom[open]) {overflow:hidden}
-.blackRoom,.blackRoom::backdrop {background:#000}
-.blackRoom {position:fixed;inset:0;margin:0;padding:0;border:0;color:white;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
-.zoomArea {position:absolute;inset:0;direction:ltr;overflow:auto;overscroll-behavior:contain}
-.zoomArea img {width:100%;height:100%;object-fit:contain;cursor:zoom-in}
-.zoomArea img.magnified {height:auto;width:auto;min-width:160%;min-height:160%;max-width:none;cursor:zoom-out}
-.blackRoom button {display:grid;place-items:center;position:absolute;top:calc(50% - 23px);background:#1119;color:#fff;cursor:pointer;width:46px;height:46px;border-radius:50%;transition:opacity .3s}
-.blackRoom .exitRoom {top:14px;right:14px}
-.toLeft {left:14px}
-.toRight {right:14px}
-.blackRoom.quiet button:not(:hover):not(:focus-visible) {opacity:0}
-.blackRoom button:hover {background:#000d;color:white}
 @media(min-width:768px) and (max-width:1050px){
  .showcase {grid-template-columns:clamp(285px,35vw,348px) minmax(0,1fr);gap:20px}
  .miniatures {gap:5px}

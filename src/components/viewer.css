@@ -44,9 +44,31 @@ html:has(.artViewer[open]), body:has(.artViewer[open]) {
 }
 .viewerControl:hover, .viewerControl:focus-visible {background: #222}
 .viewerPrev {left: max(8px, env(safe-area-inset-left))}
-.viewerNext, .viewerClose {right: max(8px, env(safe-area-inset-right))}
-.viewerClose {top: max(8px, env(safe-area-inset-top)); transform: none}
+.viewerNext {right: max(8px, env(safe-area-inset-right))}
+.artViewer {--bar-size: 40px}
+.viewerToolbar {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: env(safe-area-inset-top, 0px) max(6px, env(safe-area-inset-right)) 0 max(6px, env(safe-area-inset-left));
+}
+.viewerToolbar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: var(--bar-size);
+  min-width: 44px;
+  padding-inline: 10px;
+  color: #eee;
+  font: 15px Arial, sans-serif;
+  cursor: pointer;
+}
+.viewerToolbar button:hover, .viewerToolbar button:focus-visible {background: #222; color: white}
 .viewerCaption {
+  min-height: var(--bar-size);
+  align-content: center;
   flex: none;
   display: flex;
   flex-wrap: wrap;
@@ -56,7 +78,7 @@ html:has(.artViewer[open]), body:has(.artViewer[open]) {
   text-align: center;
   font-size: clamp(15px, 1.15vw, 19px);
   line-height: 1.35;
-  padding: 8px 12px max(9px, env(safe-area-inset-bottom));
+  padding: 5px 12px max(5px, env(safe-area-inset-bottom));
 }
 .viewerCaption strong {font-weight: 600}
 .viewerCaption span {color: #d6d6d6}
@@ -64,3 +86,16 @@ html:has(.artViewer[open]), body:has(.artViewer[open]) {
   .viewerCaption {font-size: 14px; padding-top: 5px; gap: 2px 10px}
   .viewerControl {width: 42px; height: 42px}
 }
+
+body:has(.blackRoom[open]) {overflow:hidden}
+.blackRoom,.blackRoom::backdrop {background:#000}
+.blackRoom {position:fixed;inset:0;margin:0;padding:0;border:0;color:white;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+.zoomArea {position:absolute;inset:0;direction:ltr;overflow:auto;overscroll-behavior:contain}
+.zoomArea img {width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.zoomArea img.magnified {height:auto;width:auto;min-width:160%;min-height:160%;max-width:none;cursor:zoom-out}
+.blackRoom button {display:grid;place-items:center;position:absolute;top:calc(50% - 23px);background:#1119;color:#fff;cursor:pointer;width:46px;height:46px;border-radius:50%;transition:opacity .3s}
+.blackRoom .exitRoom {top:14px;right:14px}
+.toLeft {left:14px}
+.toRight {right:14px}
+.blackRoom.quiet button:not(:hover):not(:focus-visible) {opacity:0}
+.blackRoom button:hover {background:#000d;color:white}

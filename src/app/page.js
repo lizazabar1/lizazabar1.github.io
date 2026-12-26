@@ -1,12 +1,13 @@
 'use client'
 
 import {useContext, useEffect, useRef, useState} from 'react'
-import {ArrowLeft, ArrowRight, Maximize, X, ChevronLeft, ChevronRight} from 'lucide-react'
+import {ArrowLeft, ArrowRight, Maximize} from 'lucide-react'
 import Link from 'next/link'
 import {ImagePreview} from '../../utils/ImagePreview'
 import {formats} from '../../utils/formats'
 import {classify} from '../../utils/curation.mjs'
 import Socials from '../components/socials'
+import FullscreenArtwork from '../components/FullscreenArtwork'
 import './home.css'
 
 const featured = ['rachel-leah','icon','gates','stones'].map(name=>'/images/'+name+'.jpg')
@@ -26,11 +27,7 @@ function Showcase({works,language}) {
     const n = Number(location.hash.match(/^#work-([0-9]+)$/)?.[1])
     return n>0 && n<=works.length ? n-1 : 0
   })
-  const [zoom,setZoom] = useState(false)
-  const [quiet,setQuiet] = useState(false)
-  const dialog = useRef(null)
-  const timer = useRef(null)
-  const native = useRef(false)
+  const fullscreen = useRef(null)
   const choice = index % works.length
   const work = works[choice]
   const m = work.metadata
@@ -40,46 +37,12 @@ function Showcase({works,language}) {
   const back = he?<ArrowRight size={19}/>:<ArrowLeft size={19}/>
   const forward = he?<ArrowLeft size={19}/>:<ArrowRight size={19}/>
   const full = tr('מסך מלא','Full screen')
-  const wake = () => {
-    clearTimeout(timer.current)
-    setQuiet(false)
-    timer.current = setTimeout(()=>setQuiet(true),2600)
-  }
+  const open = () => fullscreen.current.open()
   const go = n => {
     const target = (n+works.length)%works.length
     setIndex(target)
     window.history.replaceState(null,'','#work-'+(target+1))
-    setZoom(false)
-    if(dialog.current?.open) wake()
   }
-  function open() {
-    dialog.current.showModal()
-    wake()
-    const root=document.documentElement
-    if(document.fullscreenEnabled && !document.fullscreenElement){
-      root.requestFullscreen?.().catch(()=>{}) // The dialog also fills browsers without native fullscreen.
-    }
-  }
-  function closed() {
-    clearTimeout(timer.current)
-    setZoom(false)
-    if(native.current && document.fullscreenElement) document.exitFullscreen().catch(()=>{})
-    native.current=false
-  }
-  useEffect(()=>{
-    const panel=dialog.current
-    const changed=()=>{
-      if(!panel.open) return
-      if(document.fullscreenElement) native.current=true
-      else if(native.current) panel.close()
-    }
-    document.addEventListener('fullscreenchange',changed)
-    return ()=>{
-      document.removeEventListener('fullscreenchange',changed)
-      clearTimeout(timer.current)
-      if(native.current && document.fullscreenElement) document.exitFullscreen().catch(()=>{})
-    }
-  },[])
   useEffect(()=>{
     const keys=e=>{
       if(e.altKey || e.ctrlKey || e.metaKey) return
@@ -87,7 +50,6 @@ function Showcase({works,language}) {
         e.preventDefault()
         go(choice+((e.key==='ArrowLeft')===he?1:-1))
       }
-      if(e.key==='Escape' && dialog.current.open) dialog.current.close()
     }
     window.addEventListener('keydown',keys)
     return ()=>window.removeEventListener('keydown',keys)
@@ -122,21 +84,8 @@ function Showcase({works,language}) {
     <button className="canvas" type="button" onClick={open} aria-label={full+' — '+title}>
       <img src={work.src} alt={title} fetchPriority="high"/>
     </button>
-    <dialog className={'blackRoom'+(quiet?' quiet':'')} ref={dialog} aria-label={title}
-      onClose={closed} onPointerMove={wake} onPointerDown={wake} onKeyDown={wake}>
-      <div className="zoomArea" key={work.src}>
-        <img className={zoom?'magnified':''} alt={title} src={work.src} onClick={e=>{
-          const img=e.currentTarget
-          const rect=img.getBoundingClientRect()
-          const x=(e.clientX-rect.left)/rect.width, y=(e.clientY-rect.top)/rect.height
-          setZoom(!zoom)
-          if(!zoom) requestAnimationFrame(()=>img.parentElement?.scrollTo(x*img.width-innerWidth/2,y*img.height-innerHeight/2))
-        }}/>
-      </div>
-      <button type="button" className="exitRoom" aria-label={tr('סגירה','Close')} onClick={()=>dialog.current.close()}><X/></button>
-      <button type="button" className="toLeft" aria-label={he?next:prev} onClick={()=>go(choice+(he?1:-1))}><ChevronLeft/></button>
-      <button type="button" className="toRight" aria-label={he?prev:next} onClick={()=>go(choice+(he?-1:1))}><ChevronRight/></button>
-    </dialog>
+    <FullscreenArtwork ref={fullscreen} src={work.src} title={title} he={he} leftIsNext={he}
+      left={()=>go(choice+(he?1:-1))} right={()=>go(choice+(he?-1:1))}/>
   </div>
 }
 
