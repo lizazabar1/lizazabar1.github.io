@@ -31,7 +31,7 @@
   letter-spacing: -.035em;
   font-weight: 400;
 }
-.artistPortrait {grid-area: 1 / 2 / 3 / 3; width: 100%; height: auto; display: block}
+.artistPortrait {grid-area: 1 / 2 / 3 / 3; width: 100%; height: auto; display: block; filter: contrast(115%)}
 .artistBio {grid-area: 2 / 1; color: #41433d}
 .artistPage p + p {margin-block-start: 1em}
 .artistPage .artistLead {
