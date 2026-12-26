@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+    "build": "next build && node scripts/publish-catalog.mjs",
     "start": "next start",
     "lint": "eslint",
     "export": "next export",
-    "deploy": "next build && gh-pages -d out --nojekyll"
+    "deploy": "npm run build && gh-pages -d dist --nojekyll"
   },
   "dependencies": {
     "keen-slider": "^6.8.6",

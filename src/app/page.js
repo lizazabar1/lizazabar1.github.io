@@ -3,6 +3,7 @@
 
 
 import { filterByCategory } from "../../utils/filter"
+import { classify } from "../../utils/curation.mjs"
 import { formats } from "../../utils/formats"
 import { useState, useEffect, useContext } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -56,6 +57,9 @@ function Slideshow({ artworks }) {
               {art.metadata?.title && (
                 <div className="text-center text-zinc-900 py-2">
                   {formats.outer(art.metadata, context.language)}
+                  {art.metadata.sold && <span className="block text-sm text-zinc-600">
+                    {formats.ownership(art.metadata,context.language)}
+                  </span>}
                 </div>
               )}
             </div>
@@ -75,6 +79,7 @@ function Slideshow({ artworks }) {
 
 export default function GalleryPage() {
   const [artworks, setArtworks] = useState([]);
+  const {selection} = useContext(ImagePreview);
 
   useEffect(() => {
     fetch("/artworks.json")
@@ -88,7 +93,8 @@ export default function GalleryPage() {
     <div className=" flex flex-col justify-between flex-1 items-stretch">
       <div></div>
         <div className="flex flex-row items-stretch ">
-        <Slideshow artworks={artworks} /></div>
+        {selection.ready && <Slideshow key={selection.curation.removed.join('|')}
+          artworks={artworks.filter(a=>!selection.curation.removed.includes(a.src)).map(a=>classify(a,selection.curation))} />}</div>
 
         <div className="flex gap-4 items-center justify-center text-lg">
           <Socials></Socials>

@@ -1,7 +1,7 @@
 'use client'
 
 import ReactCountryFlag from "react-country-flag";
-import { Playfair_Display, Lora, Noto_Serif_Hebrew } from "next/font/google";
+import localFont from "next/font/local";
 import "../app/globals.css";
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
@@ -11,26 +11,28 @@ import { formats } from "../../utils/formats";
 import Image from "next/image";
 import { STRINGS } from "../../utils/STRINGS";
 import { ImagePreview } from "../../utils/ImagePreview";
+import { useSelection, SelectionButton } from "./selection";
+import { classify } from "../../utils/curation.mjs";
 import Head from "next/head";
 
 const LANGUAGES = ['en', 'he']
 const FLAGS = { 'en': '🇬🇧', 'he': '' }
-const playfair = Playfair_Display({
+const playfair = localFont({
+  src: "../fonts/playfairdisplay.woff2",
   variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["400", "700"], // regular + bold for flexibility
+  weight: "400 700",
 });
 
-const lora = Lora({
+const lora = localFont({
+  src: "../fonts/lora.woff2",
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500"], // slightly softer than normal
+  weight: "400 500",
 });
 
-const notoSerifHebrew = Noto_Serif_Hebrew({
+const notoSerifHebrew = localFont({
+  src: "../fonts/notoserifhebrew.woff2",
   variable: "--font-hebrew",
-  subsets: ["hebrew"], // 👈 must include Hebrew
-  weight: ["400", "700"], // regular + bold
+  weight: "400 700",
 });
 
 function LanguageSwitch() {
@@ -81,6 +83,7 @@ function Sidenav() {
       <Navbutton title={STRINGS.titles.home[language]} link="/"></Navbutton>
       <Navbutton title={STRINGS.titles.oil[language]} link="/oil"></Navbutton>
       <Navbutton title={STRINGS.titles.mixed[language]} link="/mixed"></Navbutton>
+      <Navbutton title={STRINGS.titles.additional[language]} link="/additional"></Navbutton>
       {/* <div className="h-4"></div> */}
       <Navbutton title={STRINGS.titles.books[language]} link="/books"></Navbutton>
       <div className="h-4"></div>
@@ -116,6 +119,7 @@ function MobileNav({ openNav }) {
 }
 
 export default function RootLayout({ children }) {
+  const selection = useSelection()
   const [artworks, setArtworks] = useState([])
   const [previewOpen, setPreviewOpen] = useState(false)
   const [previewIndex, setPreviewIndex] = useState(0)
@@ -156,6 +160,7 @@ export default function RootLayout({ children }) {
         setPreviewIndex(index)
       },
       isOpen: previewOpen,
+      selection,
       language: language,
       setLanguage: setLanguage
     }}>
@@ -202,12 +207,14 @@ export default function RootLayout({ children }) {
             </div>
 
             {previewOpen &&
-              <div className="absolute h-screen w-screen z-20 pointer-events-none" dir="ltr">
+              <div className="fixed inset-0 h-dvh w-screen z-20 pointer-events-none" dir="ltr">
                 <div className="absolute h-screen w-screen -z-5 bg-black/90 pointer-events-auto" dir="ltr" onClick={close}></div>
-                <div className=" flex-1 flex-col max-h-screen z-10 ">
-                <div className="flex-none ">
+                <div className="flex-1 flex-col max-h-screen z-10">
+                <div className="flex items-center flex-none">
+                  <SelectionButton art={artworks[previewIndex]} large/>
                   <button
                     onClick={close}
+                    aria-label={language==='he'?'סגירה':'Close'}
                     className=" pointer-events-auto flex-none flex items-center justify-center ml-auto z-20"
                   >
                     <X size={36} color="#DDDDDD" />
@@ -222,18 +229,19 @@ export default function RootLayout({ children }) {
                     <ChevronLeft size={36} color="#DDDDDD" />
                   </button>
 
-                  <div className="scale-96 md:scale-100 -translate-y-1/2 md:translate-y-0 top-1/2 absolute md:static md:flex-1 md:justify-center md:text-center md:flex-col md:gap-4.5">
+                  <div className="scale-96 md:scale-100 -translate-y-1/2 md:translate-y-0 top-[56%] md:static md:flex-1 md:justify-center md:text-center md:flex-col md:gap-4.5">
                     <img
                       src={artworks[previewIndex].src}
                       alt={artworks[previewIndex].metadata?.title[language] || ""}
-                      className=" pointer-events-auto grow-0 w-screen left-0 right-0 md:w-auto md:mx-auto md:max-h-[80vh] md:max-w-[90vw] md:object-contain shadow-lg shadow-black/70"
+                      style={selection.editing ? {maxHeight:'calc(100dvh - 230px)'} : undefined}
+                      className="pointer-events-auto grow-0 w-screen max-h-[calc(100dvh-154px)] object-contain left-0 right-0 md:w-auto md:mx-auto md:max-w-[calc(100vw-120px)] shadow-lg shadow-black/70"
                     />
                     {artworks[previewIndex].metadata && <>
                       <h1 className=" left-0 right-0 md:mt-1 mt-5 text-center md:translate-0 bottom-10 md:text-2xl text-neutral-50" style={{ textShadow: "0px 2px 4px rgba(255,255,255,0.5)", "fontSize": "1.2rem", fontWeight: 700 }}>
                         {formats.title(artworks[previewIndex].metadata, language)}
                       </h1>
                       <h1 dir="auto" className=" left-0 right-0  text-center md:translate-0 bottom-30 md:text-2xl text-neutral-50" style={{ textShadow: "0px 2px 4px rgba(255,255,255,0.5)", "fontSize": "1.2rem" }}>
-                        {formats.details(artworks[previewIndex].metadata, language)}
+                        {formats.details(classify(artworks[previewIndex],selection.curation).metadata, language)}
                       </h1>
                     </>
                     }

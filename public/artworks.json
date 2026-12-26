@@ -328,7 +328,9 @@
       "width": "38",
       "categories": [
         "Mixed technique"
-      ]
+      ],
+      "series": "lighthouse",
+      "sequence": 46
     }
   },
   {
@@ -351,7 +353,9 @@
       "technique": {
         "en": "watercolour and ink on paper",
         "he": "צבעי מים ודיו על נייר"
-      }
+      },
+      "series": "lighthouse",
+      "sequence": 31
     }
   },
   {
@@ -374,7 +378,9 @@
       },
       "year": "2014",
       "height": "41",
-      "width": "55"
+      "width": "55",
+      "series": "lighthouse",
+      "sequence": 9
     }
   },
   {
@@ -397,7 +403,9 @@
       },
       "year": "2012",
       "height": "45",
-      "width": "65"
+      "width": "65",
+      "series": "lighthouse",
+      "sequence": 13
     }
   },
   {
@@ -420,7 +428,9 @@
       },
       "year": "2013",
       "height": "56",
-      "width": "43"
+      "width": "43",
+      "series": "lighthouse",
+      "sequence": 4
     }
   },
   {
@@ -443,7 +453,9 @@
       "technique": {
         "en": "mixed technique on paper",
         "he": "טכניקה מעורבת על נייר"
-      }
+      },
+      "series": "lighthouse",
+      "sequence": 29
     }
   },
   {
@@ -466,7 +478,9 @@
       },
       "year": "2014",
       "height": "50",
-      "width": "48"
+      "width": "48",
+      "series": "lighthouse",
+      "sequence": 34
     }
   },
   {
@@ -489,7 +503,9 @@
       },
       "height": "50",
       "width": "38",
-      "year": "2015"
+      "year": "2015",
+      "series": "lighthouse",
+      "sequence": 47
     }
   },
   {
@@ -535,7 +551,9 @@
       "technique": {
         "en": "watercolour and ink on paper",
         "he": "צבעי מים ודיו על נייר"
-      }
+      },
+      "series": "lighthouse",
+      "sequence": 5
     }
   },
   {
@@ -558,7 +576,9 @@
       },
       "categories": [
         "Mixed technique"
-      ]
+      ],
+      "series": "lighthouse",
+      "sequence": 20
     }
   },
   {
@@ -749,7 +769,9 @@
       },
       "year": "2012",
       "width": "34",
-      "height": "55"
+      "height": "55",
+      "series": "lighthouse",
+      "sequence": 27
     }
   },
   {
@@ -775,7 +797,3353 @@
         "Mixed technique"
       ],
       "he": "מגדלור",
-      "en": "lighthouse"
+      "en": "lighthouse",
+      "series": "lighthouse",
+      "sequence": 1,
+      "sold": true
+    }
+  },
+  {
+    "src": "/images/rachel-leah.jpg",
+    "metadata": {
+      "title": {
+        "he": "רחל ולאה",
+        "en": "Rachel and Leah"
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "2026",
+      "width": "70",
+      "height": "70",
+      "technique": {
+        "he": "פחם וצבעי שמן על בד",
+        "en": "Charcoal and oil on canvas"
+      },
+      "categories": [
+        "Oil"
+      ],
+      "he": "",
+      "en": "",
+      "pixelWidth": 1755,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/stones.jpg",
+    "metadata": {
+      "title": {
+        "he": "אבנים",
+        "en": "Stones"
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "2026",
+      "width": "100",
+      "height": "70",
+      "technique": {
+        "he": "פחם, דיו בציפורן וצבעי שמן על בד",
+        "en": "Charcoal, pen and ink, and oil on canvas"
+      },
+      "categories": [
+        "Oil"
+      ],
+      "he": "",
+      "en": "",
+      "pixelWidth": 1760,
+      "pixelHeight": 1227
+    }
+  },
+  {
+    "src": "/images/icon.jpg",
+    "metadata": {
+      "title": {
+        "he": "איקונה",
+        "en": "Icon"
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "2025",
+      "width": "70",
+      "height": "110",
+      "technique": {
+        "he": "פחם, דיו בציפורן וצבעי שמן על בד",
+        "en": "Charcoal, pen and ink, and oil on canvas"
+      },
+      "categories": [
+        "Oil"
+      ],
+      "he": "",
+      "en": "",
+      "pixelWidth": 1112,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/gates.jpg",
+    "metadata": {
+      "title": {
+        "he": "שערים",
+        "en": "Gates"
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "2025",
+      "width": "100",
+      "height": "90",
+      "technique": {
+        "he": "פחם וצבעי שמן על בד",
+        "en": "Charcoal and oil on canvas"
+      },
+      "categories": [
+        "Oil"
+      ],
+      "he": "",
+      "en": "",
+      "pixelWidth": 1760,
+      "pixelHeight": 1582
+    }
+  },
+  {
+    "src": "/images/oils-001.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O001",
+      "pixelWidth": 1760,
+      "pixelHeight": 1541
+    }
+  },
+  {
+    "src": "/images/oils-002.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O002",
+      "pixelWidth": 1333,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-003.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O003",
+      "pixelWidth": 1466,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-004.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O004",
+      "pixelWidth": 1491,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-005.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O005",
+      "pixelWidth": 1760,
+      "pixelHeight": 1502
+    }
+  },
+  {
+    "src": "/images/oils-006.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O006",
+      "pixelWidth": 1760,
+      "pixelHeight": 1336
+    }
+  },
+  {
+    "src": "/images/oils-007.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O007",
+      "pixelWidth": 1523,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-008.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O008",
+      "pixelWidth": 1511,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-009.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O009",
+      "pixelWidth": 1760,
+      "pixelHeight": 1327
+    }
+  },
+  {
+    "src": "/images/oils-010.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O010",
+      "pixelWidth": 1458,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-011.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O011",
+      "pixelWidth": 1760,
+      "pixelHeight": 1329
+    }
+  },
+  {
+    "src": "/images/oils-012.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O012",
+      "pixelWidth": 1760,
+      "pixelHeight": 1323
+    }
+  },
+  {
+    "src": "/images/oils-013.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O013",
+      "pixelWidth": 1412,
+      "pixelHeight": 1654
+    }
+  },
+  {
+    "src": "/images/oils-014.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O014",
+      "pixelWidth": 1760,
+      "pixelHeight": 1530
+    }
+  },
+  {
+    "src": "/images/oils-015.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O015",
+      "pixelWidth": 1309,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-016.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O016",
+      "pixelWidth": 1760,
+      "pixelHeight": 1508
+    }
+  },
+  {
+    "src": "/images/oils-017.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O017",
+      "pixelWidth": 1760,
+      "pixelHeight": 1516
+    }
+  },
+  {
+    "src": "/images/oils-018.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O018",
+      "pixelWidth": 1760,
+      "pixelHeight": 1312
+    }
+  },
+  {
+    "src": "/images/oils-019.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O019",
+      "pixelWidth": 1502,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-020.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O020",
+      "pixelWidth": 1401,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-021.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O021",
+      "pixelWidth": 1329,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-022.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O022",
+      "pixelWidth": 1503,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-023.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O023",
+      "pixelWidth": 1760,
+      "pixelHeight": 1534
+    }
+  },
+  {
+    "src": "/images/oils-024.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O024",
+      "pixelWidth": 1498,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-025.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O025",
+      "pixelWidth": 1536,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-026.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O026",
+      "pixelWidth": 1760,
+      "pixelHeight": 1758
+    }
+  },
+  {
+    "src": "/images/oils-027.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O027",
+      "pixelWidth": 1760,
+      "pixelHeight": 1451
+    }
+  },
+  {
+    "src": "/images/oils-028.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O028",
+      "pixelWidth": 1760,
+      "pixelHeight": 1510
+    }
+  },
+  {
+    "src": "/images/oils-029.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O029",
+      "pixelWidth": 1760,
+      "pixelHeight": 1757
+    }
+  },
+  {
+    "src": "/images/oils-030.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O030",
+      "pixelWidth": 1509,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-031.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O031",
+      "pixelWidth": 1505,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-032.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O032",
+      "pixelWidth": 1179,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-033.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O033",
+      "pixelWidth": 1737,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-034.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O034",
+      "pixelWidth": 1760,
+      "pixelHeight": 1404
+    }
+  },
+  {
+    "src": "/images/oils-035.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O035",
+      "pixelWidth": 1760,
+      "pixelHeight": 981
+    }
+  },
+  {
+    "src": "/images/oils-036.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O036",
+      "pixelWidth": 1751,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-037.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O037",
+      "pixelWidth": 1760,
+      "pixelHeight": 1259
+    }
+  },
+  {
+    "src": "/images/oils-038.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O038",
+      "pixelWidth": 1760,
+      "pixelHeight": 1263
+    }
+  },
+  {
+    "src": "/images/oils-039.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O039",
+      "pixelWidth": 1760,
+      "pixelHeight": 1267
+    }
+  },
+  {
+    "src": "/images/oils-040.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O040",
+      "pixelWidth": 1760,
+      "pixelHeight": 1253
+    }
+  },
+  {
+    "src": "/images/oils-041.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O041",
+      "pixelWidth": 1760,
+      "pixelHeight": 1252
+    }
+  },
+  {
+    "src": "/images/oils-042.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O042",
+      "pixelWidth": 1760,
+      "pixelHeight": 1251
+    }
+  },
+  {
+    "src": "/images/oils-043.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "O043",
+      "pixelWidth": 1760,
+      "pixelHeight": 1250
+    }
+  },
+  {
+    "src": "/images/oils-044.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O044",
+      "pixelWidth": 1760,
+      "pixelHeight": 1342
+    }
+  },
+  {
+    "src": "/images/oils-045.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O045",
+      "pixelWidth": 1760,
+      "pixelHeight": 996
+    }
+  },
+  {
+    "src": "/images/oils-046.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O046",
+      "pixelWidth": 1760,
+      "pixelHeight": 1514,
+      "sold": true
+    }
+  },
+  {
+    "src": "/images/oils-047.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O047",
+      "pixelWidth": 1007,
+      "pixelHeight": 1181
+    }
+  },
+  {
+    "src": "/images/oils-048.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O048",
+      "pixelWidth": 1760,
+      "pixelHeight": 1322,
+      "sold": true
+    }
+  },
+  {
+    "src": "/images/oils-050.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O050",
+      "pixelWidth": 1462,
+      "pixelHeight": 1760,
+      "sold": true
+    }
+  },
+  {
+    "src": "/images/oils-051.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O051",
+      "pixelWidth": 1479,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-052.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O052",
+      "pixelWidth": 1510,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-053.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O053",
+      "pixelWidth": 1760,
+      "pixelHeight": 1748
+    }
+  },
+  {
+    "src": "/images/oils-054.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O054",
+      "pixelWidth": 1493,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-055.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O055",
+      "pixelWidth": 1760,
+      "pixelHeight": 1517
+    }
+  },
+  {
+    "src": "/images/oils-056.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O056",
+      "pixelWidth": 1503,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-057.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "reference": "O057",
+      "pixelWidth": 1089,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-058.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "sold": true,
+      "reference": "O058",
+      "pixelWidth": 1760,
+      "pixelHeight": 1309
+    }
+  },
+  {
+    "src": "/images/oils-059.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "collection": "earlier",
+      "sold": true,
+      "reference": "O059",
+      "pixelWidth": 1495,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-060.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "sold": true,
+      "reference": "O060",
+      "pixelWidth": 1518,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-02.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 2,
+      "reference": "L02",
+      "pixelWidth": 1760,
+      "pixelHeight": 1571
+    }
+  },
+  {
+    "src": "/images/lighthouse-03.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 3,
+      "reference": "L03",
+      "pixelWidth": 1760,
+      "pixelHeight": 1337
+    }
+  },
+  {
+    "src": "/images/lighthouse-06.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "sequence": 6,
+      "series": "lighthouse",
+      "sold": true,
+      "reference": "L06",
+      "pixelWidth": 1644,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-08.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 8,
+      "reference": "L08",
+      "pixelWidth": 1273,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-10.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 10,
+      "reference": "L10",
+      "pixelWidth": 1760,
+      "pixelHeight": 1523
+    }
+  },
+  {
+    "src": "/images/lighthouse-11.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 11,
+      "sold": true,
+      "reference": "L11",
+      "pixelWidth": 1760,
+      "pixelHeight": 1238
+    }
+  },
+  {
+    "src": "/images/lighthouse-12.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "sequence": 12,
+      "series": "lighthouse",
+      "reference": "L12",
+      "pixelWidth": 1760,
+      "pixelHeight": 1240
+    }
+  },
+  {
+    "src": "/images/lighthouse-14.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 14,
+      "reference": "L14",
+      "pixelWidth": 1320,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-15.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 15,
+      "reference": "L15",
+      "pixelWidth": 1760,
+      "pixelHeight": 1342
+    }
+  },
+  {
+    "src": "/images/lighthouse-16.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 16,
+      "reference": "L16",
+      "pixelWidth": 1281,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-17.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 17,
+      "reference": "L17",
+      "pixelWidth": 1329,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-18.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 18,
+      "reference": "L18",
+      "pixelWidth": 1760,
+      "pixelHeight": 1498
+    }
+  },
+  {
+    "src": "/images/lighthouse-19.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 19,
+      "reference": "L19",
+      "pixelWidth": 1760,
+      "pixelHeight": 1427
+    }
+  },
+  {
+    "src": "/images/lighthouse-22.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "sequence": 22,
+      "series": "lighthouse",
+      "sold": true,
+      "reference": "L22",
+      "pixelWidth": 1314,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-23.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 23,
+      "reference": "L23",
+      "pixelWidth": 1539,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-24.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 24,
+      "reference": "L24",
+      "pixelWidth": 1760,
+      "pixelHeight": 1154
+    }
+  },
+  {
+    "src": "/images/lighthouse-25.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 25,
+      "reference": "L25",
+      "pixelWidth": 1760,
+      "pixelHeight": 1401
+    }
+  },
+  {
+    "src": "/images/lighthouse-26.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 26,
+      "sold": true,
+      "reference": "L26",
+      "pixelWidth": 1760,
+      "pixelHeight": 1201
+    }
+  },
+  {
+    "src": "/images/lighthouse-28.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "sequence": 28,
+      "series": "lighthouse",
+      "reference": "L28",
+      "pixelWidth": 1760,
+      "pixelHeight": 1402
+    }
+  },
+  {
+    "src": "/images/lighthouse-30.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 30,
+      "reference": "L30",
+      "pixelWidth": 1760,
+      "pixelHeight": 1419
+    }
+  },
+  {
+    "src": "/images/lighthouse-32.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 32,
+      "sold": true,
+      "reference": "L32",
+      "pixelWidth": 1434,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-33.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "sequence": 33,
+      "series": "lighthouse",
+      "reference": "L33",
+      "pixelWidth": 1302,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-35.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 35,
+      "reference": "L35",
+      "pixelWidth": 1760,
+      "pixelHeight": 1279
+    }
+  },
+  {
+    "src": "/images/lighthouse-36.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 36,
+      "reference": "L36",
+      "pixelWidth": 1266,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-37.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 37,
+      "reference": "L37",
+      "pixelWidth": 1760,
+      "pixelHeight": 1377
+    }
+  },
+  {
+    "src": "/images/lighthouse-39.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 39,
+      "sold": true,
+      "reference": "L39",
+      "pixelWidth": 1760,
+      "pixelHeight": 1171
+    }
+  },
+  {
+    "src": "/images/lighthouse-40.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 40,
+      "reference": "L40",
+      "pixelWidth": 1151,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-41.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 41,
+      "reference": "L41",
+      "pixelWidth": 1760,
+      "pixelHeight": 1550
+    }
+  },
+  {
+    "src": "/images/lighthouse-42.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 42,
+      "reference": "L42",
+      "pixelWidth": 1760,
+      "pixelHeight": 1369
+    }
+  },
+  {
+    "src": "/images/lighthouse-43.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 43,
+      "reference": "L43",
+      "pixelWidth": 1760,
+      "pixelHeight": 1348
+    }
+  },
+  {
+    "src": "/images/lighthouse-44.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 44,
+      "reference": "L44",
+      "pixelWidth": 1693,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/lighthouse-45.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 45,
+      "reference": "L45",
+      "pixelWidth": 1760,
+      "pixelHeight": 1237
+    }
+  },
+  {
+    "src": "/images/lighthouse-48.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "sequence": 48,
+      "series": "lighthouse",
+      "reference": "L48",
+      "pixelWidth": 1760,
+      "pixelHeight": 1389
+    }
+  },
+  {
+    "src": "/images/lighthouse-49.jpg",
+    "metadata": {
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "tags": [],
+      "description": "",
+      "createdAt": "2026-12-26T21:06:30.582Z",
+      "updatedAt": "2026-12-26T21:06:30.582Z",
+      "year": "",
+      "width": "",
+      "height": "",
+      "technique": {
+        "en": "Watercolour and ink on paper",
+        "he": "צבעי מים ודיו על נייר"
+      },
+      "categories": [
+        "Mixed technique"
+      ],
+      "he": "",
+      "en": "",
+      "series": "lighthouse",
+      "sequence": 49,
+      "reference": "L49",
+      "pixelWidth": 1760,
+      "pixelHeight": 1418
+    }
+  },
+  {
+    "src": "/images/mixed-001.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "sold": true,
+      "reference": "M001",
+      "pixelWidth": 1222,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/mixed-002.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "sold": true,
+      "reference": "M002",
+      "pixelWidth": 1760,
+      "pixelHeight": 1267
+    }
+  },
+  {
+    "src": "/images/mixed-003.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "sold": true,
+      "reference": "M003",
+      "pixelWidth": 1478,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/mixed-004.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "sold": true,
+      "reference": "M004",
+      "pixelWidth": 1169,
+      "pixelHeight": 979
+    }
+  },
+  {
+    "src": "/images/mixed-005.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M005",
+      "pixelWidth": 1239,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/mixed-006.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M006",
+      "pixelWidth": 1306,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/mixed-008.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M008",
+      "pixelWidth": 1299,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/mixed-009.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M009",
+      "pixelWidth": 1760,
+      "pixelHeight": 1476
+    }
+  },
+  {
+    "src": "/images/mixed-011.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M011",
+      "pixelWidth": 1730,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/mixed-012.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M012",
+      "pixelWidth": 1760,
+      "pixelHeight": 1753
+    }
+  },
+  {
+    "src": "/images/mixed-013.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M013",
+      "pixelWidth": 1760,
+      "pixelHeight": 1525
+    }
+  },
+  {
+    "src": "/images/mixed-014.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M014",
+      "pixelWidth": 1460,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/mixed-015.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M015",
+      "pixelWidth": 1494,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/mixed-016.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M016",
+      "pixelWidth": 1524,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/mixed-017.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M017",
+      "pixelWidth": 1760,
+      "pixelHeight": 1257
+    }
+  },
+  {
+    "src": "/images/mixed-018.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M018",
+      "pixelWidth": 1760,
+      "pixelHeight": 1501
+    }
+  },
+  {
+    "src": "/images/mixed-019.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M019",
+      "pixelWidth": 1760,
+      "pixelHeight": 1256
+    }
+  },
+  {
+    "src": "/images/mixed-020.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Mixed technique"
+      ],
+      "createdAt": "2026-12-26T21:09:11.949Z",
+      "updatedAt": "2026-12-26T21:09:11.949Z",
+      "reference": "M020",
+      "pixelWidth": 1759,
+      "pixelHeight": 1760
+    }
+  },
+  {
+    "src": "/images/oils-061.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "",
+        "he": ""
+      },
+      "width": "60",
+      "height": "60",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-26T21:16:20.289Z",
+      "updatedAt": "2026-12-26T21:16:20.289Z",
+      "reference": "O061",
+      "pixelWidth": 1181,
+      "pixelHeight": 1198
     }
   }
 ]

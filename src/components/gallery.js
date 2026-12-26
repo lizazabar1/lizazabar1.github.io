@@ -3,36 +3,126 @@
 import { useState, useEffect, useContext } from "react";
 import { ImagePreview } from "../../utils/ImagePreview";
 import { formats } from "../../utils/formats";
+import { STRINGS } from "../../utils/STRINGS";
+import original from "../../lib/initial-order.json";
+import { SelectionButton } from "./selection";
+import Link from "next/link";
+import { classify } from "../../utils/curation.mjs";
 
-export default function Gallery({filter}) {
-
-  const [artworks, setArtworks] = useState([]);
-  
-  const context = useContext(ImagePreview)
+export default function Gallery({category, heading, collection}) {
+  const { language, open, selection:s } = useContext(ImagePreview);
+  const additional = heading === 'additional';
+  const [items, setItems] = useState([]);
+  const [error, setError] = useState(false);
+  const [subset, setSubset] = useState(false);
+  const [archive, setArchive] = useState(false);
+  const showRemoved = s.canEdit && s.editing && archive;
+  const hidden = new Set(s.curation.removed);
+  const additionalCount = [...s.selected].filter(src=>!hidden.has(src)).length;
+  const he = language === 'he';
+  const text = key => STRINGS.titles[key][language];
 
   useEffect(() => {
-    fetch("/artworks.json")
+    const readHash = () => setSubset(Boolean(collection) && location.hash === '#' + collection);
+    readHash();
+    window.addEventListener('hashchange', readHash);
+    const controller = new AbortController();
+    fetch('/artworks.json', {signal:controller.signal})
       .then(res => res.json())
-      .then(filter)
-      .then(setArtworks)
-      .catch(console.error);
-  }, []);
+      .then(setItems)
+      .catch(e => { if (e.name !== 'AbortError') setError(true) });
+    return () => {
+      controller.abort();
+      window.removeEventListener('hashchange', readHash);
+    };
+  }, [category, collection, additional]);
 
-    return  <div className="columns-2 md:columns-3 gap-4 md:gap-10">
-    {artworks.map((art, i) => (
-      <div key={i} className="mb-0 break-inside-avoid">
-        <img
-          src={art.src}
-          alt=""
-          className="w-full"
-          onClick={() => context.open(i, artworks)}
-        />
-        {art.metadata?.title[context.language] && (
-          <p className="text-center mt-2 mb-4 text-zinc-900">
-            {formats.outer(art.metadata, context.language)}
-          </p>
-        )}
+  // Keep the original works together above the additions, even after a manifest rebuild.
+  const inGallery = !s.ready ? [] : items.map(a=>classify(a,s.curation)).filter(({src,metadata:m}) => {
+    if (showRemoved) return hidden.has(src);
+    if (hidden.has(src)) return false;
+    if (additional) return s.selected.has(src);
+    if (!m.categories.includes(category)) return false;
+    if (!s.editing && s.selected.has(src)) return false;
+    return !subset || m.series === collection || m.collection === collection;
+  });
+  const available = inGallery.filter(a=>!a.metadata.sold);
+  const visible = s.availableOnly && !showRemoved ? available : inGallery;
+  const first = visible.filter(a => original.includes(a.src))
+    .sort((a,b) => original.indexOf(a.src) - original.indexOf(b.src));
+  const later = visible.filter(a => !original.includes(a.src));
+  const artworks = first.concat(later);
+  const tabs = ['all', collection];
+  return <section className="mt-6 md:mt-0" dir={he?'rtl':'ltr'}>
+    <h1 className="text-zinc-900 text-2xl mb-3">{showRemoved ? (he?'ציורים שהוסרו':'Removed paintings') : text(heading)}</h1>
+    {!showRemoved && <nav className="flex items-center gap-x-5 gap-y-3 mb-5 flex-wrap">
+      {!additional && tabs.map((key,idx) => <a key={key} href={'#'+key}
+        aria-current={subset === Boolean(idx) ? "true" : undefined}
+        onClick={()=>setSubset(Boolean(idx))}
+        className={subset === Boolean(idx) ? 'underline underline-offset-4' : 'text-zinc-600 hover:text-black'}>
+        {text(key)}
+      </a>)}
+      <label className="flex items-center gap-2 cursor-pointer text-base text-zinc-800">
+        <input type="checkbox" className="w-4 h-4 cursor-pointer accent-teal-900"
+          checked={s.availableOnly} onChange={e=>s.setAvailableOnly(e.target.checked)}/>
+        {he?'זמינים לרכישה בלבד':'Available for purchase only'}
+        {s.ready && items.length>0 && <span aria-live="polite" className="text-sm text-zinc-600">({available.length})</span>}
+      </label>
+    </nav>}
+    {s.canEdit && <div className="sticky top-0 z-10 flex flex-wrap items-center gap-x-4 gap-y-1 mb-5 bg-neutral-50 py-2 border-y border-zinc-200 text-sm">
+      <button type="button" aria-pressed={s.editing} disabled={s.saving} onClick={()=>{setArchive(false);s.setEditing(!s.editing)}}
+        className="cursor-pointer rounded px-3 py-2 text-white bg-teal-900">
+        {s.editing ? (he?'סיום סימון':'Finish selecting') : (he?'סימון ציורים':'Select paintings')}
+      </button>
+      <Link href="/additional" onClick={()=>setArchive(false)} className="underline underline-offset-4">{text('additional')} ({additionalCount})</Link>
+      <button type="button" onClick={e=>{
+        s.setEditing(true);setArchive(!showRemoved);
+        e.currentTarget.closest('section')?.scrollIntoView({block:'start'});
+      }} className="cursor-pointer underline underline-offset-4">
+        {showRemoved ? (he?'חזרה לגלריה':'Back to gallery') : (he?'הוסרו מהאתר':'Removed')+' ('+hidden.size+')'}
+      </button>
+      <span role="status" className="text-zinc-600">{s.saving ? (he?'שומר…':'Saving…') :
+        (he?'נשמר במחשב בלבד':'Saved locally')}</span>
+    </div>}
+    {s.failed && <p role="alert">{he?'לא ניתן לעדכן את רשימת הבחירות. נסו שוב.':'Could not update selection. Please retry.'}</p>}
+    {showRemoved && !visible.length && <p>{he?'אין ציורים שהוסרו.':'No removed paintings.'}</p>}
+    {!showRemoved && s.availableOnly && inGallery.length>0 && !visible.length &&
+      <p className="my-6">{he?'אין עבודות זמינות לרכישה בבחירה זו.':'No works are available in this selection.'}{' '}
+        <button className="underline cursor-pointer" onClick={()=>s.setAvailableOnly(false)}>{text('all')}</button>
+      </p>}
+    {additional && !showRemoved && s.ready && items.length>0 && !inGallery.length && !s.failed && <div className="my-8">
+      <p>{he?'עדיין אין ציורים בקטגוריה זו.':'There are no additional paintings yet.'}</p>
+      {s.canEdit && <p className="mt-2">{he?'כדי לבחור עבודות, לחצו על ״סימון ציורים״ ועברו לאחת הגלריות.':'Choose “Select paintings” and open a gallery.'}</p>}
+      <div className="mt-4 flex gap-6 underline underline-offset-4">
+        <Link href="/oil">{text('oil')}</Link><Link href="/mixed">{text('mixed')}</Link>
       </div>
-    ))}
-  </div>
+    </div>}
+    {!showRemoved && subset && collection==='lighthouse' && <p className="mb-7 text-zinc-600">{he
+      ? 'צבעי מים ודיו מתוך הנובלה הגרפית מאת ליזה זברסקי, שראתה אור ב־2015.'
+      : 'Watercolours and ink drawings from Liza Zabarsky’s graphic novella, published in 2015.'}</p>}
+    {error && <p role="alert">{he?'טעינת הציורים נכשלה. נסו לרענן את הדף.':'Could not load the paintings. Please reload.'}</p>}
+    {[first,later].map((group,n) => group.length > 0 && <div key={n} dir="ltr"
+      className="columns-2 md:columns-3 gap-4 md:gap-10">
+      {group.map((art,i) => {
+        const caption = formats.outer(art.metadata, language);
+        const position = i + (n ? first.length : 0);
+        return <div key={art.src} className="w-full mb-5 break-inside-avoid">
+          <button className="block w-full cursor-zoom-in"
+          onClick={() => open(position, artworks.map(a=>items.find(item=>item.src===a.src)))}>
+          <img src={art.src} alt={formats.title(art.metadata,language)}
+            loading={position<6?'eager':'lazy'} width={art.metadata?.pixelWidth}
+            height={art.metadata?.pixelHeight} className="w-full h-auto"/>
+          {caption && <span dir="auto" className="block text-center mt-2 text-zinc-900">{caption}</span>}
+          {art.metadata.sold && <span dir="auto" className="block text-center text-sm mt-1 text-zinc-600">
+            {formats.ownership(art.metadata,language)}
+          </span>}
+          </button>
+          {s.editing && <div dir={he?'rtl':'ltr'} className="text-xs text-center text-zinc-600 mt-1">
+            {art.metadata.categories.includes('Oil') ? text('oil') : text('mixed')}
+          </div>}
+          <SelectionButton art={art}/>
+        </div>
+      })}
+    </div>)}
+  </section>
 }

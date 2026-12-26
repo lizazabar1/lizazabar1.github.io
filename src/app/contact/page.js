@@ -1,13 +1,19 @@
 'use client'
 
-import { useContext } from "react";
+import { useContext, useState, useEffect } from "react";
+import { classify } from "../../../utils/curation.mjs";
+import { formats } from "../../../utils/formats";
 import Socials from "../../components/socials";
 import "../globals.css";
 import { ImagePreview } from "../../../utils/ImagePreview";
 import { STRINGS } from "../../../utils/STRINGS";
 
 export default function Page() {
-    const language = useContext(ImagePreview).language
+    const {language,selection} = useContext(ImagePreview)
+    const [work,setWork] = useState(null);
+    useEffect(()=>{
+        fetch('/artworks.json').then(r=>r.json()).then(list=>setWork(list.find(a=>a.src==='/images/1 lighthouse.jpg'))).catch(()=>setWork(null));
+    },[]);
 
     return <div className={`h-full mx-auto items-center flex md:flex-row flex-col md:pt-0 pt-10`}>
         <div className="flex-1 md:mr-12" >
@@ -31,9 +37,13 @@ export default function Page() {
                 <h1 className="text-zinc-900 mt-3" dir="auto" style={{ "fontSize": "1.3rem", fontFamily: "var(--font-heading) var(--font-hebrew)" }} >*{STRINGS.misc.forSale[language]}</h1>
             </div>
         </div>
-        <div className="flex-none flex flex-col max-w-100">
-            <img className="max-h-full" src="/images/1 lighthouse.jpg" />
-        </div>
+        {selection.ready && work && !selection.curation.removed.includes(work.src) &&
+          <figure className="flex-none flex flex-col max-w-100">
+            <img className="max-h-full" src={work.src} alt={formats.title(work.metadata,language)} />
+            <figcaption className="text-center text-sm text-zinc-600 mt-1">
+              {formats.ownership(classify(work,selection.curation).metadata,language)}
+            </figcaption>
+          </figure>}
     </div>
 
 

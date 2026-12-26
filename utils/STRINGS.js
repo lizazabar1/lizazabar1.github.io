@@ -4,6 +4,11 @@ export const STRINGS = {
     home: { 'en': "Home", 'he': "בית" },
     oil: { 'en': "Oil paintings", 'he': "ציורי שמן" },
     mixed: { 'en': "Mixed technique", 'he': "טכניקה מעורבת" },
+    additional: { en: "Additional paintings", he: "ציורים נוספים" },
+    earlier: { en: "Earlier paintings", he: "עבודות מוקדמות" },
+    all: { en: "All works", he: "כל העבודות" },
+    lighthouse: { en: "Awaken the Lighthouse Guardian", he: "להעיר את שומר המגדלור" },
+    viewSeries: { en: "View the paintings", he: "לציורים מתוך הספר" },
     books: { 'en': "Books", 'he': "ספרים" },
     about: { 'en': "About", 'he': "אודות" },
     contact: { 'en': "Contact", 'he': "פרטי קשר" }

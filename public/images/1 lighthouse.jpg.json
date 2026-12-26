@@ -19,5 +19,8 @@
     "Mixed technique"
   ],
   "he": "מגדלור",
-  "en": "lighthouse"
+  "en": "lighthouse",
+  "series": "lighthouse",
+  "sequence": 1,
+  "sold": true
 }

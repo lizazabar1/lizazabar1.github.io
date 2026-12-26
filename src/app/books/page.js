@@ -1,6 +1,7 @@
 'use client'
 
 import { useContext } from "react";
+import Link from "next/link";
 import Socials from "../../components/socials";
 import "../globals.css";
 import { ImagePreview } from "../../../utils/ImagePreview";
@@ -30,6 +31,7 @@ return <div className="flex-col flex justify-evenly gap-10 flex-1 w-full items-s
                     STRINGS.content.books.lighthouse[context.language]
                    }
                 </h1>
+                <Link href="/mixed#lighthouse" className="underline underline-offset-4" dir="auto">{STRINGS.titles.viewSeries[context.language]}</Link>
                 </div>
                 <div className="flex-none flex flex-col max-w-100">
                     <img className="max-h-full shadow-lg" src="/books/cover1.jpg"/>
