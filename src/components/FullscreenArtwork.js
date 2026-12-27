@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useImperativeHandle, useRef, useState } from 'react'
+import {usePaintingSwipe} from './usePaintingSwipe'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 
 // Reuse the same immersive viewer from the home page and the gallery dialog.
@@ -61,6 +62,8 @@ export default function FullscreenArtwork({ ref, src, title, he, left, right, le
     wake()
   }
 
+  const swipe = usePaintingSwipe(() => move(left), () => move(right), !zoom && !!left && !!right)
+
   function keys(event) {
     event.stopPropagation()
     if (event.altKey || event.ctrlKey || event.metaKey) return
@@ -87,7 +90,7 @@ export default function FullscreenArtwork({ ref, src, title, he, left, right, le
     onPointerMove={wake} onPointerDown={wake} onKeyDown={keys}
     onClose={() => { clearTimeout(timer.current); setZoom(false); leaveNative() }}>
     <div className="zoomArea" key={src}>
-      <img className={zoom ? 'magnified' : ''} alt={title} src={src} onClick={magnify}/>
+      <img {...swipe} className={zoom ? 'magnified' : ''} alt={title} src={src} onClick={magnify}/>
     </div>
     <button type="button" className="exitRoom" aria-label={he ? 'סגירה' : 'Close'}
       onClick={() => dialog.current.close()}><X/></button>

@@ -1,7 +1,9 @@
 'use client'
 
-import {useContext, useEffect, useRef, useState} from 'react'
-import {ArrowLeft, ArrowRight, Maximize} from 'lucide-react'
+import {phoneView, usePaintingSwipe} from '../components/usePaintingSwipe'
+import {useMobileSlideshow} from '../components/useMobileSlideshow'
+import {useCallback, useContext, useEffect, useRef, useState} from 'react'
+import {ArrowLeft, ArrowRight, Maximize, Pause, Play} from 'lucide-react'
 import Link from 'next/link'
 import {ImagePreview} from '../../utils/ImagePreview'
 import {formats} from '../../utils/formats'
@@ -12,6 +14,57 @@ import './home.css'
 
 const featured = ['rachel-leah','icon','gates','stones'].map(name=>'/images/'+name+'.jpg')
 const pad = n => String(n).padStart(2,'0')
+
+// Touchscreens scroll the strip natively. Allow the same gesture with a
+// mouse in the phone preview, without turning a drag into a selection.
+function useStripDrag(setPlaying) {
+  const drag = useRef(null)
+  const dragged = useRef(false)
+  const touchStart = useRef(null)
+  return {
+    // Native scrolling can cancel pointer events before the first move.
+    onTouchStart(e) { touchStart.current = e.touches[0] },
+    onTouchMove(e) {
+      const start = touchStart.current
+      if (!start || e.touches.length !== 1 || !matchMedia(phoneView).matches) return
+      const dx = Math.abs(e.touches[0].clientX - start.clientX)
+      const dy = Math.abs(e.touches[0].clientY - start.clientY)
+      if (dx > 6 && dx > dy) {
+        touchStart.current = null
+        setPlaying(false)
+      }
+    },
+    onPointerDown(e) {
+      dragged.current = false
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !matchMedia(phoneView).matches) return
+      drag.current = {x:e.clientX, scroll:e.currentTarget.scrollLeft, id:e.pointerId}
+    },
+    onPointerMove(e) {
+      const start = drag.current
+      if (!start || e.pointerId !== start.id || !(e.buttons & 1)) return
+      const dx = e.clientX - start.x
+      if (!dragged.current && Math.abs(dx) < 6) return
+      if (!dragged.current) {
+        dragged.current = true
+        setPlaying(false)
+        e.currentTarget.setPointerCapture(e.pointerId)
+      }
+      e.currentTarget.scrollLeft = start.scroll - dx
+    },
+    onPointerUp() { drag.current = null },
+    onPointerCancel() { drag.current = null },
+    onClickCapture(e) {
+      if (dragged.current && e.detail) {
+        e.preventDefault()
+        e.stopPropagation()
+        dragged.current = false
+      }
+    },
+    onDragStart(e) {
+      if (matchMedia(phoneView).matches) e.preventDefault()
+    }
+  }
+}
 
 function inquiry(title,year,he) {
   const message = he
@@ -38,11 +91,52 @@ function Showcase({works,language}) {
   const forward = he?<ArrowLeft size={19}/>:<ArrowRight size={19}/>
   const full = tr('מסך מלא','Full screen')
   const open = () => fullscreen.current.open()
-  const go = n => {
+  const canvas = useRef(null)
+  const rail = useRef(null)
+  const advance = useCallback(n => {
     const target = (n+works.length)%works.length
     setIndex(target)
     window.history.replaceState(null,'','#work-'+(target+1))
+  }, [works.length])
+  const [playing, setPlaying] = useMobileSlideshow(canvas, choice, advance)
+  const stripDrag = useStripDrag(setPlaying)
+  function revealPainting() {
+    // The showcase starts directly below the sticky header.
+    if (window.scrollY > 0 && !document.querySelector('dialog[open]')) {
+      window.scrollTo({top:0, behavior:'instant'})
+    }
   }
+  const go = n => {
+    if (matchMedia(phoneView).matches) {
+      setPlaying(false)
+      revealPainting()
+    }
+    advance(n)
+  }
+  function togglePlayback() {
+    if (!playing) revealPainting()
+    setPlaying(v=>!v)
+  }
+  const left = () => go(choice+(he?1:-1))
+  const right = () => go(choice+(he?-1:1))
+  const swipe = usePaintingSwipe(left, right)
+  const playLabel = playing ? tr('השהיית המצגת','Pause slideshow') : tr('הפעלת המצגת','Play slideshow')
+
+  useEffect(()=>{
+    const strip = rail.current
+    function follow() {
+      if (!matchMedia(phoneView).matches) return
+      const item = strip.children[choice]
+      const card = item.getBoundingClientRect()
+      const bounds = strip.getBoundingClientRect()
+      if (card.left < bounds.left-1 || card.right > bounds.right+1) {
+        strip.scrollBy({left:card.left-bounds.left+(card.width-bounds.width)/2, behavior:'instant'})
+      }
+    }
+    follow()
+    window.addEventListener('resize',follow)
+    return ()=>window.removeEventListener('resize',follow)
+  },[choice,he])
   useEffect(()=>{
     const keys=e=>{
       if(e.altKey || e.ctrlKey || e.metaKey) return
@@ -66,9 +160,11 @@ function Showcase({works,language}) {
       <div className="workActions">
         {m.sold?<span>{formats.ownership(m,language)}</span>:
           <a href={inquiry(title,m.year,he)}>{tr('לבירור מחיר וזמינות','Price and availability')} {forward}</a>}
+        <button className="playToggle" type="button" aria-label={playLabel} title={playLabel}
+          onClick={togglePlayback}>{playing?<Pause size={15}/>:<Play size={15}/>}</button>
         <button type="button" onClick={open}><Maximize size={17}/>{full}</button>
       </div>
-      <div className="miniatures" role="group" aria-label={tr('בחירת ציור','Choose painting')}>
+      <div className="miniatures" ref={rail} {...stripDrag} role="group" aria-label={tr('בחירת ציור','Choose painting')}>
         {works.map((art,i)=><button key={art.src} type="button"
           aria-pressed={choice===i} onClick={()=>go(i)}
           title={formats.title(art.metadata,language)}>
@@ -76,16 +172,16 @@ function Showcase({works,language}) {
         </button>)}
       </div>
       <div className="paging">
-        <button type="button" onClick={()=>go(choice-1)}>{back}{prev}</button>
+        <button type="button" aria-label={prev} onClick={()=>go(choice-1)}>{back}<span>{prev}</span></button>
         <span dir="ltr">{pad(choice+1)}　/　{pad(works.length)}</span>
-        <button type="button" onClick={()=>go(choice+1)}>{next}{forward}</button>
+        <button type="button" aria-label={next} onClick={()=>go(choice+1)}><span>{next}</span>{forward}</button>
       </div>
     </section>
-    <button className="canvas" type="button" onClick={open} aria-label={full+' — '+title}>
+    <button className="canvas" ref={canvas} {...swipe} type="button" onClick={open} aria-label={full+' — '+title}>
       <img src={work.src} alt={title} fetchPriority="high"/>
     </button>
     <FullscreenArtwork ref={fullscreen} src={work.src} title={title} he={he} leftIsNext={he}
-      left={()=>go(choice+(he?1:-1))} right={()=>go(choice+(he?-1:1))}/>
+      left={left} right={right}/>
   </div>
 }
 

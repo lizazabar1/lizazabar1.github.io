@@ -1,6 +1,7 @@
 'use client'
 
 import "./navigation.css";
+import {usePaintingSwipe} from './usePaintingSwipe'
 import "./viewer.css";
 import FullscreenArtwork from "./FullscreenArtwork";
 import localFont from "next/font/local";
@@ -8,7 +9,7 @@ import "../app/globals.css";
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
 import { useContext, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, X, Globe, Maximize } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Globe, Maximize, Menu } from "lucide-react";
 import { formats } from "../../utils/formats";
 
 import { STRINGS } from "../../utils/STRINGS";
@@ -41,10 +42,38 @@ function SiteHeader() {
   const {language,setLanguage} = useContext(ImagePreview);
   const pathname = usePathname();
   const he = language === 'he';
+  const [expanded, setExpanded] = useState(false)
+  const header = useRef(null)
+  const menu = useRef(null)
+  useEffect(() => setExpanded(false), [pathname])
+  useEffect(() => {
+    if (!expanded) return
+    function dismiss(e) {
+      if (!header.current?.contains(e.target)) setExpanded(false)
+    }
+    function escape(e) {
+      if (e.key === 'Escape') {
+        setExpanded(false)
+        menu.current?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [expanded])
   const labels = he ? {oil:'ציורי השמן',about:'על האומנית',contact:'צור קשר'} : {about:'About the artist'};
-  return <header className="siteHeader" dir={he?'rtl':'ltr'}>
-    <Link href="/" className="signature">{he?'ליזה זברסקי':'Liza Zabarsky'}</Link>
-    <nav aria-label={he?'תפריט ראשי':'Main navigation'}>
+  return <header ref={header} className="siteHeader" dir={he?'rtl':'ltr'}>
+    <button ref={menu} type="button" className="menuButton" aria-expanded={expanded}
+      aria-controls="mainLinks" aria-label={he?'תפריט':'Menu'} onClick={()=>setExpanded(v=>!v)}>
+      {expanded ? <X size={23}/> : <Menu size={23}/>}
+    </button>
+    <Link href="/" onClick={()=>setExpanded(false)} className="signature">{he?'ליזה זברסקי':'Liza Zabarsky'}</Link>
+    <nav id="mainLinks" onClick={()=>setExpanded(false)} aria-label={he?'תפריט ראשי':'Main navigation'}>
       {routes.map(key=>{
         const url = key==='home' ? '/' : '/'+key;
         return <Link key={key} href={url} aria-current={pathname===url?'page':undefined}>
@@ -52,7 +81,7 @@ function SiteHeader() {
         </Link>
       })}
     </nav>
-    <button type="button" className="locale" onClick={()=>setLanguage(he?'en':'he')}>
+    <button type="button" className="locale" onClick={()=>{setExpanded(false);setLanguage(he?'en':'he')}}>
       <Globe size={16} strokeWidth={1.5}/>{he?'English':'עברית'}
     </button>
   </header>
@@ -63,6 +92,7 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
   const he = language === 'he'
   const panel = useRef(null)
   const fullscreen = useRef(null)
+  const swipe = usePaintingSwipe(prev, next, multiple)
   const [imageOnly, setImageOnly] = useState(false)
   const metadata = art.metadata && classify(art, selection.curation).metadata
   const title = formats.title(metadata, language)
@@ -98,7 +128,7 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
         aria-label={he ? 'סגירה' : 'Close'}><X size={24}/></button>
     </div>}
     <div className="viewerStage">
-      <button type="button" className="viewerImage" aria-label={toggleLabel}
+      <button type="button" className="viewerImage" {...swipe} aria-label={toggleLabel}
         onClick={() => setImageOnly(value => !value)}>
         <img key={art.src} src={art.src} alt={title} draggable={false} />
       </button>
