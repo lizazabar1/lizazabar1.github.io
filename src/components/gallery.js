@@ -5,7 +5,7 @@ import { ImagePreview } from "../../utils/ImagePreview";
 import { formats } from "../../utils/formats";
 import { STRINGS } from "../../utils/STRINGS";
 import original from "../../lib/initial-order.json";
-import { SelectionButton } from "./selection";
+import { SelectionButton, seriesKeys } from "./selection";
 import Link from "next/link";
 import { classify } from "../../utils/curation.mjs";
 
@@ -54,7 +54,11 @@ export default function Gallery({category, heading, collection}) {
   const additional = heading === 'additional';
   const [items, setItems] = useState([]);
   const [error, setError] = useState(false);
-  const [subset, setSubset] = useState(false);
+  const oil = heading === 'oil';
+  const [subset, setSubset] = useState('all');
+  const [review, setReview] = useState([]);
+  const tabs = oil ? ['all', ...seriesKeys, ...(s.canChoose && review.length ? ['review'] : [])]
+                   : collection ? ['all', collection] : ['all'];
   const [archive, setArchive] = useState(false);
   const showRemoved = s.canEdit && s.editing && archive;
   const hidden = new Set(s.curation.removed);
@@ -63,18 +67,28 @@ export default function Gallery({category, heading, collection}) {
   const text = key => STRINGS.titles[key][language];
 
   useEffect(() => {
-    const readHash = () => setSubset(Boolean(collection) && location.hash === '#' + collection);
+    // A local review link can group an import batch without changing its
+    // gallery order, series membership, or the public navigation.
+    const refs = s.canChoose ? new URLSearchParams(location.search).get('review') : null;
+    const batch = refs ? refs.split(',').filter(id=>/^[OM]\d+$/.test(id)) : [];
+    setReview(batch);
+    const readHash = () => {
+      const key = location.hash.slice(1);
+      const valid = (oil && seriesKeys.includes(key)) || key === collection || (key === 'review' && batch.length);
+      setSubset(valid ? key : 'all');
+    };
     readHash();
     window.addEventListener('hashchange', readHash);
+    return () => window.removeEventListener('hashchange', readHash);
+  }, [oil, collection, s.canChoose]);
+
+  useEffect(() => {
     const controller = new AbortController();
     fetch('/artworks.json', {signal:controller.signal})
       .then(res => res.json())
       .then(setItems)
       .catch(e => { if (e.name !== 'AbortError') setError(true) });
-    return () => {
-      controller.abort();
-      window.removeEventListener('hashchange', readHash);
-    };
+    return () => controller.abort();
   }, [category, collection, additional]);
 
   // Keep the original works together above the additions, even after a manifest rebuild.
@@ -84,7 +98,10 @@ export default function Gallery({category, heading, collection}) {
     if (additional) return s.selected.has(src);
     if (!m.categories.includes(category)) return false;
     if (!s.editing && s.selected.has(src)) return false;
-    return !subset || m.series === collection || m.collection === collection;
+    if (subset === 'all') return true;
+    if (subset === 'review') return s.canChoose && review.includes(m.reference);
+    if (oil) return s.oilSeries[subset]?.includes(src);
+    return m.series === collection || m.collection === collection;
   });
   const available = inGallery.filter(a=>!a.metadata.sold);
   const visible = s.availableOnly && !showRemoved ? available : inGallery;
@@ -92,16 +109,22 @@ export default function Gallery({category, heading, collection}) {
     .sort((a,b) => original.indexOf(a.src) - original.indexOf(b.src));
   const later = visible.filter(a => !original.includes(a.src));
   const artworks = first.concat(later);
-  const groups = useOilColumns(heading === 'oil', first.length, later.length);
-  const tabs = collection ? ['all', collection] : ['all'];
+  const groups = useOilColumns(oil && subset === 'all', first.length, later.length);
+  const rows = oil && subset !== 'all' ? [artworks] : [first,later];
   return <section className="mt-6 md:mt-0" dir={he?'rtl':'ltr'}>
     <h1 className="text-zinc-900 text-2xl mb-3">{showRemoved ? (he?'ציורים שהוסרו':'Removed paintings') : text(heading)}</h1>
-    {!showRemoved && <nav className="flex items-center gap-x-5 gap-y-3 mb-5 flex-wrap">
-      {!additional && tabs.map((key,idx) => <a key={key} href={'#'+key}
-        aria-current={subset === Boolean(idx) ? "true" : undefined}
-        onClick={()=>setSubset(Boolean(idx))}
-        className={subset === Boolean(idx) ? 'underline underline-offset-4' : 'text-zinc-600 hover:text-black'}>
-        {key === 'lighthouse' ? <>{text('fromBook')} <cite className="italic">{text(key)}</cite></> : text(key)}
+    {!showRemoved && <nav className={'flex items-center gap-x-5 gap-y-3 mb-5 flex-wrap '+
+      (s.canChoose?'sticky top-0 z-10 border-y border-zinc-200 py-2':'')}>
+      {!additional && tabs.map(key => <a key={key} href={'#'+key}
+        aria-current={subset === key ? "true" : undefined}
+        onClick={e=>{
+          setSubset(key);
+          if (s.canChoose) e.currentTarget.closest('section').scrollIntoView({block:'start'});
+        }}
+        className={subset === key ? 'underline underline-offset-4' : 'text-zinc-600 hover:text-black'}>
+        {key === 'lighthouse' ? <>{text('fromBook')} <cite className="italic">{text(key)}</cite></>
+          : key === 'review' ? (he?'הקבצים האחרונים':'Recent files') : text(key)}
+        {s.canChoose && seriesKeys.includes(key) && ' ('+s.oilSeries[key].length+')'}
       </a>)}
       <label className="flex items-center gap-2 cursor-pointer text-base text-zinc-800">
         <input type="checkbox" className="w-4 h-4 cursor-pointer accent-teal-900"
@@ -109,7 +132,20 @@ export default function Gallery({category, heading, collection}) {
         {he?'זמינים לרכישה בלבד':'Available for purchase only'}
         {s.ready && items.length>0 && <span aria-live="polite" className="text-sm text-zinc-600">({available.length})</span>}
       </label>
+    {s.canChoose && <div className="flex items-center gap-3 text-sm">
+      <button type="button" disabled={s.saving} onClick={()=>s.setChoosing(!s.choosing)}
+        className="cursor-pointer rounded bg-teal-900 px-3 py-2 text-white">
+        {s.choosing ? (he?'סיום סימון':'Finish selecting') : (he?'סימון לקבוצות':'Select series')}
+      </button>
+      <span role="status" className={s.failed?'text-red-800':'text-zinc-600'}>
+        {s.failed ? (he?'השמירה נכשלה':'Save failed') : s.saving ? (he?'שומר…':'Saving…') : (he?'נשמר במחשב':'Saved locally')}
+      </span>
+    </div>}
     </nav>}
+    {oil && subset !== 'all' && s.ready && items.length > 0 && !inGallery.length && <p className="my-6">
+      {he?'עדיין לא נבחרו ציורים לקבוצה זו.':'No paintings selected for this series yet.'}{' '}
+      <a href="#all" className="underline underline-offset-4">{he?'חזרה לכל העבודות':'Back to all works'}</a>
+    </p>}
     {s.canEdit && <div className="sticky top-0 z-10 flex flex-wrap items-center gap-x-4 gap-y-1 mb-5 bg-neutral-50 py-2 border-y border-zinc-200 text-sm">
       <button type="button" aria-pressed={s.editing} disabled={s.saving} onClick={()=>{setArchive(false);s.setEditing(!s.editing)}}
         className="cursor-pointer rounded px-3 py-2 text-white bg-teal-900">
@@ -138,11 +174,11 @@ export default function Gallery({category, heading, collection}) {
         <Link href="/oil">{text('oil')}</Link><Link href="/mixed">{text('mixed')}</Link>
       </div>
     </div>}
-    {!showRemoved && subset && collection==='lighthouse' && <p className="mb-7 text-zinc-600">{he
+    {!showRemoved && subset==='lighthouse' && <p className="mb-7 text-zinc-600">{he
       ? 'צבעי מים ודיו מתוך הנובלה הגרפית מאת ליזה זברסקי, שראתה אור ב־2015.'
       : 'Watercolours and ink drawings from Liza Zabarsky’s graphic novella, published in 2015.'}</p>}
     {error && <p role="alert">{he?'טעינת הציורים נכשלה. נסו לרענן את הדף.':'Could not load the paintings. Please reload.'}</p>}
-    {[first,later].map((group,n) => group.length > 0 && <div key={n} ref={groups[n]} dir="ltr"
+    {rows.map((group,n) => group.length > 0 && <div key={n} ref={groups[n]} dir="ltr"
       className="columns-2 md:columns-3 gap-4 md:gap-10">
       {group.map((art,i) => {
         const caption = formats.outer(art.metadata, language);

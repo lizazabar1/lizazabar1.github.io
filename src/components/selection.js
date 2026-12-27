@@ -4,10 +4,19 @@ import { useContext, useEffect, useState, useRef } from "react";
 import { empty, isSold } from "../../utils/curation.mjs";
 import { ImagePreview } from "../../utils/ImagePreview";
 import { Check, Plus } from "lucide-react";
+import { usePathname } from "next/navigation";
+import publishedSeries from "../../lib/oil-series.json";
+import { STRINGS } from "../../utils/STRINGS";
 
 const listUrl = '/additional-paintings.json';
+export const seriesKeys = Object.keys(publishedSeries);
 
 export function useSelection() {
+  const pathname = usePathname();
+  const [oilSeries, setOilSeries] = useState(publishedSeries);
+  const [seriesEditor, setSeriesEditor] = useState(false);
+  const [choosing, setChoosing] = useState(true);
+  const canChoose = seriesEditor && pathname === '/oil';
   const [selected, setSelected] = useState(new Set());
   const [curation, setCuration] = useState(empty);
   const [availableOnly, setAvailableOnly] = useState(false);
@@ -18,6 +27,7 @@ export function useSelection() {
     const state = Array.isArray(data) ? {...empty,selected:data} : data;
     setCuration({removed:state.removed, techniques:state.techniques, sales:state.sales || {}});
     setSelected(new Set(state.selected));
+    setOilSeries(state.oilSeries || publishedSeries);
     setReady(true);
   }
   const [canEdit, setCanEdit] = useState(false);
@@ -36,7 +46,10 @@ export function useSelection() {
         const data = await r.json();
         if (!active || version !== revision.current) return;
         apply(data);
-        setCanEdit(location.hostname === '127.0.0.1' && r.headers.get('X-Local-Selection') === '1');
+        const local = location.hostname === '127.0.0.1' && r.headers.get('X-Local-Selection') === '1';
+        setCanEdit(local && !data.oilSeries);
+        setSeriesEditor(local && !!data.oilSeries);
+        setFailed(false);
       } catch {
         if (active) { setFailed(true); setReady(true); }
       }
@@ -47,7 +60,7 @@ export function useSelection() {
   }, []);
 
   async function update(src,change) {
-    if (!canEdit || writing.current) return;
+    if (!(change.series ? canChoose : canEdit) || writing.current) return;
     writing.current=true;
     ++revision.current;
     setSaving(true);
@@ -66,13 +79,29 @@ export function useSelection() {
       setSaving(false);
     }
   }
-  return { selected, canEdit, editing, setEditing, saving, failed, update, curation, ready, availableOnly, setAvailableOnly };
+  return { selected, canEdit, editing, setEditing, saving, failed, update, curation, ready, availableOnly, setAvailableOnly,
+    oilSeries, canChoose, choosing:canChoose && choosing, setChoosing };
 }
 
 export function SelectionButton({art, large=false}) {
   const { language, selection:s } = useContext(ImagePreview);
-  if (!s.canEdit || !s.editing || !art?.metadata) return null;
   const he = language === 'he';
+  if (s.choosing && art?.metadata) {
+    return <div dir={he?'rtl':'ltr'} role="group" aria-label={he?'שיוך לקבוצות':'Choose series'}
+      className={'flex flex-wrap gap-1.5 text-sm '+(large?'justify-center p-2':'mt-2')}>
+      {seriesKeys.map(key=>{
+        const checked = s.oilSeries[key].includes(art.src);
+        return <label key={key} className={'flex items-center justify-center gap-2 rounded border px-2 py-2 cursor-pointer '+
+          (large?'':'grow ')+(checked?'bg-teal-900 border-teal-900 text-white':'bg-white border-zinc-300 text-zinc-800 hover:bg-zinc-100')}>
+          <input type="checkbox" checked={checked} disabled={s.saving} className="w-4 h-4 cursor-pointer accent-teal-700"
+            onChange={e=>s.update(art.src,{series:key,selected:e.target.checked})}/>
+          {STRINGS.titles[key][language]}
+        </label>
+      })}
+      {large && s.failed && <span role="alert" className="text-white">{he?'השמירה נכשלה':'Save failed'}</span>}
+    </div>
+  }
+  if (!s.canEdit || !s.editing || !art?.metadata) return null;
   const marked = s.selected.has(art.src);
   const sold = isSold(art,s.curation);
   const text = marked ? (he ? 'החזרה לגלריה' : 'Return to gallery')
