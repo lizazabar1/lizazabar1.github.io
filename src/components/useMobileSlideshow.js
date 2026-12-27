@@ -23,7 +23,7 @@ export function useMobileSlideshow(canvas, choice, advance) {
           return
         }
         advance(choice + 1)
-      }, 8000)
+      }, 5000)
     }
     function press(e) { touches.add(e.pointerId); clearTimeout(timer) }
     function release(e) { touches.delete(e.pointerId); schedule() }

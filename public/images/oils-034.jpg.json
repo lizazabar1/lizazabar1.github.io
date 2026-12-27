@@ -1,15 +1,15 @@
 {
   "title": {
-    "en": "",
-    "he": ""
+    "en": "Nude",
+    "he": "עירום"
   },
   "technique": {
-    "en": "",
-    "he": ""
+    "en": "Charcoal, ink and oil on canvas",
+    "he": "פחם, דיו ושמן על בד"
   },
-  "width": "",
-  "height": "",
-  "year": "",
+  "width": "80",
+  "height": "90",
+  "year": "2025",
   "tags": [],
   "description": "",
   "he": "",
@@ -18,8 +18,8 @@
     "Oil"
   ],
   "createdAt": "2026-12-26T21:09:11.949Z",
-  "updatedAt": "2026-12-26T21:09:11.949Z",
+  "updatedAt": "2026-12-27T11:20:12.195Z",
   "reference": "O034",
-  "pixelWidth": 1760,
-  "pixelHeight": 1404
+  "pixelWidth": 2910,
+  "pixelHeight": 2322
 }

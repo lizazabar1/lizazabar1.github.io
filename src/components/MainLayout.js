@@ -91,7 +91,7 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
   const {language, selection} = useContext(ImagePreview)
   const he = language === 'he'
   const panel = useRef(null)
-  const fullscreen = useRef(null)
+  const [fullscreen, setFullscreen] = useState(false)
   const swipe = usePaintingSwipe(prev, next, multiple)
   const [imageOnly, setImageOnly] = useState(false)
   const metadata = art.metadata && classify(art, selection.curation).metadata
@@ -102,10 +102,11 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
     : (he ? 'הצגת הציור בלבד' : 'View image only')
 
   useEffect(() => {
+    if (fullscreen) return
     const dialog = panel.current
     dialog.showModal()
     return () => dialog.close()
-  }, [])
+  }, [fullscreen])
 
   function navigate(event) {
     if (!multiple || event.altKey || event.ctrlKey || event.metaKey) return
@@ -116,12 +117,15 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
     }
   }
 
-  return <>
+  if (fullscreen) return <FullscreenArtwork onExit={() => setFullscreen(false)}
+    src={art.src} title={title} he={he} left={multiple ? prev : null} right={multiple ? next : null}/>
+
+  return (
   <dialog ref={panel} className="artViewer" dir="ltr"
     aria-label={title || (he ? 'תצוגה מוגדלת' : 'Image preview')}
     onCancel={close} onKeyDown={navigate}>
     {!imageOnly && <div className="viewerToolbar">
-      <button type="button" className="viewerFull" onClick={() => fullscreen.current.open()}>
+      <button type="button" className="viewerFull" onClick={() => setFullscreen(true)}>
         <Maximize size={17}/>{he ? 'מסך מלא' : 'Full screen'}
       </button>
       <button type="button" className="viewerClose" onClick={close}
@@ -147,9 +151,7 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
       <SelectionButton art={art} large/>
     </>}
   </dialog>
-  <FullscreenArtwork ref={fullscreen} src={art.src} title={title} he={he}
-    left={multiple ? prev : null} right={multiple ? next : null}/>
-  </>
+  )
 }
 
 export default function RootLayout({ children }) {

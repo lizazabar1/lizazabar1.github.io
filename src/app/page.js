@@ -12,7 +12,7 @@ import Socials from '../components/socials'
 import FullscreenArtwork from '../components/FullscreenArtwork'
 import './home.css'
 
-const featured = ['rachel-leah','icon','gates','stones'].map(name=>'/images/'+name+'.jpg')
+const featured = ['rachel-leah','oils-034','icon','gates','stones'].map(name=>'/images/'+name+'.jpg')
 const pad = n => String(n).padStart(2,'0')
 
 // Touchscreens scroll the strip natively. Allow the same gesture with a
@@ -80,7 +80,7 @@ function Showcase({works,language}) {
     const n = Number(location.hash.match(/^#work-([0-9]+)$/)?.[1])
     return n>0 && n<=works.length ? n-1 : 0
   })
-  const fullscreen = useRef(null)
+  const [fullscreen, setFullscreen] = useState(false)
   const choice = index % works.length
   const work = works[choice]
   const m = work.metadata
@@ -90,7 +90,7 @@ function Showcase({works,language}) {
   const back = he?<ArrowRight size={19}/>:<ArrowLeft size={19}/>
   const forward = he?<ArrowLeft size={19}/>:<ArrowRight size={19}/>
   const full = tr('מסך מלא','Full screen')
-  const open = () => fullscreen.current.open()
+  const open = () => setFullscreen(true)
   const canvas = useRef(null)
   const rail = useRef(null)
   const advance = useCallback(n => {
@@ -155,7 +155,7 @@ function Showcase({works,language}) {
         <div className="collectionName">{tr('עבודות נבחרות','Selected paintings')}</div>
         <h1 className={title.length>15?'longTitle':''}>{title}</h1>
         <p>{m.technique[language]}</p>
-        <p><bdi dir="ltr">{m.height} × {m.width}</bdi> {tr('ס״מ','cm')}　·　{m.year}</p>
+        <p>{m.height && m.width && <><bdi dir="ltr">{m.height} × {m.width}</bdi> {tr('ס״מ','cm')}{m.year && '　·　'}</>}{m.year}</p>
       </div>
       <div className="workActions">
         {m.sold?<span>{formats.ownership(m,language)}</span>:
@@ -178,10 +178,10 @@ function Showcase({works,language}) {
       </div>
     </section>
     <button className="canvas" ref={canvas} {...swipe} type="button" onClick={open} aria-label={full+' — '+title}>
-      <img src={work.src} alt={title} fetchPriority="high"/>
+      {!fullscreen && <img src={work.src} alt={title} fetchPriority="high"/>}
     </button>
-    <FullscreenArtwork ref={fullscreen} src={work.src} title={title} he={he} leftIsNext={he}
-      left={left} right={right}/>
+    {fullscreen && <FullscreenArtwork onExit={()=>setFullscreen(false)}
+      src={work.src} title={title} he={he} leftIsNext={he} left={left} right={right}/>}
   </div>
 }
 

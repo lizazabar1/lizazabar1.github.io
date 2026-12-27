@@ -1,14 +1,14 @@
 'use client'
 
-import { useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import {usePaintingSwipe} from './usePaintingSwipe'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 
 // Reuse the same immersive viewer from the home page and the gallery dialog.
-export default function FullscreenArtwork({ ref, src, title, he, left, right, leftIsNext = false }) {
+export default function FullscreenArtwork({ onExit, src, title, he, left, right, leftIsNext = false }) {
   const dialog = useRef(null)
+  const stage = useRef(null)
   const timer = useRef(null)
-  const native = useRef(false)
   const [quiet, setQuiet] = useState(false)
   const [zoom, setZoom] = useState(false)
   const prev = he ? 'הקודם' : 'Previous'
@@ -20,38 +20,27 @@ export default function FullscreenArtwork({ ref, src, title, he, left, right, le
     timer.current = setTimeout(() => setQuiet(true), 2600)
   }
 
-  function leaveNative() {
-    if (native.current && document.fullscreenElement === document.documentElement) {
-      document.exitFullscreen().catch(() => {})
-    }
-    native.current = false
-  }
-
-  useImperativeHandle(ref, () => ({
-    open() {
-      dialog.current.showModal()
-      wake()
-      // Even without browser fullscreen the modal fills the available viewport.
-      if (document.fullscreenEnabled && !document.fullscreenElement) {
-        native.current = true
-        document.documentElement.requestFullscreen().catch(() => { native.current = false })
-      }
-    }
-  }), [])
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     const panel = dialog.current
+    const surface = stage.current
+    let entered = false
+    panel.showModal()
+    wake()
+    // Only the artwork surface enters native fullscreen. The same image
+    // fills the modal on browsers that do not support or allow fullscreen.
     const changed = () => {
-      if (native.current && !document.fullscreenElement) {
-        native.current = false
-        if (panel.open) panel.close()
-      }
+      if (document.fullscreenElement === surface) entered = true
+      else if (entered && panel.open) panel.close()
     }
     document.addEventListener('fullscreenchange', changed)
+    if (document.fullscreenEnabled && !document.fullscreenElement && surface.requestFullscreen) {
+      surface.requestFullscreen().catch(() => {})
+    }
     return () => {
       document.removeEventListener('fullscreenchange', changed)
       clearTimeout(timer.current)
-      leaveNative()
+      if (document.fullscreenElement === surface) document.exitFullscreen().catch(() => {})
+      if (panel.open) panel.close()
     }
   }, [])
 
@@ -88,15 +77,17 @@ export default function FullscreenArtwork({ ref, src, title, he, left, right, le
   return <dialog ref={dialog} className={'blackRoom' + (quiet ? ' quiet' : '')}
     aria-label={title || (he ? 'מסך מלא' : 'Full screen')} dir="ltr"
     onPointerMove={wake} onPointerDown={wake} onKeyDown={keys}
-    onClose={() => { clearTimeout(timer.current); setZoom(false); leaveNative() }}>
-    <div className="zoomArea" key={src}>
-      <img {...swipe} className={zoom ? 'magnified' : ''} alt={title} src={src} onClick={magnify}/>
+    onClose={event => { if (!event.currentTarget.open) onExit() }}>
+    <div className="roomStage" ref={stage}>
+      <div className="zoomArea" key={src}>
+        <img {...swipe} className={zoom ? 'magnified' : ''} alt={title} src={src} onClick={magnify}/>
+      </div>
+      <button type="button" className="exitRoom" aria-label={he ? 'סגירה' : 'Close'}
+        onClick={onExit}><X/></button>
+      {left && <button type="button" className="toLeft" aria-label={leftIsNext ? next : prev}
+        onClick={() => move(left)}><ChevronLeft/></button>}
+      {right && <button type="button" className="toRight" aria-label={leftIsNext ? prev : next}
+        onClick={() => move(right)}><ChevronRight/></button>}
     </div>
-    <button type="button" className="exitRoom" aria-label={he ? 'סגירה' : 'Close'}
-      onClick={() => dialog.current.close()}><X/></button>
-    {left && <button type="button" className="toLeft" aria-label={leftIsNext ? next : prev}
-      onClick={() => move(left)}><ChevronLeft/></button>}
-    {right && <button type="button" className="toRight" aria-label={leftIsNext ? prev : next}
-      onClick={() => move(right)}><ChevronRight/></button>}
   </dialog>
 }
