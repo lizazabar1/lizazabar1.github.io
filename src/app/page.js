@@ -158,7 +158,7 @@ function Showcase({works,language}) {
         <p>{m.height && m.width && <><bdi dir="ltr">{m.height} × {m.width}</bdi> {tr('ס״מ','cm')}{m.year && '　·　'}</>}{m.year}</p>
       </div>
       <div className="workActions">
-        {m.sold?<span>{formats.ownership(m,language)}</span>:
+        {m.sold?<span className="collectionMark">{formats.ownership(m,language)}</span>:
           <a href={inquiry(title,m.year,he)}>{tr('לבירור מחיר וזמינות','Price and availability')} {forward}</a>}
         <button className="playToggle" type="button" aria-label={playLabel} title={playLabel}
           onClick={togglePlayback}>{playing?<Pause size={15}/>:<Play size={15}/>}</button>

@@ -96,7 +96,8 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
   const [imageOnly, setImageOnly] = useState(false)
   const metadata = art.metadata && classify(art, selection.curation).metadata
   const title = formats.title(metadata, language)
-  const details = formats.details(metadata, language)
+  const details = formats.details(metadata, language, false)
+  const ownership = formats.ownership(metadata, language)
   const toggleLabel = imageOnly
     ? (he ? 'הצגת פרטים' : 'Show details')
     : (he ? 'הצגת הציור בלבד' : 'View image only')
@@ -144,9 +145,10 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
       </>}
     </div>
     {!imageOnly && <>
-      {(title || details) && <div className="viewerCaption" dir={he ? 'rtl' : 'ltr'} aria-live="polite">
+      {(title || details || ownership) && <div className="viewerCaption" dir={he ? 'rtl' : 'ltr'} aria-live="polite">
         {title && <strong>{title}</strong>}
         {details && <span>{details}</span>}
+        {ownership && <span className="collectionMark">{ownership}</span>}
       </div>}
       <SelectionButton art={art} large/>
     </>}

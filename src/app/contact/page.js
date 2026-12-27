@@ -40,7 +40,7 @@ export default function Page() {
         {selection.ready && work && !selection.curation.removed.includes(work.src) &&
           <figure className="flex-none flex flex-col max-w-100">
             <img className="max-h-full" src={work.src} alt={formats.title(work.metadata,language)} />
-            <figcaption className="text-center text-sm text-zinc-600 mt-1">
+            <figcaption className="collectionMark" dir="auto">
               {formats.ownership(classify(work,selection.curation).metadata,language)}
             </figcaption>
           </figure>}

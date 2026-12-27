@@ -93,7 +93,7 @@ export default function Gallery({category, heading, collection}) {
   const later = visible.filter(a => !original.includes(a.src));
   const artworks = first.concat(later);
   const groups = useOilColumns(heading === 'oil', first.length, later.length);
-  const tabs = ['all', collection];
+  const tabs = collection ? ['all', collection] : ['all'];
   return <section className="mt-6 md:mt-0" dir={he?'rtl':'ltr'}>
     <h1 className="text-zinc-900 text-2xl mb-3">{showRemoved ? (he?'ציורים שהוסרו':'Removed paintings') : text(heading)}</h1>
     {!showRemoved && <nav className="flex items-center gap-x-5 gap-y-3 mb-5 flex-wrap">
@@ -101,7 +101,7 @@ export default function Gallery({category, heading, collection}) {
         aria-current={subset === Boolean(idx) ? "true" : undefined}
         onClick={()=>setSubset(Boolean(idx))}
         className={subset === Boolean(idx) ? 'underline underline-offset-4' : 'text-zinc-600 hover:text-black'}>
-        {text(key)}
+        {key === 'lighthouse' ? <>{text('fromBook')} <cite className="italic">{text(key)}</cite></> : text(key)}
       </a>)}
       <label className="flex items-center gap-2 cursor-pointer text-base text-zinc-800">
         <input type="checkbox" className="w-4 h-4 cursor-pointer accent-teal-900"
@@ -153,9 +153,11 @@ export default function Gallery({category, heading, collection}) {
           <img src={art.src} alt={formats.title(art.metadata,language)}
             loading={position<6?'eager':'lazy'} width={art.metadata?.pixelWidth}
             height={art.metadata?.pixelHeight} className="w-full h-auto"/>
-          {caption && <span dir="auto" className="block text-center mt-2 text-zinc-900">{caption}</span>}
-          {art.metadata.sold && <span dir="auto" className="block text-center text-sm mt-1 text-zinc-600">
-            {formats.ownership(art.metadata,language)}
+          {(caption || art.metadata.sold) && <span className="galleryCredit">
+            {caption && <span dir="auto" className="workTitle block text-center mt-2 text-zinc-900">{caption}</span>}
+            {art.metadata.sold && <span dir="auto" className="collectionMark">
+              {formats.ownership(art.metadata,language)}
+            </span>}
           </span>}
           </button>
           {s.editing && <div dir={he?'rtl':'ltr'} className="text-xs text-center text-zinc-600 mt-1">

@@ -5,7 +5,7 @@ export const STRINGS = {
     oil: { 'en': "Oil paintings", 'he': "ציורי שמן" },
     mixed: { 'en': "Mixed technique", 'he': "טכניקה מעורבת" },
     additional: { en: "Additional paintings", he: "ציורים נוספים" },
-    earlier: { en: "Earlier paintings", he: "עבודות מוקדמות" },
+    fromBook: { en: "Paintings from the book", he: "ציורים מהספר" },
     all: { en: "All works", he: "כל העבודות" },
     lighthouse: { en: "Awaken the Lighthouse Guardian", he: "להעיר את שומר המגדלור" },
     viewSeries: { en: "View the paintings", he: "לציורים מתוך הספר" },

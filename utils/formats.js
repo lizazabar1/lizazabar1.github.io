@@ -15,11 +15,11 @@ function ownership(m, language) {
     return m?.sold ? (language === "he" ? "אוסף פרטי" : "Private collection") : "";
 }
 
-function details(m, language) {
+function details(m, language, includeOwnership = true) {
     if (!m) return "";
     const size = m.height && m.width ? m.height + " × " + m.width + (language === "he" ? " ס״מ" : " cm") : "";
     const technique = m.technique?.[language];
-    return [technique, m.year, size, ownership(m, language)].filter(Boolean).join(" · ");
+    return [technique, m.year, size, includeOwnership && ownership(m, language)].filter(Boolean).join(" · ");
 }
 
 export const formats = {

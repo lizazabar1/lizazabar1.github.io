@@ -1,5 +1,5 @@
 import Gallery from "../../components/gallery";
 
 export default function GalleryPage() {
-  return <Gallery category="Oil" heading="oil" collection="earlier" />;
+  return <Gallery category="Oil" heading="oil" />;
 }
