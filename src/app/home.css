@@ -62,7 +62,8 @@
    min-height:420px;max-height:calc(117vw + 270px);
    padding-block:10px max(9px,env(safe-area-inset-bottom));
  }
- .canvas {grid-row:1;min-height:0;height:100%;touch-action:pan-y pinch-zoom}
+ .canvas {grid-row:1;min-height:0;height:100%;touch-action:pan-y;overflow:hidden}
+ .canvas[data-zoomed] {touch-action:none}
  .canvas img {user-select:none;-webkit-touch-callout:none}
  .folio {
    grid-row:2;display:grid;min-width:0;

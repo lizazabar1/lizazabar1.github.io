@@ -51,7 +51,7 @@ export default function FullscreenArtwork({ onExit, src, title, he, left, right,
     wake()
   }
 
-  const swipe = usePaintingSwipe(() => move(left), () => move(right), !zoom && !!left && !!right)
+  const swipe = usePaintingSwipe(src, () => move(left), () => move(right), null, true)
 
   function keys(event) {
     event.stopPropagation()
@@ -79,8 +79,8 @@ export default function FullscreenArtwork({ onExit, src, title, he, left, right,
     onPointerMove={wake} onPointerDown={wake} onKeyDown={keys}
     onClose={event => { if (!event.currentTarget.open) onExit() }}>
     <div className="roomStage" ref={stage}>
-      <div className="zoomArea" key={src}>
-        <img {...swipe} className={zoom ? 'magnified' : ''} alt={title} src={src} onClick={magnify}/>
+      <div className="zoomArea" {...swipe}>
+        <img key={src} className={zoom ? 'magnified' : ''} alt={title} src={src} onClick={magnify}/>
       </div>
       <button type="button" className="exitRoom" aria-label={he ? 'סגירה' : 'Close'}
         onClick={onExit}><X/></button>

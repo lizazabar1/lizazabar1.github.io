@@ -119,7 +119,7 @@ function Showcase({works,language}) {
   }
   const left = () => go(choice+(he?1:-1))
   const right = () => go(choice+(he?-1:1))
-  const swipe = usePaintingSwipe(left, right)
+  const swipe = usePaintingSwipe(fullscreen ? null : work.src, left, right, () => setPlaying(false))
   const playLabel = playing ? tr('השהיית המצגת','Pause slideshow') : tr('הפעלת המצגת','Play slideshow')
 
   useEffect(()=>{

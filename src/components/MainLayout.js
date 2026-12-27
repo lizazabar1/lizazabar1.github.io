@@ -92,7 +92,7 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
   const he = language === 'he'
   const panel = useRef(null)
   const [fullscreen, setFullscreen] = useState(false)
-  const swipe = usePaintingSwipe(prev, next, multiple)
+  const swipe = usePaintingSwipe(fullscreen ? null : art.src, multiple ? prev : null, multiple ? next : null)
   const [imageOnly, setImageOnly] = useState(false)
   const metadata = art.metadata && classify(art, selection.curation).metadata
   const title = formats.title(metadata, language)

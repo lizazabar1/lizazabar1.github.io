@@ -81,7 +81,6 @@ body {
   .siteHeader nav a + a {border-top:1px solid var(--hairline)}
   .siteHeader nav a::after {display:none}
   .siteHeader nav a[aria-current] {font-weight:600}
-  .viewerImage, .zoomArea img:not(.magnified) {touch-action:pan-y pinch-zoom}
 }
 @media(max-height:500px) and (orientation:landscape) {
   .siteHeader .menuButton[aria-expanded=true] ~ nav {grid-template-columns:1fr 1fr;column-gap:18px}
