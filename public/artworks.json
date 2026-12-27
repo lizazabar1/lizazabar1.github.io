@@ -4145,5 +4145,201 @@
       "pixelWidth": 1181,
       "pixelHeight": 1198
     }
+  },
+  {
+    "src": "/images/oils-062.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-27T11:47:03.400Z",
+      "updatedAt": "2026-12-27T11:47:03.400Z",
+      "reference": "O062",
+      "pixelWidth": 1575,
+      "pixelHeight": 1848
+    }
+  },
+  {
+    "src": "/images/oils-063.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-27T11:47:03.400Z",
+      "updatedAt": "2026-12-27T11:47:03.400Z",
+      "reference": "O063",
+      "pixelWidth": 2362,
+      "pixelHeight": 2675
+    }
+  },
+  {
+    "src": "/images/oils-064.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-27T11:47:03.400Z",
+      "updatedAt": "2026-12-27T11:47:03.400Z",
+      "reference": "O064",
+      "pixelWidth": 1615,
+      "pixelHeight": 1632
+    }
+  },
+  {
+    "src": "/images/oils-065.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-27T11:47:03.400Z",
+      "updatedAt": "2026-12-27T11:47:03.400Z",
+      "reference": "O065",
+      "pixelWidth": 1508,
+      "pixelHeight": 1758
+    }
+  },
+  {
+    "src": "/images/oils-066.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-27T11:47:03.400Z",
+      "updatedAt": "2026-12-27T11:47:03.400Z",
+      "reference": "O066",
+      "pixelWidth": 1914,
+      "pixelHeight": 1548
+    }
+  },
+  {
+    "src": "/images/oils-067.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-27T11:47:03.400Z",
+      "updatedAt": "2026-12-27T11:47:03.400Z",
+      "reference": "O067",
+      "pixelWidth": 1440,
+      "pixelHeight": 1689
+    }
+  },
+  {
+    "src": "/images/oils-068.jpg",
+    "metadata": {
+      "title": {
+        "en": "",
+        "he": ""
+      },
+      "technique": {
+        "en": "Oil",
+        "he": "שמן"
+      },
+      "width": "",
+      "height": "",
+      "year": "",
+      "tags": [],
+      "description": "",
+      "he": "",
+      "en": "",
+      "categories": [
+        "Oil"
+      ],
+      "createdAt": "2026-12-27T11:47:03.400Z",
+      "updatedAt": "2026-12-27T11:47:03.400Z",
+      "reference": "O068",
+      "pixelWidth": 1518,
+      "pixelHeight": 1515
+    }
   }
 ]
