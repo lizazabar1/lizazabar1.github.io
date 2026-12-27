@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext, useLayoutEffect, useRef } from "react";
 import { ImagePreview } from "../../utils/ImagePreview";
 import { formats } from "../../utils/formats";
 import { STRINGS } from "../../utils/STRINGS";
@@ -8,6 +8,46 @@ import original from "../../lib/initial-order.json";
 import { SelectionButton } from "./selection";
 import Link from "next/link";
 import { classify } from "../../utils/curation.mjs";
+
+// Keep both sets in their existing reading order. On desktop, start each
+// continuation just below the last caption in its own column.
+function useOilColumns(enabled, firstCount, laterCount) {
+  const firstGroup = useRef(null);
+  const laterGroup = useRef(null);
+  useLayoutEffect(() => {
+    const upper = firstGroup.current;
+    const lower = laterGroup.current;
+    if (!enabled || !upper || !lower) return;
+
+    function align() {
+      const bottoms = new Map();
+      if (getComputedStyle(upper).columnCount === '3') {
+        const gap = parseFloat(getComputedStyle(upper.firstElementChild).marginBottom);
+        const start = lower.getBoundingClientRect().top;
+        for (const card of upper.children) {
+          bottoms.set(card.offsetLeft, card.getBoundingClientRect().bottom + gap - start);
+        }
+      }
+      // Read all positions before writing. Translation doesn't change the
+      // browser's column balancing or trigger another resize.
+      const offsets = Array.from(lower.children, card => [card, bottoms.get(card.offsetLeft)]);
+      for (const [card, offset] of offsets) {
+        card.style.translate = offset ? `0 ${offset}px` : '';
+      }
+    }
+
+    const observer = new ResizeObserver(align);
+    observer.observe(upper);
+    observer.observe(lower);
+    for (const card of upper.children) observer.observe(card);
+    align();
+    return () => {
+      observer.disconnect();
+      for (const card of lower.children) card.style.translate = '';
+    };
+  }, [enabled, firstCount, laterCount]);
+  return [firstGroup, laterGroup];
+}
 
 export default function Gallery({category, heading, collection}) {
   const { language, open, selection:s } = useContext(ImagePreview);
@@ -52,6 +92,7 @@ export default function Gallery({category, heading, collection}) {
     .sort((a,b) => original.indexOf(a.src) - original.indexOf(b.src));
   const later = visible.filter(a => !original.includes(a.src));
   const artworks = first.concat(later);
+  const groups = useOilColumns(heading === 'oil', first.length, later.length);
   const tabs = ['all', collection];
   return <section className="mt-6 md:mt-0" dir={he?'rtl':'ltr'}>
     <h1 className="text-zinc-900 text-2xl mb-3">{showRemoved ? (he?'ציורים שהוסרו':'Removed paintings') : text(heading)}</h1>
@@ -101,7 +142,7 @@ export default function Gallery({category, heading, collection}) {
       ? 'צבעי מים ודיו מתוך הנובלה הגרפית מאת ליזה זברסקי, שראתה אור ב־2015.'
       : 'Watercolours and ink drawings from Liza Zabarsky’s graphic novella, published in 2015.'}</p>}
     {error && <p role="alert">{he?'טעינת הציורים נכשלה. נסו לרענן את הדף.':'Could not load the paintings. Please reload.'}</p>}
-    {[first,later].map((group,n) => group.length > 0 && <div key={n} dir="ltr"
+    {[first,later].map((group,n) => group.length > 0 && <div key={n} ref={groups[n]} dir="ltr"
       className="columns-2 md:columns-3 gap-4 md:gap-10">
       {group.map((art,i) => {
         const caption = formats.outer(art.metadata, language);
