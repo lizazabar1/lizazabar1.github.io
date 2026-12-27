@@ -80,6 +80,10 @@ function SiteHeader() {
           {labels[key] || STRINGS.titles[key][language]}
         </Link>
       })}
+      <a className="managementLink" href="http://127.0.0.1:8781/" rel="noreferrer noopener"
+        title={he?'גישה מקומית במחשב הניהול בלבד':'Local access on the management computer only'}>
+        {he?'ניהול אתר':'Site management'}
+      </a>
     </nav>
     <button type="button" className="locale" onClick={()=>{setExpanded(false);setLanguage(he?'en':'he')}}>
       <Globe size={16} strokeWidth={1.5}/>{he?'English':'עברית'}

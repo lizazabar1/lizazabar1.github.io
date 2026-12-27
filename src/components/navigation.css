@@ -27,6 +27,9 @@ body {
 .siteHeader nav {display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.05vw,44px);font-size:clamp(15px,1.15vw,19px)}
 .siteHeader nav a {position:relative;padding:7px 0}
 .siteHeader nav a[aria-current],.siteHeader a:hover,.siteHeader button:hover {color:var(--ochre)}
+@media(min-width:1151px) and (max-width:1420px){
+  .siteHeader nav:has(.managementLink){gap:1.15vw;font-size:16px}
+}
 .siteHeader nav a::after {content:'';position:absolute;inset:auto 0 0;border-bottom:1px solid var(--ochre);transform:scaleX(0);transition:transform .18s}
 .siteHeader nav a[aria-current]::after,.siteHeader nav a:hover::after {transform:scaleX(1)}
 .locale {display:flex;align-items:center;gap:7px;cursor:pointer;font-size:15px}
