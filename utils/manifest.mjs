@@ -34,5 +34,5 @@ export function manifest(items){
    }
  }))
  const paths=filter=>items.filter(filter).map(w=>w.src)
- return {artworks,additional:paths(w=>w.additional),series:{night:paths(w=>w.night),'red-flowers':paths(w=>w.red)}}
+ return {artworks,additional:paths(w=>w.additional&&!w.book),series:{night:paths(w=>w.night),'red-flowers':paths(w=>w.red)}}
 }
