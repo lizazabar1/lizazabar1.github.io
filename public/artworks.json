@@ -38,6 +38,7 @@
       "width": "80",
       "height": "70",
       "year": "2023",
+      "month": "04",
       "categories": [
         "Oil"
       ],
@@ -63,6 +64,7 @@
       "width": "70",
       "height": "70",
       "year": "2023",
+      "month": "05",
       "categories": [
         "Oil"
       ],
@@ -88,6 +90,7 @@
       "width": "70",
       "height": "60",
       "year": "2022",
+      "month": "07",
       "categories": [
         "Oil"
       ],
@@ -113,6 +116,7 @@
       "width": "60",
       "height": "70",
       "year": "2018",
+      "month": "06",
       "categories": [
         "Oil"
       ],
@@ -137,7 +141,8 @@
       },
       "width": "80",
       "height": "70",
-      "year": "2020",
+      "year": "2021",
+      "month": "05",
       "categories": [
         "Oil"
       ],
@@ -163,6 +168,7 @@
       "width": "80",
       "height": "60",
       "year": "2019",
+      "month": "10",
       "categories": [
         "Oil"
       ],
@@ -188,6 +194,7 @@
       "width": "50",
       "height": "60",
       "year": "2023",
+      "month": "12",
       "categories": [
         "Oil"
       ],
@@ -213,6 +220,7 @@
       "width": "80",
       "height": "60",
       "year": "2021",
+      "month": "02",
       "categories": [
         "Oil"
       ],
@@ -238,6 +246,7 @@
       "width": "70",
       "height": "60",
       "year": "2025",
+      "month": "01",
       "categories": [
         "Oil"
       ],
@@ -263,6 +272,7 @@
       "width": "70",
       "height": "60",
       "year": "2020",
+      "month": "01",
       "categories": [
         "Oil"
       ],
@@ -313,6 +323,7 @@
       "width": "80",
       "height": "70",
       "year": "2020",
+      "month": "10",
       "categories": [
         "Oil"
       ],
@@ -338,6 +349,7 @@
       "width": "38",
       "height": "55",
       "year": "2015",
+      "month": "04",
       "categories": [
         "Mixed technique"
       ],
@@ -365,6 +377,7 @@
       "width": "38",
       "height": "50",
       "year": "2013",
+      "month": "04",
       "categories": [
         "Mixed technique"
       ],
@@ -392,6 +405,7 @@
       "width": "55",
       "height": "41",
       "year": "2014",
+      "month": "12",
       "categories": [
         "Mixed technique"
       ],
@@ -419,6 +433,7 @@
       "width": "65",
       "height": "45",
       "year": "2012",
+      "month": "06",
       "categories": [
         "Mixed technique"
       ],
@@ -446,6 +461,7 @@
       "width": "43",
       "height": "56",
       "year": "2013",
+      "month": "01",
       "categories": [
         "Mixed technique"
       ],
@@ -473,6 +489,7 @@
       "width": "70",
       "height": "50",
       "year": "2014",
+      "month": "09",
       "categories": [
         "Mixed technique"
       ],
@@ -500,6 +517,7 @@
       "width": "48",
       "height": "50",
       "year": "2014",
+      "month": "04",
       "categories": [
         "Mixed technique"
       ],
@@ -526,7 +544,8 @@
       },
       "width": "38",
       "height": "50",
-      "year": "2015",
+      "year": "2014",
+      "month": "05",
       "categories": [
         "Mixed technique"
       ],
@@ -579,6 +598,7 @@
       "width": "45",
       "height": "60",
       "year": "2013",
+      "month": "02",
       "categories": [
         "Mixed technique"
       ],
@@ -606,6 +626,7 @@
       "width": "40",
       "height": "30",
       "year": "2012",
+      "month": "07",
       "categories": [
         "Mixed technique"
       ],
@@ -633,6 +654,7 @@
       "width": "90",
       "height": "110",
       "year": "2025",
+      "month": "05",
       "categories": [
         "Oil",
         "Best"
@@ -659,6 +681,7 @@
       "width": "50",
       "height": "60",
       "year": "2025",
+      "month": "02",
       "categories": [
         "Oil",
         "Best"
@@ -685,6 +708,7 @@
       "width": "70",
       "height": "60",
       "year": "2020",
+      "month": "02",
       "categories": [
         "Oil",
         "Best"
@@ -711,6 +735,7 @@
       "width": "60",
       "height": "70",
       "year": "2020",
+      "month": "10",
       "categories": [
         "Oil",
         "Best"
@@ -737,6 +762,7 @@
       "width": "70",
       "height": "70",
       "year": "2022",
+      "month": "11",
       "categories": [
         "Oil",
         "Best"
@@ -762,7 +788,8 @@
       },
       "width": "80",
       "height": "70",
-      "year": "2025",
+      "year": "2024",
+      "month": "06",
       "categories": [
         "Oil",
         "Best"
@@ -788,7 +815,8 @@
       },
       "width": "75",
       "height": "60",
-      "year": "2025",
+      "year": "2024",
+      "month": "11",
       "categories": [
         "Oil",
         "Best"
@@ -815,6 +843,7 @@
       "width": "34",
       "height": "55",
       "year": "2012",
+      "month": "01",
       "categories": [
         "Mixed technique"
       ],
@@ -842,6 +871,7 @@
       "width": "45",
       "height": "65",
       "year": "2012",
+      "month": "04",
       "categories": [
         "Mixed technique"
       ],
@@ -869,6 +899,7 @@
       "width": "70",
       "height": "70",
       "year": "2026",
+      "month": "07",
       "categories": [
         "Oil",
         "Best"
@@ -895,6 +926,7 @@
       "width": "100",
       "height": "70",
       "year": "2026",
+      "month": "09",
       "categories": [
         "Oil",
         "Best"
@@ -921,6 +953,7 @@
       "width": "70",
       "height": "110",
       "year": "2025",
+      "month": "09",
       "categories": [
         "Oil",
         "Best"
@@ -947,6 +980,7 @@
       "width": "100",
       "height": "90",
       "year": "2025",
+      "month": "12",
       "categories": [
         "Oil",
         "Best"
@@ -972,7 +1006,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2020",
+      "month": "09",
       "categories": [
         "Oil"
       ],
@@ -997,7 +1032,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2024",
+      "month": "03",
       "categories": [
         "Oil"
       ],
@@ -1022,7 +1058,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2018",
+      "month": "09",
       "categories": [
         "Oil"
       ],
@@ -1047,7 +1084,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2019",
+      "month": "10",
       "categories": [
         "Oil"
       ],
@@ -1072,7 +1110,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2019",
+      "month": "12",
       "categories": [
         "Oil"
       ],
@@ -1097,7 +1136,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2019",
+      "month": "02",
       "categories": [
         "Oil"
       ],
@@ -1122,7 +1162,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2018",
+      "month": "10",
       "categories": [
         "Oil"
       ],
@@ -1172,7 +1213,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2020",
+      "month": "04",
       "categories": [
         "Oil"
       ],
@@ -1222,7 +1264,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2020",
+      "month": "07",
       "categories": [
         "Oil"
       ],
@@ -1247,7 +1290,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2020",
+      "month": "08",
       "categories": [
         "Oil"
       ],
@@ -1272,7 +1316,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2020",
+      "month": "09",
       "categories": [
         "Oil"
       ],
@@ -1297,7 +1342,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2021",
+      "month": "03",
       "categories": [
         "Oil"
       ],
@@ -1322,7 +1368,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2021",
+      "month": "04",
       "categories": [
         "Oil"
       ],
@@ -1347,7 +1394,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2021",
+      "month": "06",
       "categories": [
         "Oil"
       ],
@@ -1372,7 +1420,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2021",
+      "month": "07",
       "categories": [
         "Oil"
       ],
@@ -1397,7 +1446,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2021",
+      "month": "09",
       "categories": [
         "Oil"
       ],
@@ -1422,7 +1472,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2021",
+      "month": "10",
       "categories": [
         "Oil"
       ],
@@ -1447,7 +1498,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2021",
+      "month": "11",
       "categories": [
         "Oil"
       ],
@@ -1472,7 +1524,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2022",
+      "month": "03",
       "categories": [
         "Oil"
       ],
@@ -1497,7 +1550,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2022",
+      "month": "10",
       "categories": [
         "Oil"
       ],
@@ -1522,7 +1576,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2023",
+      "month": "01",
       "categories": [
         "Oil"
       ],
@@ -1547,7 +1602,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2023",
+      "month": "06",
       "categories": [
         "Oil"
       ],
@@ -1597,7 +1653,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2023",
+      "month": "11",
       "categories": [
         "Oil"
       ],
@@ -1622,7 +1679,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2023",
+      "month": "10",
       "categories": [
         "Oil"
       ],
@@ -1647,7 +1705,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2024",
+      "month": "01",
       "categories": [
         "Oil"
       ],
@@ -1672,7 +1731,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2024",
+      "month": "02",
       "categories": [
         "Oil"
       ],
@@ -1697,7 +1757,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2021",
+      "month": "01",
       "categories": [
         "Oil"
       ],
@@ -1722,7 +1783,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2025",
+      "month": "07",
       "categories": [
         "Oil"
       ],
@@ -1747,7 +1809,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2026",
+      "month": "06",
       "categories": [
         "Oil"
       ],
@@ -1772,7 +1835,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2022",
+      "month": "05",
       "categories": [
         "Oil"
       ],
@@ -1798,6 +1862,7 @@
       "width": "80",
       "height": "90",
       "year": "2025",
+      "month": "11",
       "categories": [
         "Oil",
         "Best"
@@ -1823,7 +1888,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2025",
+      "month": "03",
       "categories": [
         "Oil"
       ],
@@ -1848,7 +1914,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2026",
+      "month": "01",
       "categories": [
         "Oil"
       ],
@@ -2048,7 +2115,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2018",
+      "month": "05",
       "categories": [
         "Oil"
       ],
@@ -2073,7 +2141,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2019",
+      "month": "03",
       "categories": [
         "Oil"
       ],
@@ -2098,7 +2167,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2018",
+      "month": "07",
       "categories": [
         "Oil"
       ],
@@ -2123,7 +2193,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2020",
+      "month": "05",
       "categories": [
         "Oil"
       ],
@@ -2148,7 +2219,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2020",
+      "month": "06",
       "categories": [
         "Oil"
       ],
@@ -2173,7 +2245,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2020",
+      "month": "11",
       "categories": [
         "Oil"
       ],
@@ -2198,7 +2271,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2021",
+      "month": "04",
       "categories": [
         "Oil"
       ],
@@ -2223,7 +2297,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2022",
+      "month": "01",
       "categories": [
         "Oil"
       ],
@@ -2248,7 +2323,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2022",
+      "month": "02",
       "categories": [
         "Oil"
       ],
@@ -2273,7 +2349,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2022",
+      "month": "04",
       "categories": [
         "Oil"
       ],
@@ -2298,7 +2375,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2022",
+      "month": "09",
       "categories": [
         "Oil"
       ],
@@ -2323,7 +2401,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2023",
+      "month": "03",
       "categories": [
         "Oil"
       ],
@@ -2373,7 +2452,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2018",
+      "month": "09",
       "categories": [
         "Oil"
       ],
@@ -2398,7 +2478,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2020",
+      "month": "03",
       "categories": [
         "Oil"
       ],
@@ -2423,7 +2504,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2019",
+      "month": "04",
       "categories": [
         "Oil"
       ],
@@ -2448,7 +2530,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2012",
+      "month": "11",
       "categories": [
         "Mixed technique"
       ],
@@ -2475,7 +2558,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2012",
+      "month": "09",
       "categories": [
         "Mixed technique"
       ],
@@ -2529,7 +2613,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2013",
+      "month": "09",
       "categories": [
         "Mixed technique"
       ],
@@ -2556,7 +2641,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2012",
+      "month": "12",
       "categories": [
         "Mixed technique"
       ],
@@ -2637,7 +2723,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2011",
+      "month": "08",
       "categories": [
         "Mixed technique"
       ],
@@ -2718,7 +2805,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2013",
+      "month": "10",
       "categories": [
         "Mixed technique"
       ],
@@ -2745,7 +2833,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2014",
+      "month": "02",
       "categories": [
         "Mixed technique"
       ],
@@ -2772,7 +2861,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2014",
+      "month": "02",
       "categories": [
         "Mixed technique"
       ],
@@ -2799,7 +2889,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2011",
+      "month": "04",
       "categories": [
         "Mixed technique"
       ],
@@ -2826,7 +2917,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2012",
+      "month": "10",
       "categories": [
         "Mixed technique"
       ],
@@ -2853,7 +2945,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2012",
+      "month": "05",
       "categories": [
         "Mixed technique"
       ],
@@ -2880,7 +2973,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2013",
+      "month": "04",
       "categories": [
         "Mixed technique"
       ],
@@ -2907,7 +3001,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2012",
+      "month": "11",
       "categories": [
         "Mixed technique"
       ],
@@ -2934,7 +3029,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2014",
+      "month": "01",
       "categories": [
         "Mixed technique"
       ],
@@ -2961,7 +3057,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2015",
+      "month": "01",
       "categories": [
         "Mixed technique"
       ],
@@ -2988,7 +3085,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2013",
+      "month": "07",
       "categories": [
         "Mixed technique"
       ],
@@ -3015,7 +3113,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2013",
+      "month": "06",
       "categories": [
         "Mixed technique"
       ],
@@ -3042,7 +3141,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2014",
+      "month": "04",
       "categories": [
         "Mixed technique"
       ],
@@ -3096,7 +3196,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2014",
+      "month": "12",
       "categories": [
         "Mixed technique"
       ],
@@ -3123,7 +3224,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2012",
+      "month": "12",
       "categories": [
         "Mixed technique"
       ],
@@ -3150,7 +3252,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2013",
+      "month": "06",
       "categories": [
         "Mixed technique"
       ],
@@ -3177,7 +3280,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2015",
+      "month": "02",
       "categories": [
         "Mixed technique"
       ],
@@ -3204,7 +3308,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2013",
+      "month": "04",
       "categories": [
         "Mixed technique"
       ],
@@ -3231,7 +3336,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2015",
+      "month": "01",
       "categories": [
         "Mixed technique"
       ],
@@ -3258,7 +3364,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2014",
+      "month": "04",
       "categories": [
         "Mixed technique"
       ],
@@ -3285,7 +3392,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2015",
+      "month": "01",
       "categories": [
         "Mixed technique"
       ],
@@ -3312,7 +3420,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2013",
+      "month": "10",
       "categories": [
         "Mixed technique"
       ],
@@ -3339,7 +3448,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2015",
+      "month": "04",
       "categories": [
         "Mixed technique"
       ],
@@ -3366,7 +3476,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2016",
+      "month": "04",
       "categories": [
         "Mixed technique"
       ],
@@ -3391,7 +3502,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2017",
+      "month": "08",
       "categories": [
         "Mixed technique"
       ],
@@ -3416,7 +3528,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2016",
+      "month": "08",
       "categories": [
         "Mixed technique"
       ],
@@ -3441,7 +3554,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2016",
+      "month": "03",
       "categories": [
         "Mixed technique"
       ],
@@ -3466,7 +3580,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2017",
+      "month": "09",
       "categories": [
         "Mixed technique"
       ],
@@ -3491,7 +3606,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2014",
+      "month": "10",
       "categories": [
         "Mixed technique"
       ],
@@ -3516,7 +3632,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2015",
+      "month": "05",
       "categories": [
         "Mixed technique"
       ],
@@ -3541,7 +3658,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2017",
+      "month": "04",
       "categories": [
         "Oil"
       ],
@@ -3566,7 +3684,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2017",
+      "month": "01",
       "categories": [
         "Oil"
       ],
@@ -3591,7 +3710,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2016",
+      "month": "03",
       "categories": [
         "Oil"
       ],
@@ -3616,7 +3736,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2017",
+      "month": "08",
       "categories": [
         "Oil"
       ],
@@ -3641,7 +3762,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2016",
+      "month": "04",
       "categories": [
         "Oil"
       ],
@@ -3691,7 +3813,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2018",
+      "month": "11",
       "categories": [
         "Oil"
       ],
@@ -3716,7 +3839,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2017",
+      "month": "07",
       "categories": [
         "Oil"
       ],
@@ -3741,7 +3865,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2017",
+      "month": "04",
       "categories": [
         "Oil"
       ],
@@ -3766,7 +3891,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2016",
+      "month": "09",
       "categories": [
         "Oil"
       ],
@@ -3791,7 +3917,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2017",
+      "month": "09",
       "categories": [
         "Mixed technique"
       ],
@@ -3816,7 +3943,8 @@
       },
       "width": "60",
       "height": "60",
-      "year": "",
+      "year": "2017",
+      "month": "11",
       "categories": [
         "Oil"
       ],
@@ -3841,7 +3969,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2018",
+      "month": "01",
       "categories": [
         "Oil"
       ],
@@ -3866,7 +3995,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2018",
+      "month": "01",
       "categories": [
         "Oil"
       ],
@@ -3941,7 +4071,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2019",
+      "month": "05",
       "categories": [
         "Oil"
       ],
@@ -3966,7 +4097,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2019",
+      "month": "11",
       "categories": [
         "Oil"
       ],
@@ -3991,7 +4123,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2018",
+      "month": "06",
       "categories": [
         "Oil"
       ],
@@ -4016,7 +4149,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2012",
+      "month": "03",
       "categories": [
         "Additional"
       ],
@@ -4066,7 +4200,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2011",
+      "month": "03",
       "categories": [
         "Additional"
       ],
@@ -4141,7 +4276,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2010",
+      "month": "06",
       "categories": [
         "Additional"
       ],
@@ -4166,7 +4302,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2011",
+      "month": "08",
       "categories": [
         "Additional"
       ],
@@ -4216,7 +4353,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2011",
+      "month": "04",
       "categories": [
         "Additional"
       ],
@@ -4241,7 +4379,8 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2016",
+      "month": "05",
       "categories": [
         "Additional"
       ],

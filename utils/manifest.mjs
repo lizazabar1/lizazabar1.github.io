@@ -1,10 +1,14 @@
 // A release is constructed from public artwork fields only. Never serialize a journal record.
-export const fields=['src','ref','title','en','technique','techEn','year','height','width','kind','additional','sold','home','position','night','red','book','hidden','sequence','px','py','parts']
+export const fields=['src','ref','title','en','technique','techEn','year','month','height','width','kind','additional','sold','home','position','night','red','book','hidden','sequence','px','py','parts']
 export function clean(w){
  const result={}
  for(const key of fields){
    const v=w[key]
-   if(['additional','sold','night','red','book','hidden'].includes(key)){
+   if(key==='month'){
+     // Keep older releases and year-only entries byte-compatible.
+     if(v===undefined||v==='')continue
+     if(typeof v!=='string'||!/^(0[1-9]|1[0-2])$/.test(v)||!w.year)throw Error('month')
+   }else if(['additional','sold','night','red','book','hidden'].includes(key)){
      if(typeof v!=='boolean')throw Error(key)
    }else if(['home','position','sequence','px','py','parts'].includes(key)){
      if(!Number.isSafeInteger(v)||v<0||v>(key==='parts'?12:1000000))throw Error(key)
@@ -27,6 +31,7 @@ export function manifest(items){
  const artworks=items.map(w=>({
    src:w.src,metadata:{
     title:{he:w.title,en:w.en},technique:{he:w.technique,en:w.techEn},width:w.width,height:w.height,year:w.year,
+    ...(w.month?{month:w.month}:{}),
     categories:[w.kind,...(w.home?['Best']:[])],reference:w.ref,sold:w.sold,
     pixelWidth:w.px||undefined,pixelHeight:w.py||undefined,
     homeOrder:w.home,position:w.position,

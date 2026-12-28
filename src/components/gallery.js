@@ -225,7 +225,7 @@ export default function Gallery({category, heading, collection}) {
             loading={position<6?'eager':'lazy'} width={art.metadata?.pixelWidth}
             height={art.metadata?.pixelHeight} className="w-full h-auto"/>
           {(caption || art.metadata.sold) && <span className="galleryCredit">
-            {caption && <span dir="auto" className="workTitle block text-center mt-2 text-zinc-900">{caption}</span>}
+            {caption && <span dir={he?'rtl':'ltr'} className={'workTitle block text-center mt-2 '+(art.metadata.title?.[language]?'text-zinc-900':'text-sm text-zinc-600')}>{caption}</span>}
             {art.metadata.sold && <span dir="auto" className="collectionMark">
               {formats.ownership(art.metadata,language)}
             </span>}
