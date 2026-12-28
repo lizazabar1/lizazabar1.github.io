@@ -1,4 +1,5 @@
 'use client'
+import Painting from '../components/Painting'
 
 import {phoneView, usePaintingSwipe} from '../components/usePaintingSwipe'
 import {useMobileSlideshow} from '../components/useMobileSlideshow'
@@ -12,7 +13,6 @@ import Socials from '../components/socials'
 import FullscreenArtwork from '../components/FullscreenArtwork'
 import './home.css'
 
-const featured = ['rachel-leah','oils-034','icon','gates','stones'].map(name=>'/images/'+name+'.jpg')
 const pad = n => String(n).padStart(2,'0')
 
 // Touchscreens scroll the strip natively. Allow the same gesture with a
@@ -168,7 +168,7 @@ function Showcase({works,language}) {
         {works.map((art,i)=><button key={art.src} type="button"
           aria-pressed={choice===i} onClick={()=>go(i)}
           title={formats.title(art.metadata,language)}>
-          <img alt={formats.title(art.metadata,language)} src={art.src}/>
+          <Painting size="small" alt={formats.title(art.metadata,language)} src={art.src}/>
         </button>)}
       </div>
       <div className="paging">
@@ -178,7 +178,7 @@ function Showcase({works,language}) {
       </div>
     </section>
     <button className="canvas" ref={canvas} {...swipe} type="button" onClick={open} aria-label={full+' — '+title}>
-      {!fullscreen && <img src={work.src} alt={title} fetchPriority="high"/>}
+      {!fullscreen && <Painting size={swipe['data-detail']?'large':'view'} src={work.src} alt={title} fetchPriority="high"/>}
     </button>
     {fullscreen && <FullscreenArtwork onExit={()=>setFullscreen(false)}
       src={work.src} title={title} he={he} leftIsNext={he} left={left} right={right}/>}
@@ -192,9 +192,7 @@ export default function Home() {
   const he=language==='he'
   useEffect(()=>{
     fetch('/artworks.json',{cache:'no-cache'}).then(r=>r.json()).then(list=>{
-      const byPath=new Map(list.map(a=>[a.src,a]))
-      const old=list.filter(a=>a.metadata.categories.includes('Best')).map(a=>a.src)
-      setItems([...new Set([...featured,...old])].map(src=>byPath.get(src)).filter(Boolean))
+      setItems(list.filter(a=>a.metadata.homeOrder).sort((a,b)=>a.metadata.homeOrder-b.metadata.homeOrder))
     }).catch(()=>setFailed(true))
   },[])
   const works=items.filter(a=>!selection.curation.removed.includes(a.src)).map(a=>classify(a,selection.curation))

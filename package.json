@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build && node scripts/publish-catalog.mjs",
+    "build": "next build && node scripts/sizes.mjs",
     "start": "next start",
     "lint": "eslint",
     "export": "next export",
@@ -18,7 +18,8 @@
     "react": "19.1.0",
     "react-country-flag": "^3.1.0",
     "react-dom": "19.1.0",
-    "react-icons": "^5.5.0"
+    "react-icons": "^5.5.0",
+    "sharp": "0.34.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

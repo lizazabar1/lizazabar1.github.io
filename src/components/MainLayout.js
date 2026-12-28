@@ -1,4 +1,5 @@
 'use client'
+import Painting from './Painting'
 
 import "./navigation.css";
 import {usePaintingSwipe} from './usePaintingSwipe'
@@ -139,7 +140,7 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
     <div className="viewerStage">
       <button type="button" className="viewerImage" {...swipe} aria-label={toggleLabel}
         onClick={() => setImageOnly(value => !value)}>
-        <img key={art.src} src={art.src} alt={title} draggable={false} />
+        <Painting size="large" key={art.src} src={art.src} alt={title} draggable={false} />
       </button>
       {!imageOnly && multiple && <>
         <button type="button" className="viewerControl viewerPrev" onClick={prev}

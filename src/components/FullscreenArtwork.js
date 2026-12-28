@@ -1,4 +1,5 @@
 'use client'
+import Painting from './Painting'
 
 import { useLayoutEffect, useRef, useState } from 'react'
 import {usePaintingSwipe} from './usePaintingSwipe'
@@ -80,7 +81,7 @@ export default function FullscreenArtwork({ onExit, src, title, he, left, right,
     onClose={event => { if (!event.currentTarget.open) onExit() }}>
     <div className="roomStage" ref={stage}>
       <div className="zoomArea" {...swipe}>
-        <img key={src} className={zoom ? 'magnified' : ''} alt={title} src={src} onClick={magnify}/>
+        <Painting size="large" key={src} className={zoom ? 'magnified' : ''} alt={title} src={src} onClick={magnify}/>
       </div>
       <button type="button" className="exitRoom" aria-label={he ? 'סגירה' : 'Close'}
         onClick={onExit}><X/></button>

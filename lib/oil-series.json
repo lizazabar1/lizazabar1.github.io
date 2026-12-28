@@ -1,16 +1,16 @@
 {
   "night": [
-    "/images/oils-043.jpg",
     "/images/oils-037.jpg",
     "/images/oils-038.jpg",
     "/images/oils-039.jpg",
     "/images/oils-040.jpg",
     "/images/oils-041.jpg",
-    "/images/oils-042.jpg"
+    "/images/oils-042.jpg",
+    "/images/oils-043.jpg"
   ],
   "red-flowers": [
-    "/images/mixed-017.jpg",
     "/images/mixed-012.jpg",
-    "/images/mixed-015.jpg"
+    "/images/mixed-015.jpg",
+    "/images/mixed-017.jpg"
   ]
 }

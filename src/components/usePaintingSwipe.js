@@ -1,6 +1,6 @@
 'use client'
 
-import {useLayoutEffect, useRef} from 'react'
+import {useLayoutEffect, useRef, useState} from 'react'
 
 export const phoneView = '(max-width: 767px), (max-width: 960px) and (max-height: 500px) and (pointer: coarse)'
 
@@ -34,6 +34,7 @@ function transform(surface, start, now, base) {
 }
 
 export function usePaintingSwipe(src, left, right, onPinch, fullscreen = false) {
+  const [detail,setDetail]=useState(null)
   const gesture = useRef({points:new Map(), view:initial})
   const g = gesture.current
 
@@ -77,6 +78,7 @@ export function usePaintingSwipe(src, left, right, onPinch, fullscreen = false) 
   }
 
   return {
+    'data-detail':src && detail===src ? 'true' : undefined,
     onPointerDown(e) {
       if (!src || e.button !== 0 || !matchMedia(phoneView).matches) return
       if (!g.points.size) g.blockClick = false
@@ -84,6 +86,7 @@ export function usePaintingSwipe(src, left, right, onPinch, fullscreen = false) 
       e.currentTarget.setPointerCapture(e.pointerId)
       if (g.points.size === 2) {
         g.blockClick = true
+        setDetail(src)
         onPinch?.()
       }
       rebase()
