@@ -4,9 +4,9 @@ import {useEffect, useState} from 'react'
 
 // Link stages to the stable source filenames, independent of titles and gallery order.
 const underpaintings = {
-  '/images/icon.jpg': '/underpaint/icon.webp',
-  '/images/nov 24 - Copy.jpg': '/underpaint/above.webp',
-  '/images/oils-034.jpg': '/underpaint/oils-034.webp',
+  '/images/icon.jpg': '/underpaint/icon.webp?v=aligned1',
+  '/images/nov 24 - Copy.jpg': '/underpaint/above.webp?v=aligned1',
+  '/images/oils-034.jpg': '/underpaint/oils-034.webp?v=aligned1',
 }
 
 export function usePaintingVersion(src, he) {

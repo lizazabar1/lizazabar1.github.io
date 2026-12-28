@@ -74,6 +74,12 @@ function inquiry(title,year,he) {
   return 'mailto:lizazabar@gmail.com?subject='+encodeURIComponent(title+' ('+year+')')+'&body='+encodeURIComponent(message)
 }
 
+// A new fullscreen session always opens on the finished work.
+function HomeFullscreen({src, he, ...controls}) {
+  const version = usePaintingVersion(src, he)
+  return <FullscreenArtwork {...controls} he={he} version={version}/>
+}
+
 function Showcase({works,language}) {
   const he = language==='he'
   const tr = (h,e)=>he?h:e
@@ -84,7 +90,6 @@ function Showcase({works,language}) {
   const [fullscreen, setFullscreen] = useState(false)
   const choice = index % works.length
   const work = works[choice]
-  const version = usePaintingVersion(fullscreen ? work.src : null, he)
   const m = work.metadata
   const title = formats.title(m,language)
   const prev = tr('הקודם','Previous')
@@ -182,8 +187,8 @@ function Showcase({works,language}) {
     <button className="canvas" ref={canvas} {...swipe} type="button" onClick={open} aria-label={full+' — '+title}>
       {!fullscreen && <Painting size={swipe['data-detail']?'large':'view'} src={work.src} alt={title} fetchPriority="high"/>}
     </button>
-    {fullscreen && <FullscreenArtwork onExit={()=>setFullscreen(false)}
-      version={version} title={title} he={he} leftIsNext={he} left={left} right={right}/>}
+    {fullscreen && <HomeFullscreen onExit={()=>setFullscreen(false)}
+      src={work.src} title={title} he={he} leftIsNext={he} left={left} right={right}/>}
   </div>
 }
 

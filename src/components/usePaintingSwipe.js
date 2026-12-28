@@ -170,15 +170,17 @@ export function usePaintingSwipe(src, left, right, onPinch, mode = 'home', toggl
       const mouse = viewer && (e.nativeEvent.pointerType || g.pointerType || 'mouse') === 'mouse'
       const f = frame(e.currentTarget)
       const p = point(e)
-      const switchStage = toggleVersion && !outside(f,p,g.view) && (mouse || g.view.scale === 1)
+      // A quick second click may arrive while the fullscreen image is decoding.
+      const switchStage = toggleVersion && (!f || !outside(f,p,g.view)) && (mouse || g.view.scale === 1)
       if (!switchStage && !g.blockClick && g.view.scale === 1) {
         // Preserve taps on mobile and clicks on the black margins for details.
         if (mouse ? outside(f,p) : mode !== 'fullscreen') return
       }
       e.preventDefault()
       e.stopPropagation()
-      if (g.blockClick || !f) return
+      if (g.blockClick) return
       if (switchStage) return toggleVersion()
+      if (!f) return
       const target = mouse ? f.center : p
       show(e.currentTarget, g.view.scale > 1 ? initial :
         transform(f, {...p,span:1}, {...target,span:2}, initial))
