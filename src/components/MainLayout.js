@@ -1,5 +1,5 @@
 'use client'
-import Painting from './Painting'
+import {ViewerPainting} from './Painting'
 
 import "./navigation.css";
 import {usePaintingSwipe} from './usePaintingSwipe'
@@ -143,7 +143,7 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
       <button type="button" className="viewerImage" {...swipe}
         aria-label={version.label || toggleLabel} title={version.label}
         onClick={() => setImageOnly(value => !value)}>
-        <Painting size="large" key={art.src} src={version.displayed} alt={[title, version.stage].filter(Boolean).join(' — ')} draggable={false} />
+        <ViewerPainting key={art.src} version={version} title={title}/>
       </button>
       {!imageOnly && multiple && <>
         <button type="button" className="viewerControl viewerPrev" onClick={prev}
@@ -155,7 +155,10 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
     {!imageOnly && <>
       {(title || details || ownership) && <div className="viewerCaption" dir={he ? 'rtl' : 'ltr'} aria-live="polite">
         {title && <strong>{title}</strong>}
-        {(version.stage || details) && <span>{version.stage || details}</span>}
+        {(version.stage || details) && <span className="stageDetails">
+          <span style={{visibility: version.active ? 'hidden' : 'visible'}}>{details}</span>
+          {version.stage && <span>{version.stage}</span>}
+        </span>}
         {ownership && <span className="collectionMark">{ownership}</span>}
       </div>}
       <SelectionButton art={art} large/>

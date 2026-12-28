@@ -11,25 +11,22 @@ const underpaintings = {
 
 export function usePaintingVersion(src, he) {
   const [selected, setSelected] = useState(null)
+  const [ready, setReady] = useState(null)
   const [failed, setFailed] = useState(null)
   const early = underpaintings[src]
 
   useEffect(() => {
     setSelected(null)
+    setReady(null)
     setFailed(null)
-    if (!early) return
-    // Warm the cache only for the work being viewed. No extra gallery thumbnails.
-    const preview = new Image()
-    preview.fetchPriority = 'low'
-    preview.onerror = () => setFailed(early)
-    preview.src = early
-    return () => { preview.onerror = null }
-  }, [src, early])
+  }, [src])
 
-  if (!early || failed === early) return {src, displayed:src}
-  const active = selected === early
+  if (!early || failed === early) return {src}
+  const active = selected === early && ready === early
   return {
-    src, displayed:active ? early : src, active,
+    src, early, active,
+    onLoad:() => setReady(early),
+    onError:() => setFailed(early),
     toggle:() => setSelected(value => value === early ? null : early),
     label:active
       ? (he ? 'לחיצה לחזרה לציור הסופי' : 'Click to return to the finished painting')

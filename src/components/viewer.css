@@ -28,7 +28,21 @@ html:has(.artViewer[open]), body:has(.artViewer[open]) {
   height: 100%;
   object-fit: contain;
 }
-.viewerImage {outline-offset: -3px}
+.viewerImage {position: relative; outline-offset: -3px}
+.underpainting {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 550ms ease-in-out;
+}
+.underpainting[data-visible="true"] {opacity: 1}
+@media (prefers-reduced-motion: reduce) {
+  .underpainting {transition: none}
+}
+/* Reserve the details line even when the shorter stage label is showing. */
+.stageDetails {display: grid}
+.stageDetails > span {grid-area: 1 / 1}
 .viewerControl {
   position: absolute;
   top: 50%;

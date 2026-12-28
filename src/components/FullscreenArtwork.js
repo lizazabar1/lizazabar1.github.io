@@ -1,5 +1,5 @@
 'use client'
-import Painting from './Painting'
+import {ViewerPainting} from './Painting'
 
 import { useLayoutEffect, useRef, useState } from 'react'
 import {usePaintingSwipe} from './usePaintingSwipe'
@@ -76,7 +76,7 @@ export default function FullscreenArtwork({ onExit, version, title, he, left, ri
             if (!e.repeat) version.toggle()
           }
         }}>
-        <Painting size="large" key={version.src} alt={[title, version.stage].filter(Boolean).join(' — ')} src={version.displayed} draggable={false}/>
+        <ViewerPainting key={version.src} version={version} title={title}/>
       </div>
       <button type="button" className="exitRoom" aria-label={he ? 'סגירה' : 'Close'}
         onClick={onExit}><X/></button>
