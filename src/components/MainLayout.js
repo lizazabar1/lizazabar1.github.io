@@ -80,8 +80,8 @@ function SiteHeader() {
           {labels[key] || STRINGS.titles[key][language]}
         </Link>
       })}
-      <a className="managementLink" href="http://127.0.0.1:8781/" rel="noreferrer noopener"
-        title={he?'גישה מקומית במחשב הניהול בלבד':'Local access on the management computer only'}>
+      <a className="managementLink" href="https://liza-art-journal-d71a.web.app/" rel="noreferrer noopener"
+        title={he?'כניסה ליומן הפרטי באמצעות Google':'Sign in to the private journal with Google'}>
         {he?'ניהול אתר':'Site management'}
       </a>
     </nav>
