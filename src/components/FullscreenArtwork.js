@@ -6,7 +6,7 @@ import {usePaintingSwipe} from './usePaintingSwipe'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 
 // Reuse the same immersive viewer from the home page and the gallery dialog.
-export default function FullscreenArtwork({ onExit, src, title, he, left, right, leftIsNext = false }) {
+export default function FullscreenArtwork({ onExit, version, title, he, left, right, leftIsNext = false }) {
   const dialog = useRef(null)
   const stage = useRef(null)
   const timer = useRef(null)
@@ -50,7 +50,7 @@ export default function FullscreenArtwork({ onExit, src, title, he, left, right,
     wake()
   }
 
-  const swipe = usePaintingSwipe(src, () => move(left), () => move(right), null, 'fullscreen')
+  const swipe = usePaintingSwipe(version.src, () => move(left), () => move(right), null, 'fullscreen', version.toggle)
 
   function keys(event) {
     event.stopPropagation()
@@ -67,8 +67,16 @@ export default function FullscreenArtwork({ onExit, src, title, he, left, right,
     onPointerMove={wake} onPointerDown={wake} onKeyDown={keys}
     onClose={event => { if (!event.currentTarget.open) onExit() }}>
     <div className="roomStage" ref={stage}>
-      <div className="zoomArea" {...swipe}>
-        <Painting size="large" key={src} alt={title} src={src} draggable={false}/>
+      <div className="zoomArea" {...swipe} title={version.label}
+        role={version.toggle ? 'button' : undefined} tabIndex={version.toggle ? 0 : undefined}
+        aria-label={version.label}
+        onKeyDown={e=>{
+          if (version.toggle && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault()
+            if (!e.repeat) version.toggle()
+          }
+        }}>
+        <Painting size="large" key={version.src} alt={[title, version.stage].filter(Boolean).join(' — ')} src={version.displayed} draggable={false}/>
       </div>
       <button type="button" className="exitRoom" aria-label={he ? 'סגירה' : 'Close'}
         onClick={onExit}><X/></button>

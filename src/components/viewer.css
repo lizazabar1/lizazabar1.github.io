@@ -140,6 +140,7 @@ html:has(.blackRoom[open]), body:has(.blackRoom[open]) {overflow:hidden;overscro
 .viewerImage[data-margin] {cursor:pointer}
 .zoomArea[data-margin] {cursor:default}
 [data-zoomed] img {transform:var(--painting-transform);cursor:zoom-out}
+[data-versions]:not([data-margin]) img {cursor:pointer}
 [data-zoomed]:active img {cursor:grabbing}
 .blackRoom button {display:grid;place-items:center;position:absolute;top:calc(50% - 23px);background:#1119;color:#fff;cursor:pointer;width:46px;height:46px;border-radius:50%;transition:opacity .3s}
 .blackRoom .exitRoom {top:14px;right:14px}

@@ -11,6 +11,7 @@ import {formats} from '../../utils/formats'
 import {classify} from '../../utils/curation.mjs'
 import Socials from '../components/socials'
 import FullscreenArtwork from '../components/FullscreenArtwork'
+import {usePaintingVersion} from '../components/usePaintingVersion'
 import './home.css'
 
 const pad = n => String(n).padStart(2,'0')
@@ -83,6 +84,7 @@ function Showcase({works,language}) {
   const [fullscreen, setFullscreen] = useState(false)
   const choice = index % works.length
   const work = works[choice]
+  const version = usePaintingVersion(fullscreen ? work.src : null, he)
   const m = work.metadata
   const title = formats.title(m,language)
   const prev = tr('הקודם','Previous')
@@ -181,7 +183,7 @@ function Showcase({works,language}) {
       {!fullscreen && <Painting size={swipe['data-detail']?'large':'view'} src={work.src} alt={title} fetchPriority="high"/>}
     </button>
     {fullscreen && <FullscreenArtwork onExit={()=>setFullscreen(false)}
-      src={work.src} title={title} he={he} leftIsNext={he} left={left} right={right}/>}
+      version={version} title={title} he={he} leftIsNext={he} left={left} right={right}/>}
   </div>
 }
 

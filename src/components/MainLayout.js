@@ -3,6 +3,7 @@ import Painting from './Painting'
 
 import "./navigation.css";
 import {usePaintingSwipe} from './usePaintingSwipe'
+import {usePaintingVersion} from './usePaintingVersion'
 import "./viewer.css";
 import FullscreenArtwork from "./FullscreenArtwork";
 import localFont from "next/font/local";
@@ -97,7 +98,8 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
   const he = language === 'he'
   const panel = useRef(null)
   const [fullscreen, setFullscreen] = useState(false)
-  const swipe = usePaintingSwipe(fullscreen ? null : art.src, multiple ? prev : null, multiple ? next : null, null, 'viewer')
+  const version = usePaintingVersion(art.src, he)
+  const swipe = usePaintingSwipe(fullscreen ? null : art.src, multiple ? prev : null, multiple ? next : null, null, 'viewer', version.toggle)
   const [imageOnly, setImageOnly] = useState(false)
   const metadata = art.metadata && classify(art, selection.curation).metadata
   const title = formats.title(metadata, language)
@@ -124,7 +126,7 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
   }
 
   if (fullscreen) return <FullscreenArtwork onExit={() => setFullscreen(false)}
-    src={art.src} title={title} he={he} left={multiple ? prev : null} right={multiple ? next : null}/>
+    version={version} title={title} he={he} left={multiple ? prev : null} right={multiple ? next : null}/>
 
   return (
   <dialog ref={panel} className="artViewer" dir="ltr"
@@ -138,9 +140,10 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
         aria-label={he ? 'סגירה' : 'Close'}><X size={24}/></button>
     </div>}
     <div className="viewerStage">
-      <button type="button" className="viewerImage" {...swipe} aria-label={toggleLabel}
+      <button type="button" className="viewerImage" {...swipe}
+        aria-label={version.label || toggleLabel} title={version.label}
         onClick={() => setImageOnly(value => !value)}>
-        <Painting size="large" key={art.src} src={art.src} alt={title} draggable={false} />
+        <Painting size="large" key={art.src} src={version.displayed} alt={[title, version.stage].filter(Boolean).join(' — ')} draggable={false} />
       </button>
       {!imageOnly && multiple && <>
         <button type="button" className="viewerControl viewerPrev" onClick={prev}
@@ -152,7 +155,7 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
     {!imageOnly && <>
       {(title || details || ownership) && <div className="viewerCaption" dir={he ? 'rtl' : 'ltr'} aria-live="polite">
         {title && <strong>{title}</strong>}
-        {details && <span>{details}</span>}
+        {(version.stage || details) && <span>{version.stage || details}</span>}
         {ownership && <span className="collectionMark">{ownership}</span>}
       </div>}
       <SelectionButton art={art} large/>
