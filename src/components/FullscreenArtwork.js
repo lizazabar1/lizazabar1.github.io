@@ -11,7 +11,6 @@ export default function FullscreenArtwork({ onExit, src, title, he, left, right,
   const stage = useRef(null)
   const timer = useRef(null)
   const [quiet, setQuiet] = useState(false)
-  const [zoom, setZoom] = useState(false)
   const prev = he ? 'הקודם' : 'Previous'
   const next = he ? 'הבא' : 'Next'
 
@@ -47,12 +46,11 @@ export default function FullscreenArtwork({ onExit, src, title, he, left, right,
 
   function move(direction) {
     if (!direction) return
-    setZoom(false)
     direction()
     wake()
   }
 
-  const swipe = usePaintingSwipe(src, () => move(left), () => move(right), null, true)
+  const swipe = usePaintingSwipe(src, () => move(left), () => move(right), null, 'fullscreen')
 
   function keys(event) {
     event.stopPropagation()
@@ -64,24 +62,13 @@ export default function FullscreenArtwork({ onExit, src, title, he, left, right,
     }
   }
 
-  function magnify(event) {
-    const img = event.currentTarget
-    const rect = img.getBoundingClientRect()
-    const x = (event.clientX - rect.left) / rect.width
-    const y = (event.clientY - rect.top) / rect.height
-    setZoom(!zoom)
-    if (!zoom) requestAnimationFrame(() => {
-      img.parentElement?.scrollTo(x * img.width - innerWidth / 2, y * img.height - innerHeight / 2)
-    })
-  }
-
   return <dialog ref={dialog} className={'blackRoom' + (quiet ? ' quiet' : '')}
     aria-label={title || (he ? 'מסך מלא' : 'Full screen')} dir="ltr"
     onPointerMove={wake} onPointerDown={wake} onKeyDown={keys}
     onClose={event => { if (!event.currentTarget.open) onExit() }}>
     <div className="roomStage" ref={stage}>
       <div className="zoomArea" {...swipe}>
-        <Painting size="large" key={src} className={zoom ? 'magnified' : ''} alt={title} src={src} onClick={magnify}/>
+        <Painting size="large" key={src} alt={title} src={src} draggable={false}/>
       </div>
       <button type="button" className="exitRoom" aria-label={he ? 'סגירה' : 'Close'}
         onClick={onExit}><X/></button>

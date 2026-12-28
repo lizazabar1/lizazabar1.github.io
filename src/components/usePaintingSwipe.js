@@ -15,25 +15,40 @@ function measure(points) {
   return {x:(a.x+b.x)/2, y:(a.y+b.y)/2, span:Math.max(1, Math.hypot(a.x-b.x,a.y-b.y))}
 }
 
-function transform(surface, start, now, base) {
+// Account for the black margins left by object-fit: contain.
+function frame(surface) {
   const img = surface.querySelector('img')
-  if (!img?.naturalWidth) return initial
-  const rect = surface.getBoundingClientRect()
-  const {width, height} = rect
-  const scale = Math.max(1, Math.min(5, base.scale * now.span / start.span))
-  if (scale === 1) return initial
-  // object-fit: contain leaves space around the actual painted area.
+  if (!img?.naturalWidth || !img.naturalHeight) return null
+  const {left, top, width, height} = surface.getBoundingClientRect()
+  if (!width || !height) return null
   const fit = Math.min(width/img.naturalWidth, height/img.naturalHeight)
-  function offset(axis, center, size, painted) {
-    const value = now[axis]-center - (start[axis]-center-base[axis]) * scale/base.scale
-    return clamp(value, Math.max(0, (painted*fit*scale-size)/2))
+  return {
+    width, height, center:{x:left+width/2, y:top+height/2},
+    paintedWidth:img.naturalWidth*fit, paintedHeight:img.naturalHeight*fit
   }
-  return {scale,
-    x:offset('x', rect.left+width/2, width, img.naturalWidth),
-    y:offset('y', rect.top+height/2, height, img.naturalHeight)}
 }
 
-export function usePaintingSwipe(src, left, right, onPinch, fullscreen = false) {
+function outside(f, p) {
+  return !f || Math.abs(p.x-f.center.x)>f.paintedWidth/2 || Math.abs(p.y-f.center.y)>f.paintedHeight/2
+}
+
+function transform(f, start, now, base) {
+  if (!f) return initial
+  const scale = Math.max(1, Math.min(5, base.scale * now.span / start.span))
+  if (scale <= 1.000001) return initial
+  function offset(axis, size, painted) {
+    const center = f.center[axis]
+    const value = now[axis]-center - (start[axis]-center-base[axis]) * scale/base.scale
+    return clamp(value, Math.max(0, (painted*scale-size)/2))
+  }
+  return {scale,
+    x:offset('x', f.width, f.paintedWidth),
+    y:offset('y', f.height, f.paintedHeight)}
+}
+
+export function usePaintingSwipe(src, left, right, onPinch, mode = 'home') {
+  const viewer = mode !== 'home'
+  const viewport = useRef(null)
   const [detail,setDetail]=useState(null)
   const gesture = useRef({points:new Map(), view:initial})
   const g = gesture.current
@@ -41,6 +56,7 @@ export function usePaintingSwipe(src, left, right, onPinch, fullscreen = false) 
   function show(surface, view) {
     g.view = view
     g.surface = surface
+    surface.removeAttribute('data-margin')
     surface.toggleAttribute('data-zoomed', view.scale > 1)
     if (view.scale === 1) surface.style.removeProperty('--painting-transform')
     else surface.style.setProperty('--painting-transform',
@@ -48,13 +64,30 @@ export function usePaintingSwipe(src, left, right, onPinch, fullscreen = false) 
   }
 
   useLayoutEffect(() => {
+    const surface = viewport.current
     function reset() {
       g.points.clear()
+      // A swipe may change src before the browser sends its trailing click.
+      // Clear blockClick only on the next pointer down.
+      surface?.removeAttribute('data-margin')
       if (g.surface) show(g.surface, initial)
       g.surface = null
     }
+    function wheel(e) {
+      if (!e.deltaY || e.ctrlKey || e.metaKey || e.altKey || g.points.size) return
+      const f = frame(surface)
+      if (!f) return
+      e.preventDefault()
+      // A fixed center keeps the same detail in view after a drag, even if
+      // the pointer is elsewhere. Normalize wheel notches and trackpad deltas.
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? f.height : 1
+      const factor = Math.exp(-clamp(e.deltaY * unit, 240) * 0.002)
+      show(surface, transform(f, {...f.center,span:1}, {...f.center,span:factor}, g.view))
+    }
+    surface?.addEventListener('wheel', wheel, {passive:false})
     window.addEventListener('resize', reset)
     return () => {
+      surface?.removeEventListener('wheel', wheel)
       window.removeEventListener('resize', reset)
       reset()
     }
@@ -68,7 +101,7 @@ export function usePaintingSwipe(src, left, right, onPinch, fullscreen = false) 
   function release(e) {
     if (!g.points.delete(e.pointerId)) return
     if (g.points.size) return rebase()
-    if (g.blockClick || g.view.scale > 1) return
+    if (g.blockClick || g.view.scale > 1 || e.pointerType === 'mouse') return
     const dx = e.clientX - g.start.x
     const dy = e.clientY - g.start.y
     if (Math.abs(dx) < 35 || Math.abs(dx) < 1.4*Math.abs(dy)) return
@@ -78,9 +111,11 @@ export function usePaintingSwipe(src, left, right, onPinch, fullscreen = false) 
   }
 
   return {
+    ...(viewer ? {ref:viewport} : {}),
     'data-detail':src && detail===src ? 'true' : undefined,
     onPointerDown(e) {
-      if (!src || e.button !== 0 || !matchMedia(phoneView).matches) return
+      if (!src || e.button !== 0 || (!viewer && !matchMedia(phoneView).matches)) return
+      g.pointerType = e.pointerType
       if (!g.points.size) g.blockClick = false
       g.points.set(e.pointerId, point(e))
       e.currentTarget.setPointerCapture(e.pointerId)
@@ -92,31 +127,48 @@ export function usePaintingSwipe(src, left, right, onPinch, fullscreen = false) 
       rebase()
     },
     onPointerMove(e) {
-      if (!g.points.has(e.pointerId)) return
+      if (!g.points.has(e.pointerId)) {
+        if (viewer && e.pointerType === 'mouse' && g.view.scale === 1)
+          e.currentTarget.toggleAttribute('data-margin', outside(frame(e.currentTarget), point(e)))
+        return
+      }
       g.points.set(e.pointerId, point(e))
       const now = measure(g.points)
-      if (g.points.size === 1 && g.base.scale === 1) return
+      if (g.points.size === 1 && g.base.scale === 1) {
+        if (e.pointerType === 'mouse' && Math.hypot(now.x-g.start.x, now.y-g.start.y)>5) g.blockClick = true
+        return
+      }
       if (Math.hypot(now.x-g.start.x, now.y-g.start.y) > 5) g.blockClick = true
-      show(e.currentTarget, transform(e.currentTarget, g.start, now, g.base))
+      show(e.currentTarget, transform(frame(e.currentTarget), g.start, now, g.base))
     },
     onPointerUp:release,
     onPointerCancel(e) {
       g.blockClick = true
       release(e)
     },
+    onLostPointerCapture(e) {
+      if (!g.points.has(e.pointerId)) return
+      g.blockClick = true
+      release(e)
+    },
     onClickCapture(e) {
-      if (!e.detail || !matchMedia(phoneView).matches) return
-      if (!g.blockClick && !fullscreen && g.view.scale === 1) return
+      if (!e.detail || (!viewer && !matchMedia(phoneView).matches)) return
+      const mouse = viewer && (e.nativeEvent.pointerType || g.pointerType || 'mouse') === 'mouse'
+      const f = frame(e.currentTarget)
+      const p = point(e)
+      if (!g.blockClick && g.view.scale === 1) {
+        // Preserve taps on mobile and clicks on the black margins for details.
+        if (mouse ? outside(f,p) : mode !== 'fullscreen') return
+      }
       e.preventDefault()
       e.stopPropagation()
-      if (g.blockClick) return
-      // Tap once to return to the whole work. Fullscreen also supports tap to enlarge.
-      const p = point(e)
+      if (g.blockClick || !f) return
+      const target = mouse ? f.center : p
       show(e.currentTarget, g.view.scale > 1 ? initial :
-        transform(e.currentTarget, {...p,span:1}, {...p,span:2}, initial))
+        transform(f, {...p,span:1}, {...target,span:2}, initial))
     },
     onDragStart(e) {
-      if (matchMedia(phoneView).matches) e.preventDefault()
+      if (viewer || matchMedia(phoneView).matches) e.preventDefault()
     }
   }
 }
