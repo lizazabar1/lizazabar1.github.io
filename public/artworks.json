@@ -2015,12 +2015,12 @@
       },
       "width": "",
       "height": "",
-      "year": "",
+      "year": "2025",
       "categories": [
         "Oil"
       ],
       "reference": "O040",
-      "sold": false,
+      "sold": true,
       "pixelWidth": 1760,
       "pixelHeight": 1253,
       "homeOrder": 0,
@@ -2070,7 +2070,7 @@
         "Oil"
       ],
       "reference": "O042",
-      "sold": false,
+      "sold": true,
       "pixelWidth": 1760,
       "pixelHeight": 1251,
       "homeOrder": 0,
