@@ -10,6 +10,10 @@ import { SelectionButton, seriesKeys } from "./selection";
 import Link from "next/link";
 import { classify } from "../../utils/curation.mjs";
 
+function WorkCount({count}) {
+  return <span dir="ltr" className="shrink-0 text-sm text-zinc-600 tabular-nums">({count})</span>;
+}
+
 // Keep both sets in their existing reading order. On desktop, start each
 // continuation just below the last caption in its own column.
 function useOilColumns(enabled, firstCount, laterCount) {
@@ -92,20 +96,26 @@ export default function Gallery({category, heading, collection}) {
     return () => controller.abort();
   }, [category, collection, additional]);
 
-  // Keep the original works together above the additions, even after a manifest rebuild.
-  const inGallery = !s.ready ? [] : items.map(a=>classify(a,s.curation)).filter(({src,metadata:m}) => {
+  const loaded = s.ready && items.length > 0;
+  const gallery = !loaded ? [] : items.map(a=>classify(a,s.curation)).filter(({src,metadata:m}) => {
     if (showRemoved) return hidden.has(src);
     if (hidden.has(src)) return false;
     if (additional) return s.selected.has(src);
-    if (!m.categories.includes(category)) return false;
-    if (!s.editing && s.selected.has(src)) return false;
-    if (subset === 'all') return true;
-    if (subset === 'review') return s.canChoose && review.includes(m.reference);
-    if (oil) return s.oilSeries[subset]?.includes(src);
-    return m.series === collection || m.collection === collection;
+    return m.categories.includes(category) && (s.editing || !s.selected.has(src));
   });
-  const available = inGallery.filter(a=>!a.metadata.sold);
-  const visible = s.availableOnly && !showRemoved ? available : inGallery;
+  function groupWorks(list, key) {
+    if (showRemoved || key === 'all') return list;
+    if (key === 'review') return list.filter(a=>s.canChoose && review.includes(a.metadata.reference));
+    if (oil) return list.filter(a=>s.oilSeries[key]?.includes(a.src));
+    return list.filter(({metadata:m})=>m.series === key || m.collection === key);
+  }
+  // Every tab counts the same filtered works it would show when opened.
+  const filtered = s.availableOnly && !showRemoved ? gallery.filter(a=>!a.metadata.sold) : gallery;
+  const byTab = Object.fromEntries(tabs.map(key=>[key, groupWorks(filtered, key)]));
+  const visible = byTab[subset] ?? byTab.all;
+  const inGallery = filtered === gallery ? visible : groupWorks(gallery, subset);
+  const countLayout = 'inline-flex items-baseline gap-1.5 ' + (he ? '' : 'flex-row-reverse ');
+  // Keep the original works together above the additions, even after a manifest rebuild.
   const prioritized = visible.filter(a=>a.metadata.position>0).sort((a,b)=>a.metadata.position-b.metadata.position);
   const first = prioritized.concat(visible.filter(a => !a.metadata.position && original.includes(a.src))
     .sort((a,b) => original.indexOf(a.src) - original.indexOf(b.src)));
@@ -114,7 +124,12 @@ export default function Gallery({category, heading, collection}) {
   const groups = useOilColumns(oil && subset === 'all', first.length, later.length);
   const rows = oil && subset !== 'all' ? [artworks] : [first,later];
   return <section className="mt-6 md:mt-0" dir={he?'rtl':'ltr'}>
-    <h1 className="text-zinc-900 text-2xl mb-3">{showRemoved ? (he?'ציורים שהוסרו':'Removed paintings') : text(heading)}</h1>
+    <h1 className="text-zinc-900 text-2xl mb-3">
+      <span className={countLayout}>
+        {showRemoved ? (he?'ציורים שהוסרו':'Removed paintings') : text(heading)}
+        {additional && loaded && !showRemoved && <WorkCount count={visible.length}/>}
+      </span>
+    </h1>
     {!showRemoved && <nav className={'flex items-center gap-x-5 gap-y-3 mb-5 flex-wrap '+
       (s.canChoose?'sticky top-0 z-10 border-y border-zinc-200 py-2':'')}>
       {!additional && tabs.map(key => <a key={key} href={'#'+key}
@@ -123,17 +138,21 @@ export default function Gallery({category, heading, collection}) {
           setSubset(key);
           if (s.canChoose) e.currentTarget.closest('section').scrollIntoView({block:'start'});
         }}
-        className={subset === key ? 'underline underline-offset-4' : 'text-zinc-600 hover:text-black'}>
-        {key === 'lighthouse' ? <>{text('fromBook')} <cite className="italic">{text(key)}</cite></>
-          : key === 'review' ? (he?'הקבצים האחרונים':'Recent files') : text(key)}
-        {s.canChoose && seriesKeys.includes(key) && ' ('+s.oilSeries[key].length+')'}
+        className={countLayout + (subset === key ? '' : 'text-zinc-600 hover:text-black')}>
+        <span className={subset === key ? 'underline underline-offset-4' : undefined}>
+          {key === 'lighthouse' ? <>{text('fromBook')} <cite className="italic">{text(key)}</cite></>
+            : key === 'review' ? (he?'הקבצים האחרונים':'Recent files') : text(key)}
+        </span>
+        {loaded && <WorkCount count={byTab[key].length}/>}
       </a>)}
       <label className="flex items-center gap-2 cursor-pointer text-base text-zinc-800">
         <input type="checkbox" className="w-4 h-4 cursor-pointer accent-teal-900"
           checked={s.availableOnly} onChange={e=>s.setAvailableOnly(e.target.checked)}/>
         {he?'זמינים לרכישה בלבד':'Available for purchase only'}
-        {s.ready && items.length>0 && <span aria-live="polite" className="text-sm text-zinc-600">({available.length})</span>}
       </label>
+      {loaded && <span className="sr-only" role="status">
+        {he ? 'עבודות בתצוגה' : 'Works shown'} {visible.length}
+      </span>}
     {s.canChoose && <div className="flex items-center gap-3 text-sm">
       <button type="button" disabled={s.saving} onClick={()=>s.setChoosing(!s.choosing)}
         className="cursor-pointer rounded bg-teal-900 px-3 py-2 text-white">
