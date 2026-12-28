@@ -14,6 +14,17 @@ function WorkCount({count}) {
   return <span dir="ltr" className="shrink-0 text-sm text-zinc-600 tabular-nums">({count})</span>;
 }
 
+// Keep the first visible member in place, including its column group.
+function gatherSeries(groups, sources) {
+  const members = new Set(sources);
+  const series = groups.flat().filter(art => members.has(art.src));
+  if (series.length < 2) return groups;
+  return groups.map(group => group.flatMap(art => {
+    if (art === series[0]) return series;
+    return members.has(art.src) ? [] : [art];
+  }));
+}
+
 // Keep both sets in their existing reading order. On desktop, start each
 // continuation just below the last caption in its own column.
 function useOilColumns(enabled, firstCount, laterCount) {
@@ -120,9 +131,12 @@ export default function Gallery({category, heading, collection}) {
   const first = prioritized.concat(visible.filter(a => !a.metadata.position && original.includes(a.src))
     .sort((a,b) => original.indexOf(a.src) - original.indexOf(b.src)));
   const later = visible.filter(a => !a.metadata.position && !original.includes(a.src));
-  const artworks = first.concat(later);
-  const groups = useOilColumns(oil && subset === 'all', first.length, later.length);
-  const rows = oil && subset !== 'all' ? [artworks] : [first,later];
+  const allOils = oil && subset === 'all';
+  const rows = allOils && !showRemoved
+    ? gatherSeries([first, later], s.oilSeries['red-flowers'])
+    : oil && !allOils ? [first.concat(later)] : [first, later];
+  const artworks = rows.flat();
+  const groups = useOilColumns(allOils, rows[0].length, rows[1]?.length);
   return <section className="mt-6 md:mt-0" dir={he?'rtl':'ltr'}>
     <h1 className="text-zinc-900 text-2xl mb-3">
       <span className={countLayout}>
@@ -203,7 +217,7 @@ export default function Gallery({category, heading, collection}) {
       className="columns-2 md:columns-3 gap-4 md:gap-10">
       {group.map((art,i) => {
         const caption = formats.outer(art.metadata, language);
-        const position = i + (n ? first.length : 0);
+        const position = i + (n ? rows[0].length : 0);
         return <div key={art.src} className="w-full mb-5 break-inside-avoid">
           <button className="block w-full cursor-zoom-in"
           onClick={() => open(position, artworks.map(a=>items.find(item=>item.src===a.src)))}>
