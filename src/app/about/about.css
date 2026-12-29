@@ -1,6 +1,6 @@
 .artistPage {
   --column-gap: clamp(36px, 6vw, 110px);
-  width: min(100%, 1220px);
+  width: min(100%, 1300px);
   margin-inline: auto;
   padding-block: clamp(4px, 1vw, 18px);
   font-size: clamp(17px, 1.28vw, 20px);
@@ -10,12 +10,11 @@
 .artistPage[dir="rtl"] {font-family: Arial, sans-serif}
 .artistIntro {
   display: grid;
-  grid-template-columns: minmax(0, 1.47fr) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  column-gap: var(--column-gap);
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(36px, 4.5vw, 76px);
   align-items: start;
 }
-.artistName {grid-area: 1 / 1}
 .artistName span {
   color: var(--ochre);
   font: 16px/1.4 Arial, sans-serif;
@@ -31,8 +30,15 @@
   letter-spacing: -.035em;
   font-weight: 400;
 }
+/* The section label sits above the shared heading and portrait row. */
+@media (min-width: 1061px) {
+  .artistName {display: contents}
+  .artistName span {grid-area: 1 / 1}
+  .artistName h1 {grid-area: 2 / 1}
+  .artistPortrait {grid-area: 2 / 2 / 4 / 3; margin-top: calc(14px + clamp(8px, .85vw, 14px))}
+  .artistBio {display: flex; flex-direction: column; align-self: stretch; justify-content: space-between}
+}
 .artistPortrait {
-  grid-area: 1 / 2 / 3 / 3;
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -71,7 +77,7 @@
 @media (prefers-reduced-motion: reduce) {
   .artistPortrait img.current {transition: none}
 }
-.artistBio {grid-area: 2 / 1; color: #41433d}
+.artistBio {grid-area: 3 / 1; color: #41433d}
 .artistPage p + p {margin-block-start: 1em}
 .artistPage .artistLead {
   font-family: var(--font-body),var(--font-hebrew),serif;
@@ -94,7 +100,7 @@
 .artistLinks {display: flex; flex-wrap: wrap; gap: 16px 3vw; font: 16px/1.6 Arial,sans-serif; padding-top: 25px}
 @media (min-width: 761px) and (max-width: 1060px) {
   .artistIntro {display: block; overflow: auto}
-  .artistPortrait {float: inline-end; width: 38%; margin-inline-start: 5%; margin-bottom: 20px}
+  .artistPortrait {float: inline-end; width: 41%; margin-inline-start: 4%; margin-bottom: 20px}
 }
 @media (max-width: 760px) {
   .artistPage {max-width: 560px; font-size: 17px}
