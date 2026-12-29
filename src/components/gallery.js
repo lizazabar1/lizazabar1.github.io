@@ -1,5 +1,5 @@
 'use client'
-import Painting from './Painting'
+import {PaintingThumbnail} from './Painting'
 
 import { useState, useEffect, useContext, useLayoutEffect, useRef } from "react";
 import { ImagePreview } from "../../utils/ImagePreview";
@@ -221,7 +221,7 @@ export default function Gallery({category, heading, collection}) {
         return <div key={art.src} className="w-full mb-5 break-inside-avoid">
           <button className="block w-full cursor-zoom-in"
           onClick={() => open(position, artworks.map(a=>items.find(item=>item.src===a.src)))}>
-          <Painting src={art.src} alt={formats.title(art.metadata,language)}
+          <PaintingThumbnail src={art.src} alt={formats.title(art.metadata,language)}
             loading={position<6?'eager':'lazy'} width={art.metadata?.pixelWidth}
             height={art.metadata?.pixelHeight} className="w-full h-auto"/>
           {(caption || art.metadata.sold) && <span className="galleryCredit">

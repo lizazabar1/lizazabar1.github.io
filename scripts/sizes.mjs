@@ -38,3 +38,16 @@ async function worker(){
 await Promise.all([worker(),worker()])
 console.log('Verified',items.length,'paintings in all three sizes',total)
 
+// Use the aligned originals for the viewer only. Thumbnails use the same
+// size limits as the corresponding finished paintings.
+const stages=path.join(root,'underpaint')
+for(const size of ['small','view']){
+ const [limit,quality]=specs[size]
+ const folder=path.join(root,'variants',size,'underpaint')
+ fs.mkdirSync(folder,{recursive:true})
+ for(const file of fs.readdirSync(stages).filter(f=>f.endsWith('.webp'))){
+   await sharp(path.join(stages,file)).resize(limit,limit,{fit:'inside',withoutEnlargement:true})
+     .webp({quality,effort:4,smartSubsample:true}).toFile(path.join(folder,file))
+ }
+}
+

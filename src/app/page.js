@@ -1,5 +1,5 @@
 'use client'
-import Painting from '../components/Painting'
+import Painting, {PaintingThumbnail} from '../components/Painting'
 
 import {phoneView, usePaintingSwipe} from '../components/usePaintingSwipe'
 import {useMobileSlideshow} from '../components/useMobileSlideshow'
@@ -175,7 +175,7 @@ function Showcase({works,language}) {
         {works.map((art,i)=><button key={art.src} type="button"
           aria-pressed={choice===i} onClick={()=>go(i)}
           title={formats.title(art.metadata,language)}>
-          <Painting size="small" alt={formats.title(art.metadata,language)} src={art.src}/>
+          <PaintingThumbnail size="small" alt={formats.title(art.metadata,language)} src={art.src}/>
         </button>)}
       </div>
       <div className="paging">
