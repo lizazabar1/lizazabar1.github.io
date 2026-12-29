@@ -93,6 +93,15 @@ small{color:#d4c9b3;display:block;margin:18px 0;font-size:14px;line-height:1.55}
 }
 @media(pointer:coarse) and (max-width:600px){#dock{justify-content:space-between}}
 @media(max-height:500px){#stick{width:60px}#dock{min-height:60px}}
+@media(pointer:coarse) and (max-width:767px), (pointer:coarse) and (max-height:500px){
+ #guide .desktopHelp,#guide #finish{display:none}
+ #guide{padding:clamp(18px,6vw,26px)}
+}
+@media(pointer:coarse) and (max-height:360px){
+ #guide{padding:14px 22px;max-width:min(520px,94vw)}
+ #guide h2{margin:0 0 8px;font-size:26px}
+ #guide p,#guide small{margin:8px 0}
+}
 </style>
 <div id="worldUI"><div id="stage"></div><div class="shade"></div>
 <header><h1>מעל הרי ירושלים</h1><p>ליזה ליטבק זברסקי &nbsp;·&nbsp; מאי 2025</p></header>
@@ -111,8 +120,8 @@ small{color:#d4c9b3;display:block;margin:18px 0;font-size:14px;line-height:1.55}
 <div id="compare" hidden><img alt="מעל הרי ירושלים, ליזה ליטבק זברסקי, 2025" src="/images/fall%2025.jpg"><button id="returnWorld" class="glass" data-icon="x">חזרה למרחב</button><span id="countdown" class="glass" hidden>כניסה למרחב בעוד 4 שניות<i></i></span></div>
 <canvas id="gem" width="102" height="102" aria-hidden="true" hidden></canvas>
 <dialog id="guide"><h2>לנוע בתוך הציור</h2>
-<p>גררו כדי להביט סביב. גלגלו כדי להתקדם או לסגת. לחיצה כפולה על דמות מקרבת אתכם אליה.</p>
-<p>השתמשו בחצים או ב־<bdi>W A S D</bdi> כדי לנוע. <bdi>E / Q</bdi> לעלייה ולירידה, <bdi>Z / X</bdi> להטיית המבט ו־<bdi>R</bdi> לחזרה להתחלה. אפשר גם לגרור בלחצן הימני לתנועה הצידה ולגובה.</p>
+<p class="desktopHelp">גררו כדי להביט סביב. גלגלו כדי להתקדם או לסגת. לחיצה כפולה על דמות מקרבת אתכם אליה.</p>
+<p class="desktopHelp">השתמשו בחצים או ב־<bdi>W A S D</bdi> כדי לנוע. <bdi>E / Q</bdi> לעלייה ולירידה, <bdi>Z / X</bdi> להטיית המבט ו־<bdi>R</bdi> לחזרה להתחלה. אפשר גם לגרור בלחצן הימני לתנועה הצידה ולגובה.</p>
 <p>במסך מגע גררו את העיגול לתנועה, החליקו כדי להסתכל וצבטו בשתי אצבעות כדי לשנות מרחק.</p>
 <small>מחקר תלת־ממדי על פי ציור של ליזה ליטבק זברסקי. נפחי הדמויות משוערים. הנוף שמעבר למסגרת והשטחים המוסתרים הושלמו בעזרת בינה מלאכותית.</small>
 <fieldset id="finish"><legend>גב הדמויות</legend><label><input type="radio" name="material" value="stone" checked>אבן בהירה</label><label><input type="radio" name="material" value="graphite">גרפיט מקורי</label></fieldset>

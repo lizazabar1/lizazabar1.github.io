@@ -5,7 +5,7 @@ import {phoneView} from './usePaintingSwipe'
 
 export const jerusalemImage = '/images/fall 25.jpg'
 export function worldUrl(he, view = '') {
-  return '/jerusalem/world' + (he ? '' : '-en') + '.html?v=3' + (view ? '#' + view : '')
+  return '/jerusalem/world' + (he ? '' : '-en') + '.html?v=4' + (view ? '#' + view : '')
 }
 
 function createRoom(he, preparing = false) {

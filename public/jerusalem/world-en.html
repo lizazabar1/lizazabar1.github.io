@@ -93,6 +93,15 @@ small{color:#d4c9b3;display:block;margin:18px 0;font-size:14px;line-height:1.55}
 }
 @media(pointer:coarse) and (max-width:600px){#dock{justify-content:space-between}}
 @media(max-height:500px){#stick{width:60px}#dock{min-height:60px}}
+@media(pointer:coarse) and (max-width:767px), (pointer:coarse) and (max-height:500px){
+ #guide .desktopHelp,#guide #finish{display:none}
+ #guide{padding:clamp(18px,6vw,26px)}
+}
+@media(pointer:coarse) and (max-height:360px){
+ #guide{padding:14px 22px;max-width:min(520px,94vw)}
+ #guide h2{margin:0 0 8px;font-size:26px}
+ #guide p,#guide small{margin:8px 0}
+}
 #pose,#play{direction:ltr}header{text-align:right}h1{font-size:clamp(20px,2.3vw,42px)}
 </style>
 <div id="worldUI"><div id="stage"></div><div class="shade"></div>
@@ -112,8 +121,8 @@ small{color:#d4c9b3;display:block;margin:18px 0;font-size:14px;line-height:1.55}
 <div id="compare" hidden><img alt="Above the mountains of Jerusalem, Liza Litvak Zabarsky, 2025" src="/images/fall%2025.jpg"><button id="returnWorld" class="glass" data-icon="x">Back to scene</button><span id="countdown" class="glass" hidden>Entering the scene in 4 seconds<i></i></span></div>
 <canvas id="gem" width="102" height="102" aria-hidden="true" hidden></canvas>
 <dialog id="guide"><h2>Explore the painting</h2>
-<p>Drag to look around. Scroll to move forward or back. Double-click a figure to move closer.</p>
-<p>Use the arrow keys or WASD to move, E / Q to rise or descend, Z / X to tilt and R to return to the first view. Drag with the right mouse button to pan.</p>
+<p class="desktopHelp">Drag to look around. Scroll to move forward or back. Double-click a figure to move closer.</p>
+<p class="desktopHelp">Use the arrow keys or WASD to move, E / Q to rise or descend, Z / X to tilt and R to return to the first view. Drag with the right mouse button to pan.</p>
 <p>On touchscreens, drag the circle to move, swipe to look around and pinch to adjust distance.</p>
 <small>A 3D study of a painting by Liza Litvak Zabarsky. The volumes are an interpretation. The landscape and hidden areas were extended with AI.</small>
 <fieldset id="finish"><legend>Backs of the figures</legend><label><input type="radio" name="material" value="stone" checked>Light stone</label><label><input type="radio" name="material" value="graphite">Graphite</label></fieldset>
