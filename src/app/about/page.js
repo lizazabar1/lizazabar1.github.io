@@ -3,18 +3,19 @@
 import { useContext } from 'react'
 import Link from 'next/link'
 import { ImagePreview } from '../../../utils/ImagePreview'
+import {artistName} from '../../../utils/artist'
 import './about.css'
 
 function Biography({ he }) {
   return he ? <>
     <p className="artistLead">
-      ב<Link href="/#work-1">״רחל ולאה״</Link> שתי נשים מביטות זו בזו. יד אחת נחה על לחי, אחרת על כתף. ב<Link href="/#work-3">״שערים״</Link> קהל שלם מקיף כתם של אור. הכמיהה לקרבה נוכחת בציורים של ליזה זברסקי ליטבק גם במחווה הקטנה שבין שתיים וגם בתנועה של המון.
+      ב<Link href="/#work-1">״רחל ולאה״</Link> שתי נשים מביטות זו בזו. יד אחת נחה על לחי, אחרת על כתף. ב<Link href="/#work-3">״שערים״</Link> קהל שלם מקיף כתם של אור. הכמיהה לקרבה נוכחת בציורים של {artistName.he} גם במחווה הקטנה שבין שתיים וגם בתנועה של המון.
     </p>
     <p>
-      זברסקי ליטבק היא ציירת, סופרת ומורה לאמנות. היא נולדה בקייב ב־1980 ועלתה לישראל עם משפחתה ב־1990. היא בוגרת המחלקה לתקשורת חזותית במנשר לאמנות בתל אביב.
+      ליטבק זברסקי היא ציירת, סופרת ומורה לאמנות. היא נולדה בקייב ב־1980 ועלתה לישראל עם משפחתה ב־1990. היא בוגרת המחלקה לתקשורת חזותית במנשר לאמנות בתל אביב.
     </p>
     <p>
-      זברסקי ליטבק מציירת מתוך הדמיון. בציוריה נפגשים אנשים ובעלי חיים בנופים שנעים בין המוכר לזר. בעבודותיה על נייר היא משלבת דיו וצבעי מים. על בד היא בונה רשת של קווי דיו ומניחה עליה שכבות של צבעי שמן. בשנים האחרונות הצטרף גם הפחם.
+      ליטבק זברסקי מציירת מתוך הדמיון. בציוריה נפגשים אנשים ובעלי חיים בנופים שנעים בין המוכר לזר. בעבודותיה על נייר היא משלבת דיו וצבעי מים. על בד היא בונה רשת של קווי דיו ומניחה עליה שכבות של צבעי שמן. בשנים האחרונות הצטרף גם הפחם.
     </p>
     <p>
       על הציורים לנובלה הגרפית <Link href="/books">״להעיר את שומר המגדלור״</Link> (2015) זכתה בפרס יורי שטרן לאמנות פלסטית לשנת 2016. ב־2019 ראה אור ספר הילדים שלה ״הכוכב של מורו״.
@@ -24,13 +25,13 @@ function Biography({ he }) {
     </p>
   </> : <>
     <p className="artistLead">
-      In <Link href="/#work-1">Rachel and Leah</Link>, two women look at each other. One hand rests on a cheek, another on a shoulder. In <Link href="/#work-3">Gates</Link>, a crowd gathers around a patch of light. A longing for closeness runs through Liza Zabarsky Litvak’s paintings, from a small gesture between two people to the movement of a crowd.
+      In <Link href="/#work-1">Rachel and Leah</Link>, two women look at each other. One hand rests on a cheek, another on a shoulder. In <Link href="/#work-3">Gates</Link>, a crowd gathers around a patch of light. A longing for closeness runs through {artistName.en}’s paintings, from a small gesture between two people to the movement of a crowd.
     </p>
     <p>
-      Zabarsky Litvak is a painter, writer and art teacher. Born in Kyiv in 1980, she moved to Israel with her family in 1990. She graduated in visual communication from the Minshar School of Art in Tel Aviv.
+      Litvak Zabarsky is a painter, writer and art teacher. Born in Kyiv in 1980, she moved to Israel with her family in 1990. She graduated in visual communication from the Minshar School of Art in Tel Aviv.
     </p>
     <p>
-      Zabarsky Litvak paints from imagination. People and animals meet in landscapes that hover between the familiar and the strange. On paper, she combines ink and watercolour. On canvas, she lays oil paint over a web of ink lines. In recent years, she has begun working with charcoal as well.
+      Litvak Zabarsky paints from imagination. People and animals meet in landscapes that hover between the familiar and the strange. On paper, she combines ink and watercolour. On canvas, she lays oil paint over a web of ink lines. In recent years, she has begun working with charcoal as well.
     </p>
     <p>
       Her paintings for the graphic novella <Link href="/books">Awaken the Lighthouse Guardian</Link> (2015) earned her the 2016 Yuri Stern Prize for Visual Arts. Her children’s book <em>Morrow’s Star</em> appeared in 2019.
@@ -60,7 +61,7 @@ function ArtistStatement({ he }) {
 export default function About() {
   const { language } = useContext(ImagePreview)
   const he = language === 'he'
-  const name = he ? 'ליזה זברסקי ליטבק' : 'Liza Zabarsky Litvak'
+  const name = artistName[language]
   return <article className="artistPage" dir={he ? 'rtl' : 'ltr'}>
     <div className="artistIntro">
       <div className="artistName">

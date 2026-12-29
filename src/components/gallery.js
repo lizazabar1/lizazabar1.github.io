@@ -8,6 +8,7 @@ import { STRINGS } from "../../utils/STRINGS";
 import original from "../../lib/initial-order.json";
 import { SelectionButton, seriesKeys } from "./selection";
 import { underpaintings } from "./usePaintingVersion";
+import {artistName} from '../../utils/artist'
 import Link from "next/link";
 import { classify } from "../../utils/curation.mjs";
 
@@ -215,8 +216,8 @@ export default function Gallery({category, heading, collection}) {
       </div>
     </div>}
     {!showRemoved && subset==='lighthouse' && <p className="mb-7 text-zinc-600">{he
-      ? 'צבעי מים ודיו מתוך הנובלה הגרפית מאת ליזה זברסקי, שראתה אור ב־2015.'
-      : 'Watercolours and ink drawings from Liza Zabarsky’s graphic novella, published in 2015.'}</p>}
+      ? 'צבעי מים ודיו מתוך הנובלה הגרפית מאת '+artistName.he+', שראתה אור ב־2015.'
+      : 'Watercolours and ink drawings from '+artistName.en+'’s graphic novella, published in 2015.'}</p>}
     {error && <p role="alert">{he?'טעינת הציורים נכשלה. נסו לרענן את הדף.':'Could not load the paintings. Please reload.'}</p>}
     {rows.map((group,n) => group.length > 0 && <div key={n} ref={groups[n]} dir="ltr"
       className="columns-2 md:columns-3 gap-4 md:gap-10">

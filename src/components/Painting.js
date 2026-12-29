@@ -73,6 +73,50 @@ function StagePointer({zoom=false,thumbnail=false}) {
  </svg>
 }
 
+// Both viewers share one hint per direction, even when storage is unavailable.
+const seenHints = new Set()
+function StageHint({active, label}) {
+ const ref=useRef(null)
+ useLayoutEffect(()=>{
+   const key=active?'liza.hint.finished':'liza.hint.underpaint'
+   if(seenHints.has(key))return
+   try {if(localStorage.getItem(key))return} catch {}
+   const hint=ref.current, surface=hint.parentElement
+   let timer
+   function dismiss(){
+     clearTimeout(timer)
+     timer=undefined
+     hint.hidden=true
+   }
+   function schedule(event){
+     if(event && event.pointerType!=='mouse')return
+     if(seenHints.has(key)||timer!==undefined)return
+     if(!surface.hasAttribute('data-stage-pointer'))return
+     timer=setTimeout(()=>{
+       timer=undefined
+       if(document.hidden || !surface.matches(':hover') || surface.hasAttribute('data-margin'))return
+       hint.hidden=false
+       seenHints.add(key)
+       try {localStorage.setItem(key,'1')} catch {}
+       timer=setTimeout(dismiss,1600)
+     },500)
+   }
+   surface.addEventListener('pointermove',schedule)
+   surface.addEventListener('pointerenter',schedule)
+   surface.addEventListener('pointerleave',dismiss)
+   surface.addEventListener('pointerdown',dismiss)
+   schedule()
+   return ()=>{
+     dismiss()
+     surface.removeEventListener('pointermove',schedule)
+     surface.removeEventListener('pointerenter',schedule)
+     surface.removeEventListener('pointerleave',dismiss)
+     surface.removeEventListener('pointerdown',dismiss)
+   }
+ },[active])
+ return <span className="stageHint" ref={ref} hidden aria-hidden="true" dir="auto">{label}</span>
+}
+
 // Keep the finished painting opaque underneath so the fade never exposes black.
 export function ViewerPainting({version, title}) {
  const alt = [title, version.stage].filter(Boolean).join(' — ')
@@ -82,6 +126,7 @@ export function ViewerPainting({version, title}) {
      alt="" aria-hidden="true" draggable={false} fetchPriority="low"
      data-visible={version.active} onLoad={version.onLoad} onError={version.onError}/>}
    {version.early && <StagePointer/>}
+   {version.early && <StageHint active={version.active} label={version.label}/>}
  </>
 }
 

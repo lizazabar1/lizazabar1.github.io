@@ -15,6 +15,7 @@ import { ChevronLeft, ChevronRight, X, Globe, Maximize, Menu } from "lucide-reac
 import { formats } from "../../utils/formats";
 
 import { STRINGS } from "../../utils/STRINGS";
+import {artistName} from '../../utils/artist'
 import { ImagePreview } from "../../utils/ImagePreview";
 import { useSelection, SelectionButton } from "./selection";
 import { classify } from "../../utils/curation.mjs";
@@ -74,7 +75,7 @@ function SiteHeader() {
       aria-controls="mainLinks" aria-label={he?'תפריט':'Menu'} onClick={()=>setExpanded(v=>!v)}>
       {expanded ? <X size={23}/> : <Menu size={23}/>}
     </button>
-    <Link href="/" onClick={()=>setExpanded(false)} className="signature">{he?'ליזה זברסקי':'Liza Zabarsky'}</Link>
+    <Link href="/" onClick={()=>setExpanded(false)} className="signature">{artistName[language]}</Link>
     <nav id="mainLinks" onClick={()=>setExpanded(false)} aria-label={he?'תפריט ראשי':'Main navigation'}>
       {routes.map(key=>{
         const url = key==='home' ? '/' : '/'+key;
@@ -141,7 +142,7 @@ function ArtworkViewer({art, multiple, prev, next, close}) {
     </div>}
     <div className="viewerStage">
       <button type="button" className="viewerImage" {...swipe}
-        aria-label={version.label || toggleLabel} title={version.label}
+        aria-label={version.label || toggleLabel}
         onClick={() => setImageOnly(value => !value)}>
         <ViewerPainting key={art.src} version={version} title={title}/>
       </button>

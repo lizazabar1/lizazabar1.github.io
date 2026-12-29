@@ -29,8 +29,8 @@ export function usePaintingVersion(src, he) {
     onError:() => setFailed(early),
     toggle:() => setSelected(value => value === early ? null : early),
     label:active
-      ? (he ? 'לחיצה לחזרה לציור הסופי' : 'Click to return to the finished painting')
-      : (he ? 'לחיצה לצפייה בשלב שלפני צבעי השמן' : 'Click to see the underpainting'),
+      ? (he ? 'חזרה לציור המלא' : 'Back to the finished painting')
+      : (he ? 'מעבר לציור לפני הצבע' : 'Show the underpainting'),
     stage:active ? (he ? 'לפני הוספת צבעי השמן' : 'Underpainting') : '',
   }
 }

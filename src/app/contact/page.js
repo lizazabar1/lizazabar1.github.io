@@ -7,6 +7,7 @@ import Socials from "../../components/socials";
 import "../globals.css";
 import { ImagePreview } from "../../../utils/ImagePreview";
 import { STRINGS } from "../../../utils/STRINGS";
+import {artistName} from "../../../utils/artist";
 
 export default function Page() {
     const {language,selection} = useContext(ImagePreview)
@@ -19,10 +20,9 @@ export default function Page() {
         <div className="flex-1 md:mr-12" >
             <h1 className="text-zinc-900 text-2xl mb-4 font-bold" dir="auto" style={{ fontFamily: "var(--font-heading) var(--font-hebrew)" }}>{STRINGS.titles.contact[language]}</h1>
 
-            <div className="flex flex-row justify-between">
-                <h1 className="text-zinc-900 text-3xl mb-4" style={{ fontFamily: "var(--font-heading)" }}>Liza Zabarsky</h1>
-                <div className="flex-1 min-w-2.5"></div>
-                <h1 className="text-zinc-900 text-3xl mb-4 text-right" style={{ fontFamily: "var(--font-heading) var(--font-hebrew)" }}>ליזה זברסקי</h1>
+            <div className="flex flex-wrap justify-between gap-x-5 gap-y-1 mb-4" dir="ltr">
+                <h1 className="text-zinc-900 text-3xl" lang="en">{artistName.en}</h1>
+                <h1 className="text-zinc-900 text-3xl ml-auto" lang="he" dir="rtl">{artistName.he}</h1>
             </div>
 
             <div className="items-center flex flex-col">

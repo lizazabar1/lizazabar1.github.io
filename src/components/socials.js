@@ -1,6 +1,7 @@
 'use client'
 
 import { FaInstagram, FaFacebook } from "react-icons/fa";
+import {artistName} from '../../utils/artist'
 
 export default function Socials(){
     return <><a
@@ -15,6 +16,6 @@ export default function Socials(){
             className="flex items-center gap-2 hover:text-blue-600 text-black/75"
             target="_blank"
           >
-            <FaFacebook />   <h1 className="text-black/75">Liza Zabarsky</h1>
+            <FaFacebook />   <h1 className="text-black/75">{artistName.en}</h1>
           </a></>
 }

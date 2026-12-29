@@ -29,6 +29,19 @@ html:has(.artViewer[open]), body:has(.artViewer[open]) {
   object-fit: contain;
 }
 .viewerImage {position: relative; outline-offset: -3px}
+.stageHint {
+  position:absolute;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  pointer-events:none;
+  white-space:nowrap;
+  padding:5px 10px;
+  border-radius:4px;
+  color:#fff;
+  background:#111d;
+  font:14px/1.4 Arial,sans-serif;
+}
 .underpainting {
   position: absolute;
   inset: 0;

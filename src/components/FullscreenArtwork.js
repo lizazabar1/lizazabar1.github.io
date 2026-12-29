@@ -67,7 +67,7 @@ export default function FullscreenArtwork({ onExit, version, title, he, left, ri
     onPointerMove={wake} onPointerDown={wake} onKeyDown={keys}
     onClose={event => { if (!event.currentTarget.open) onExit() }}>
     <div className="roomStage" ref={stage}>
-      <div className="zoomArea" {...swipe} title={version.label}
+      <div className="zoomArea" {...swipe}
         role={version.toggle ? 'button' : undefined} tabIndex={version.toggle ? 0 : undefined}
         aria-label={version.label}
         onKeyDown={e=>{
