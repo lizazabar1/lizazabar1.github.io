@@ -1,5 +1,6 @@
 'use client'
 import {PaintingThumbnail} from './Painting'
+import {jerusalemImage, JerusalemThumbnail} from './Jerusalem'
 
 import { useState, useEffect, useContext, useLayoutEffect, useRef } from "react";
 import { ImagePreview } from "../../utils/ImagePreview";
@@ -71,7 +72,7 @@ function useOilColumns(enabled, firstCount, laterCount) {
 }
 
 export default function Gallery({category, heading, collection}) {
-  const { language, open, selection:s } = useContext(ImagePreview);
+  const { language, open, isOpen, selection:s } = useContext(ImagePreview);
   const additional = heading === 'additional';
   const [items, setItems] = useState([]);
   const [error, setError] = useState(false);
@@ -227,9 +228,11 @@ export default function Gallery({category, heading, collection}) {
         return <div key={art.src} className="w-full mb-5 break-inside-avoid">
           <button className="block w-full cursor-zoom-in"
           onClick={() => open(position, artworks.map(a=>items.find(item=>item.src===a.src)))}>
-          <PaintingThumbnail src={art.src} alt={formats.title(art.metadata,language)}
-            loading={position<6?'eager':'lazy'} width={art.metadata?.pixelWidth}
-            height={art.metadata?.pixelHeight} className="w-full h-auto"/>
+          {oil && art.src === jerusalemImage
+            ? <JerusalemThumbnail gallery paused={isOpen} title={formats.title(art.metadata,language)}/>
+            : <PaintingThumbnail src={art.src} alt={formats.title(art.metadata,language)}
+                loading={position<6?'eager':'lazy'} width={art.metadata?.pixelWidth}
+                height={art.metadata?.pixelHeight} className="w-full h-auto"/>}
           {(caption || art.metadata.sold) && <span className="galleryCredit">
             {caption && <span dir={he?'rtl':'ltr'} className={'workTitle block text-center mt-2 '+(art.metadata.title?.[language]?'text-zinc-900':'text-sm text-zinc-600')}>{caption}</span>}
             {art.metadata.sold && <span dir="auto" className="collectionMark">

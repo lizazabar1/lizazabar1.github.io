@@ -127,10 +127,16 @@ function openWorld(event, he, view = '', prepared) {
   window.addEventListener('pagehide', dismiss)
 }
 
-export function JerusalemThumbnail({title}) {
+export function JerusalemThumbnail({title, gallery = false, paused = false}) {
+  const clipName = gallery ? 'orbit-gallery' : 'orbit'
+  const posterSize = gallery ? 'view' : 'small'
   const video = useRef(null)
   useEffect(()=>{
     const clip = video.current
+    if (paused) {
+      clip.pause()
+      return
+    }
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let inView = false
     function sync() {
@@ -158,12 +164,14 @@ export function JerusalemThumbnail({title}) {
       document.removeEventListener('visibilitychange',sync)
       document.removeEventListener('fullscreenchange',sync)
     }
-  },[])
+  },[paused])
   return <video ref={video} muted playsInline loop disablePictureInPicture
     aria-label={title} draggable={false} preload="none"
-    poster="/variants/small/fall%2025.jpg.webp">
-    <source src="/jerusalem/orbit.mp4" type="video/mp4"/>
-    <source src="/jerusalem/orbit.webm" type="video/webm"/>
+    className={gallery ? 'block w-full h-auto object-cover pointer-events-none' : undefined}
+    style={gallery ? {aspectRatio:'2461 / 3364'} : undefined}
+    poster={'/variants/'+posterSize+'/fall%2025.jpg.webp'}>
+    <source src={'/jerusalem/'+clipName+'.mp4'} type="video/mp4"/>
+    <source src={'/jerusalem/'+clipName+'.webm'} type="video/webm"/>
   </video>
 }
 
