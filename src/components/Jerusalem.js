@@ -128,7 +128,9 @@ function openWorld(event, he, view = '', prepared) {
 }
 
 export function JerusalemThumbnail({title, gallery = false, paused = false}) {
-  const clipName = gallery ? 'orbit-gallery' : 'orbit'
+  const clipUrl = format => gallery
+    ? '/jerusalem/orbit-gallery.' + format + '?v=2'
+    : '/jerusalem/orbit.' + format
   const posterSize = gallery ? 'view' : 'small'
   const video = useRef(null)
   useEffect(()=>{
@@ -170,8 +172,8 @@ export function JerusalemThumbnail({title, gallery = false, paused = false}) {
     className={gallery ? 'block w-full h-auto object-cover pointer-events-none' : undefined}
     style={gallery ? {aspectRatio:'2461 / 3364'} : undefined}
     poster={'/variants/'+posterSize+'/fall%2025.jpg.webp'}>
-    <source src={'/jerusalem/'+clipName+'.mp4'} type="video/mp4"/>
-    <source src={'/jerusalem/'+clipName+'.webm'} type="video/webm"/>
+    <source src={clipUrl('mp4')} type="video/mp4"/>
+    <source src={clipUrl('webm')} type="video/webm"/>
   </video>
 }
 
