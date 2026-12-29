@@ -39,7 +39,7 @@ const notoSerifHebrew = localFont({
   weight: "400 700",
 });
 
-const routes = ['home', 'oil', 'mixed', 'books', 'additional', 'about', 'contact'];
+const routes = ['home', 'enter', 'oil', 'mixed', 'books', 'additional', 'about', 'contact'];
 
 function SiteHeader() {
   const {language,setLanguage} = useContext(ImagePreview);
@@ -219,7 +219,7 @@ export default function RootLayout({ children }) {
           className={`${playfair.variable} ${lora.variable} ${notoSerifHebrew.variable} antialiased max-h-full bg-neutral-50 text-neutral-900`}
         >
           <SiteHeader/>
-          <main className={pathname==='/'?'homePage':'innerPage'} dir="ltr">
+          <main className={pathname==='/'?'homePage':pathname==='/enter'?'paintingPage':'innerPage'} dir="ltr">
             {children}
             {previewOpen && <ArtworkViewer art={artworks[previewIndex]}
               multiple={artworks.length > 1} prev={prev} next={next} close={close}/>}

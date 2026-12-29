@@ -2,6 +2,7 @@
 export const STRINGS = {
   titles: {
     home: { 'en': "Home", 'he': "בית" },
+    enter: { en: "Enter the painting", he: "להכנס לציור" },
     oil: { 'en': "Oil paintings", 'he': "ציורי שמן" },
     mixed: { 'en': "Mixed technique", 'he': "טכניקה מעורבת" },
     additional: { en: "Additional paintings", he: "ציורים נוספים" },

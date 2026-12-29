@@ -12,6 +12,7 @@ import {classify} from '../../utils/curation.mjs'
 import Socials from '../components/socials'
 import FullscreenArtwork from '../components/FullscreenArtwork'
 import {usePaintingVersion} from '../components/usePaintingVersion'
+import {jerusalemImage, worldUrl, DiamondCursor} from '../components/Jerusalem'
 import './home.css'
 
 const pad = n => String(n).padStart(2,'0')
@@ -90,6 +91,7 @@ function Showcase({works,language}) {
   const [fullscreen, setFullscreen] = useState(false)
   const choice = index % works.length
   const work = works[choice]
+  const hasWorld = work.src === jerusalemImage
   const m = work.metadata
   const title = formats.title(m,language)
   const prev = tr('הקודם','Previous')
@@ -176,6 +178,7 @@ function Showcase({works,language}) {
           aria-pressed={choice===i} onClick={()=>go(i)}
           title={formats.title(art.metadata,language)}>
           <PaintingThumbnail size="small" alt={formats.title(art.metadata,language)} src={art.src}/>
+          {art.src === jerusalemImage && <DiamondCursor/>}
         </button>)}
       </div>
       <div className="paging">
@@ -184,9 +187,11 @@ function Showcase({works,language}) {
         <button type="button" aria-label={next} onClick={()=>go(choice+1)}><span>{next}</span>{forward}</button>
       </div>
     </section>
-    <button className="canvas" ref={canvas} {...swipe} type="button" onClick={open} aria-label={full+' — '+title}>
+    <button className="canvas" ref={canvas} {...swipe} type="button"
+      onClick={hasWorld ? ()=>window.location.assign(worldUrl(he)) : open}
+      aria-label={(hasWorld ? tr('כניסה למודל התלת־ממדי','Enter the 3D scene') : full)+' — '+title}>
       {!fullscreen && <Painting size={swipe['data-detail']?'large':'view'} src={work.src} alt={title} fetchPriority="high"/>}
-      {!fullscreen && <ZoomPointer src={work.src}/>}
+      {!fullscreen && (hasWorld ? <DiamondCursor/> : <ZoomPointer src={work.src}/>)}
     </button>
     {fullscreen && <HomeFullscreen onExit={()=>setFullscreen(false)}
       src={work.src} title={title} he={he} leftIsNext={he} left={left} right={right}/>}
@@ -200,7 +205,12 @@ export default function Home() {
   const he=language==='he'
   useEffect(()=>{
     fetch('/artworks.json',{cache:'no-cache'}).then(r=>r.json()).then(list=>{
-      setItems(list.filter(a=>a.metadata.homeOrder).sort((a,b)=>a.metadata.homeOrder-b.metadata.homeOrder))
+      const home = list.filter(a=>a.metadata.homeOrder).sort((a,b)=>a.metadata.homeOrder-b.metadata.homeOrder)
+      // Apply the requested swap only while the catalog still has the previous pair.
+      if (home[3]?.src === '/images/gates.jpg' && home[5]?.src === jerusalemImage) {
+        [home[3], home[5]] = [home[5], home[3]]
+      }
+      setItems(home)
     }).catch(()=>setFailed(true))
   },[])
   const works=items.filter(a=>!selection.curation.removed.includes(a.src)).map(a=>classify(a,selection.curation))

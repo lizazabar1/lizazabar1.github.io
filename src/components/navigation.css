@@ -27,13 +27,12 @@ body {
 .siteHeader nav {display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.05vw,44px);font-size:clamp(15px,1.15vw,19px)}
 .siteHeader nav a {position:relative;padding:7px 0}
 .siteHeader nav a[aria-current],.siteHeader a:hover,.siteHeader button:hover {color:var(--ochre)}
-@media(min-width:1151px) and (max-width:1420px){
-  .siteHeader nav:has(.managementLink){gap:1.15vw;font-size:16px}
-}
-@media(min-width:1151px) and (max-width:1279px){
-  .siteHeader[dir=ltr] {gap:1.2vw}
-  .siteHeader[dir=ltr] .signature {font-size:22px}
-  .siteHeader[dir=ltr] nav:has(.managementLink) {gap:.85vw;font-size:15px}
+@media(min-width:1151px) and (max-width:1960px){
+  .siteHeader nav{gap:1.12vw;font-size:clamp(14px,1.16vw,17px)}
+  .siteHeader{gap:1.3vw;padding-inline:2.5vw}
+  .siteHeader .signature{font-size:clamp(22px,1.9vw,29px)}
+  .siteHeader[dir=ltr] .signature{font-size:clamp(21px,1.7vw,29px)}
+  .siteHeader[dir=ltr] nav{gap:1vw;font-size:clamp(14px,1.1vw,17px)}
 }
 .siteHeader nav a::after {content:'';position:absolute;inset:auto 0 0;border-bottom:1px solid var(--ochre);transform:scaleX(0);transition:transform .18s}
 .siteHeader nav a[aria-current]::after,.siteHeader nav a:hover::after {transform:scaleX(1)}
@@ -42,13 +41,17 @@ body {
 .innerPage>div {margin-block:auto}
 .innerPage>section>.sticky {top:var(--header-height);background:var(--paper)}
 .innerPage h1,.innerPage h2 {font-family:var(--font-body),var(--font-hebrew),serif!important}
-@media(max-width:1150px){
+@media(max-width:1280px) {
   body {--header-height:103px}
   .siteHeader {display:grid;grid-template-columns:1fr auto;gap:0;padding-block:10px}
   .siteHeader nav {grid-column:1/-1;grid-row:2;justify-content:space-between;flex-wrap:wrap;gap:0 14px}
   .siteHeader nav a {padding:5px 0}
   .signature {font-size:25px}
   .innerPage .max-w-100 {max-width:min(40vw,400px)}
+}
+@media(min-width:768px) and (max-width:1050px){
+  .siteHeader nav{font-size:clamp(12px,1.45vw,15px);gap:0 6px}
+  .siteHeader{padding-inline:2vw}
 }
 @media(max-width:767px){
   body {--header-height:119px;--gutter:4vw}

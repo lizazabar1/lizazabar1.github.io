@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>מעל הרי ירושלים · ליזה ליטבק זברסקי</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#172129;color:#fff8ea;font-family:Arial,sans-serif;overflow:hidden;user-select:none}
+#stage,#stage canvas,.shade,#compare,.still{position:fixed;inset:0;height:100%;width:100%;touch-action:none}
+#stage{cursor:grab}#stage:active{cursor:grabbing}
+.shade{pointer-events:none;background:linear-gradient(#0b161e61,transparent 26%,transparent 68%,#09121480);box-shadow:inset 0 0 14vw #17130c26}
+header{position:fixed;top:clamp(20px,4.4vh,58px);right:3.1vw;text-shadow:0 2px 16px #11283585;pointer-events:none}
+h1{font-family:"Times New Roman",serif;font-size:clamp(27px,3.05vw,60px);font-weight:400;margin:0;letter-spacing:-.035em;line-height:1.1}
+header p{margin:9px 2px;font-size:clamp(14px,1.2vw,22px);display:flex;gap:10px;align-items:center}header p:before{content:"";width:31px;height:1px;background:#f2d7a4}
+button{border:none;color:inherit;background:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;min-width:42px;border-radius:40px;transition:background .2s,color .2s;touch-action:manipulation}
+button:hover,button:focus-visible{background:#ffffff25}button:focus-visible{outline:2px solid #efcc8e}button:active{transform:scale(.96)}
+svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;fill:none;pointer-events:none}
+.glass{background:#122129a8;backdrop-filter:blur(15px);border:1px solid #fff3;border-radius:40px;box-shadow:0 6px 24px #0a15201c}
+nav{position:fixed;top:4.5vh;left:3vw;display:flex;gap:8px}nav button{font-size:14px}
+#original{padding:0 17px}
+#tray{display:flex;flex-direction:column;align-items:center;position:fixed;bottom:max(24px,4.2vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:13px}
+#bar{display:flex;align-items:center;padding:6px;gap:2px;background:#152025dc;white-space:nowrap}
+#play{background:#f2dfbb;color:#202a28;padding:0 17px;min-width:106px;font-weight:bold;font-size:15px}
+#play:hover{background:#fff3de}#play svg{width:16px;fill:currentColor}
+#pose{min-width:126px;text-align:center;display:flex;align-items:center;flex-direction:column;gap:7px;font-size:15px}
+#ticks{display:flex;gap:4px}#ticks i{width:14px;height:2px;border-radius:3px;background:#fff4}#ticks i.on{background:#f2d59a}
+#home{margin:0 3px}#bar span.line{height:24px;width:1px;background:#fff3}
+#hint{font-size:14px;text-shadow:0 1px 5px #000,0 0 12px #000;white-space:nowrap;transition:opacity .6s}
+#compare{background:#10181b;z-index:4;display:flex;justify-content:center;align-items:center;overflow:hidden;cursor:pointer}
+#compare img{height:94%;width:95%;object-fit:contain;pointer-events:none}
+#compare button{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;padding:0 16px}
+#countdown{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));font-size:14px;padding:10px 18px;overflow:hidden;pointer-events:none;background:#10191deb}
+#countdown i{position:absolute;bottom:0;right:0;width:100%;height:2px;background:#f4dbad;transform-origin:right}
+#gem{position:fixed;top:0;left:0;width:34px;height:34px;pointer-events:none;z-index:12;filter:drop-shadow(0 1px 2px #092135cc)}
+body.gem-active :is(#openArt,#canvasPhoto,#enter,#compare){cursor:none}
+#compare button{cursor:pointer}
+dialog{background:#192b30f5;color:#fff8ec;border:1px solid #ffffff35;border-radius:24px;max-width:min(430px,94vw);padding:30px;line-height:1.65;font-size:16px;box-shadow:0 30px 90px #0004}
+dialog::backdrop{backdrop-filter:blur(5px);background:#10161870}dialog h2{margin:0 0 18px;font:normal 30px 'Times New Roman'}dialog p{margin:12px 0}dialog button{float:left;background:#f2dfbb;color:#162226;padding:0 26px}dialog button:hover{color:white}
+small{color:#d4c9b3;display:block;margin:18px 0;font-size:14px;line-height:1.55}
+#wait{display:grid;place-content:center;position:fixed;inset:0;background:#1e3139;z-index:3;text-align:center;padding:24px}
+[hidden]{display:none!important}
+#stick{display:none;position:fixed;bottom:120px;left:24px;touch-action:none;width:80px;height:80px;border:1px solid #fff7;border-radius:50%;background:#16232550}
+#stick b{width:32px;height:32px;background:#fff9;border-radius:50%;position:absolute;top:23px;left:23px}
+@media(pointer:coarse){#stick{display:block}}
+@media(max-width:690px){header{top:24px;right:18px}nav{top:88px;left:14px;flex-direction:column;align-items:start;gap:6px}nav button{height:38px;min-width:38px}#original{padding:0;width:38px}#original span{display:none}#bar button{min-width:36px;height:39px}#play{padding:0 12px!important;font-size:14px}#pose{min-width:105px;font-size:14px}#ticks i{width:10px}#bar{padding:4px;gap:0}#tray{bottom:20px}#hint{font-size:12px}}
+@media(max-height:500px){#hint,header p{display:none}#tray{bottom:12px}#stick{bottom:20px;left:14px}}
+#ticks{gap:3px}#ticks i{width:10px}
+#finish{float:none;display:flex;gap:6px;margin:12px 0 16px;border:0;padding:0}
+#finish legend{padding:0 0 6px;color:#f2dfbb}
+#finish label{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;cursor:pointer;background:#ffffff10}
+#finish input{accent-color:#e3bf86;margin:0}
+@media(max-width:690px){#ticks i{width:7px}#finish label{padding:6px 9px}}
+@media(max-width:365px){#bar button{min-width:30px}#pose{min-width:97px}#play{padding:0 8px!important}#home{margin:0}#hint{font-size:11px}}
+#backGallery{padding:0 16px}
+#wait a{padding:14px;color:#f2dfbb}
+@media(max-width:850px){header{top:18px;right:18px}nav{top:86px;left:14px;flex-direction:column;align-items:start;gap:6px}nav button{height:38px;min-width:38px}#original{padding:0;width:38px}#original span{display:none}}
+@media(max-height:450px){header{top:12px}nav{top:50px;gap:4px}}
+</style>
+<div id="worldUI"><div id="stage"></div><div class="shade"></div>
+<header><h1>מעל הרי ירושלים</h1><p>ליזה ליטבק זברסקי &nbsp;·&nbsp; מאי 2025</p></header>
+<nav><button class="glass" id="backGallery">חזרה ליצירה</button><button id="original" class="glass" title="הציור המקורי (O)" aria-label="הציור המקורי" data-icon="image"><span>הציור המקורי</span></button><button id="help" class="glass" data-icon="info" title="איך נעים בציור?" aria-label="עזרה"></button><button id="full" class="glass" data-icon="full" title="מסך מלא" aria-label="מסך מלא"></button></nav>
+<div id="stick"><b></b></div>
+<div id="tray"><div id="hint">גרירה למבט סביב &nbsp; · &nbsp; גלגלת להתקרבות &nbsp; · &nbsp; חצים לתנועה</div>
+<div class="glass" id="bar">
+<button id="play"></button>
+<button id="prev" data-icon="right" aria-label="המבט הקודם" title="המבט הקודם"></button>
+<div id="pose"><span id="name"></span><div id="ticks"></div></div>
+<button id="next" data-icon="left" title="המבט הבא" aria-label="המבט הבא"></button><span class="line"></span>
+<button id="home" data-icon="home" title="חזרה להתחלה (R)" aria-label="חזרה להתחלה"></button>
+</div></div>
+<div id="wait">טוען את הנוף…</div>
+</div>
+<div id="compare" hidden><img alt="מעל הרי ירושלים, ליזה ליטבק זברסקי, 2025" src="/images/fall%2025.jpg"><button id="returnWorld" class="glass" data-icon="x">חזרה למרחב</button><span id="countdown" class="glass" hidden>כניסה למרחב בעוד 4 שניות<i></i></span></div>
+<canvas id="gem" width="102" height="102" aria-hidden="true" hidden></canvas>
+<dialog id="guide"><h2>לנוע בתוך הציור</h2>
+<p>גררו כדי להביט סביב. גלגלו כדי להתקדם או לסגת. לחיצה כפולה על דמות מקרבת אתכם אליה.</p>
+<p>השתמשו בחצים או ב־<bdi>W A S D</bdi> כדי לנוע. <bdi>E / Q</bdi> לעלייה ולירידה, <bdi>Z / X</bdi> להטיית המבט ו־<bdi>R</bdi> לחזרה להתחלה. אפשר גם לגרור בלחצן הימני לתנועה הצידה ולגובה.</p>
+<p>במסך מגע גררו את העיגול לתנועה, החליקו כדי להסתכל וצבטו בשתי אצבעות כדי לשנות מרחק.</p>
+<small>מחקר תלת־ממדי על פי ציור של ליזה ליטבק זברסקי. נפחי הדמויות משוערים. הנוף שמעבר למסגרת והשטחים המוסתרים הושלמו בעזרת בינה מלאכותית.</small>
+<fieldset id="finish"><legend>גב הדמויות</legend><label><input type="radio" name="material" value="stone" checked>אבן בהירה</label><label><input type="radio" name="material" value="graphite">גרפיט מקורי</label></fieldset>
+<button id="ok">חזרה למרחב</button></dialog>
+<script src="three.min.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),T=THREE;
+const icons={image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8" r="1.75"/><path d="m4 18 5-5 3 3 4-5 5 6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.3"/>',full:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',home:'<path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/>',left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',play:'<path d="M6 3 20 12 6 21z"/>',pause:'<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>',x:'<path d="m5 5 14 14M5 19 19 5"/>'};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>';
+document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
+const W=2461,H=3364,F=2200,scene=new T.Scene(),cam=new T.PerspectiveCamera(75,1,.035,450),objects=[];
+const orig=$('compare').querySelector('img'),pan=new Image();pan.src="landscape-atlas.jpg";
+// Shared geometry for the interactive viewer and GLB. Y is up, -Z faces the painting.
+function landGeometry(T) {
+ const cols=448,rows=216,base=168,R=86;
+ const geo=new T.PlaneGeometry(1,1,cols,rows+1),p=geo.attributes.position,uv=geo.attributes.uv;
+ const s=Math.sin,c=Math.cos;
+ function basin(x,z,r){
+   return -10.9+(1.15*s(.18*x+.21*z)+.58*c(.31*z-.08*x)+.64*s(.43*x-.06*z)+.27*s(.65*z+.56*x)+.11*c(1.34*x-.67*z))*Math.min(1,r/9)*Math.min(1,(R-r)/32)+.009*r;
+ }
+ const rise=Math.atan2(-10.9+.009*R,R),radius=R/c(rise);
+ const join=42,extent=join*R/base;
+ for(let row=0;row<=rows+1;row++)for(let i=0;i<=cols;i++){
+   const j=row>join?row-1:row;
+   const k=row*(cols+1)+i,ang=i/cols*Math.PI*2,phi=rise+(j-base)/(rows-base)*(Math.PI/2-rise);
+   const r=j<=base?R*j/base:radius*c(phi);
+   const x=r*s(ang),z=-r*c(ang),y=j<=base?basin(x,z,r):radius*s(phi);
+   p.setXYZ(k,x,y,z);
+   // Bound the projective coordinates at both poles. Dampen elevation
+   // variation over the valley, so brushstrokes don't loop over a crest.
+   const absolute=j<=base?-10.9+.009*r:y;
+   const u=.5+.495*x/Math.hypot(r,.81*absolute);
+   const v=.5-.65*absolute/Math.hypot(r,1.327*absolute);
+   if(row<=join)uv.setXY(k,.25+x/extent*(1016/4096),.75+z/extent*(1016/4096));
+   else uv.setXY(k,u,v*.5)
+ }
+ // Orient the basin inward so external viewers can also inspect the figures.
+ const original=geo.index.array;
+ const faces=new Uint32Array(original.length-cols*6);
+ faces.set(original.subarray(0,join*cols*6));
+ faces.set(original.subarray((join+1)*cols*6),join*cols*6);
+ geo.setIndex(new T.BufferAttribute(faces,1));
+ for(let i=0;i<faces.length;i+=3){
+   const temp=faces[i+1];faces[i+1]=faces[i+2];faces[i+2]=temp;
+ }
+ geo.computeVertexNormals();return geo;
+}
+function sculptures(T,raw){
+ let off=0;const group=[];
+ while(off<raw.byteLength){
+   const [n,t]=new Uint32Array(raw.slice(off,off+8));off+=8;
+   const v=new Uint16Array(raw,off,4*n);off+=8*n;
+   const idx=new Uint16Array(raw,off,3*t);off+=6*t;
+   const a=[],uv=[],b=[],faces=[];
+   for(let k=0;k<2;k++)for(let i=0;i<n;i++){
+     const x=v[4*i],y=v[4*i+1],d=v[4*i+2+k]/1000*(group.length===7?8.7/13.3:1);
+     a.push((x-1230.5)*d/2200,(1682-y)*d/2200,-d);uv.push(x/2461,y/3364);b.push(k)
+   }
+   for(let i=0;i<idx.length;i+=3)faces.push(idx[i+2],idx[i+1],idx[i],n+idx[i],n+idx[i+1],n+idx[i+2]);
+   // Smooth after lifting to world space so depth noise doesn't turn into
+   // spikes at a glancing angle. Treat the shared silhouette as a single edge.
+   const links=new Uint32Array(2*n),sum=new Float64Array(a.length);
+   for(let pass=0;pass<4;pass++){
+     sum.fill(0);links.fill(0);
+     for(let j=0;j<faces.length;j+=3)for(let k=0;k<3;k++){
+       const src=faces[j+k],dest=faces[j+(k+1)%3];
+       links[src]++;links[dest]++;
+       for(let l=0;l<3;l++){
+         sum[src*3+l]+=a[dest*3+l];sum[dest*3+l]+=a[src*3+l];
+       }
+     }
+     for(let j=0;j<n;j++)if(links[j]){
+       const rim=v[4*j+2]===v[4*j+3],strength=rim?.48:.32;
+       for(let k=0;k<3;k++){
+         const first=j*3+k,second=first+n*3;
+         a[first]+=strength*(sum[first]/links[j]-a[first]);
+         a[second]+=strength*(sum[second]/links[j+n]-a[second]);
+         if(rim)a[first]=a[second]=(a[first]+a[second])*.5;
+       }
+     }
+   }
+   const shape=new T.BufferGeometry();
+   for(const [key,data,size] of [['position',a,3],['uv',uv,2],['back',b,1]])shape.setAttribute(key,new T.Float32BufferAttribute(data,size));
+   shape.setIndex(faces);shape.computeVertexNormals();
+   shape.setAttribute('graphiteNormal',shape.attributes.normal.clone());
+   const normal=shape.attributes.normal.array,blend=new Float32Array(2*n);
+   // Signed distance across the two shells. Equal coordinates on either
+   // side of the silhouette must give identical colour and shading.
+   for(let j=0;j<n;j++){
+     const span=2200*(v[j*4+3]-v[j*4+2])/(v[j*4+3]+v[j*4+2]);
+     blend[j]=-span;blend[j+n]=span;
+   }
+   // Merge coincident normal pairs, then relax shading over the one-ring.
+   // Keep positions and the original UV projection intact.
+   for(let pass=0;pass<=5;pass++){
+     sum.fill(0);
+     if(pass)for(let j=0;j<faces.length;j+=3)for(let k=0;k<3;k++){
+       const a=faces[j+k],b=faces[j+(k+1)%3];
+       for(let l=0;l<3;l++){
+         sum[3*a+l]+=normal[3*b+l];sum[3*b+l]+=normal[3*a+l];
+       }
+     }
+     for(let j=0;j<2*n;j++)if(links[j]){
+       const w=pass?(.22+.49*Math.exp(-Math.abs(blend[j])/45)):0;
+       for(let l=0;l<3;l++)normal[3*j+l]=(1-w)*normal[3*j+l]+w*sum[3*j+l]/links[j];
+     }
+     for(let j=0;j<n;j++)if(blend[j]===0){
+       for(let l=0;l<3;l++){
+         const a=j*3+l,b=a+n*3;
+         normal[a]=normal[b]=(normal[a]+normal[b])*.5;
+       }
+     }
+     shape.normalizeNormals();
+   }
+   shape.setAttribute('rim',new T.BufferAttribute(blend,1));
+   group.push(shape)
+ }
+ return group;
+}
+const stops=[
+ ['מבט ראשון',0,0,0,0,0,0,76],
+ ['בין הידיים',-1.13,.34,-4.05,.27,.02,0,55],
+ ['מעל השביל',-.18,-2.35,-5.2,-.37,-.19,0,67],
+ ['פנים אל פנים',1.27,-.48,-5.23,.30,.115,0,48],
+ ['הרוכב',2.11,1.75,-5.82,.35,.55,0,51],
+ ['בין הדמויות',.46,1.27,-9.54,-.48,.12,0,76],
+ ['אל האופק',-.61,.42,-14.6,-.22,-.26,0,58],
+ ['אל השמיים',1.35,5.4,-14.75,-.10,.46,0,55],
+ ['אל התהום',-.58,11.1,-4.85,.09,-70*Math.PI/180,0,61],
+ ['מבט מרחוק',0,0,3.25,0,0,0,76],
+ ['מבט רחב',0,0,8.25,0,0,0,76]
+];
+// Lateral detours around the reaching arm and the dog in the guided flight.
+function flightArc(a,b) {
+ const leg=Math.max(a,b);
+ if(Math.abs(a-b)!==1)return [0,0];
+ return leg===5?[-1.5,0]:leg===6?[2,.5]:leg===8?[.38,1.7]:leg===9?[.32,1.3,1.15]:[0,0];
+}
+if(typeof module!=='undefined' && module.exports)module.exports={landGeometry,sculptures,stops,flightArc};
+
+
+
+
+
+let raw;
+let renderer;
+const useGraphite={value:0};
+$('finish').onchange=e=>{useGraphite.value=Number(e.target.value==='graphite');dirty=true};
+
+function tex(im){
+ const t=new T.Texture(im);t.flipY=false;t.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true;return t;
+}
+function world(){
+ const art=tex(orig),pano=tex(pan);
+ const uniforms={art:{value:art},graphite:useGraphite};
+ const geo=landGeometry(T);
+ const surround=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{pano:{value:pano}},
+ vertexShader:`varying vec2 st;void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying vec2 st;uniform sampler2D pano;
+ void main(){gl_FragColor=texture2D(pano,st);}`});
+ scene.add(new T.Mesh(geo,surround));
+ const clay=new T.ShaderMaterial({uniforms,side:T.DoubleSide,
+ vertexShader:`varying vec2 st;varying vec3 n;varying vec3 view;varying float rev;
+ attribute float back,rim;attribute vec3 graphiteNormal;
+ uniform float graphite;varying float s;varying vec3 surface;
+ void main(){st=uv;n=mix(normal,graphiteNormal,graphite);view=cameraPosition-position;rev=back;s=rim;surface=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform sampler2D art;varying vec2 st;varying vec3 n,view;varying float rev;
+ uniform float graphite;varying float s;varying vec3 surface;
+ void main(){
+ vec3 c=texture2D(art,st).rgb;
+ vec3 N=normalize(n),V=normalize(view);
+ float key=dot(N,normalize(vec3(-.48,.76,.42)));
+ float side=pow(1.-abs(dot(V,N)),2.);
+ float angle=1.-smoothstep(.48,.99,V.z);
+ float grain=fract(sin(dot(floor(st*vec2(2461.,3364.)),vec2(27.13,71.7)))*413.21);
+ vec3 patina=vec3(.35,.305,.265)*(.88+key*.42+grain*.13)+(c-texture2D(art,st,4.).rgb)*.43;
+ vec3 painted=c*(.99+(.26*key-.075)*angle);
+ vec3 old=mix(painted,patina,rev)*(1.-.22*side)+vec3(.13,.12,.10)*side*max(0.,key);
+ float sun=dot(N,normalize(vec3(-.43,.84,-.34)));
+ float veins=sin(surface.y*27.+sin(surface.x*9.)+sin(surface.z*13.));
+ vec3 limestone=vec3(.83,.785,.70)*(.82+.21*sun+.055*max(0.,N.y)+.035*(grain-.5)+.008*veins);
+ float w=smoothstep(-21.,42.,s);
+ vec3 stone=mix(painted,limestone,w)*(1.-.085*side)+vec3(.035,.03,.026)*side*max(0.,sun);
+ c=mix(stone,old,graphite);
+ gl_FragColor=vec4(c,1.);
+ }`});
+ for(const shape of sculptures(T,raw)){
+   const mesh=new T.Mesh(shape,clay);scene.add(mesh);objects.push(mesh)
+ }
+}
+const clamp=T.MathUtils.clamp,deg=Math.PI/180;
+let curr=stops[0].slice(1),index=0,move=null,tour=false,keys=new Set(),panX=0,panY=0,dirty=true,joy=[0,0],last=performance.now();
+function pose(){
+ $('name').textContent=index<0?'תנועה חופשית':stops[index][0];
+ $('ticks').innerHTML=stops.map((p,i)=>'<i class="'+(i===index?'on':'')+'"></i>').join('');
+ $('play').innerHTML=icon(tour?'pause':'play')+(tour?'עצירה':'סיור');
+}
+function jump(i,auto=false){
+ const curve=flightArc(index,i),returning=auto&&i===0&&index===stops.length-1;
+ index=i;tour=auto;const target=stops[i].slice(1);
+ for(let k of [3,5])target[k]+=Math.round((curr[k]-target[k])/Math.PI/2)*Math.PI*2;
+ const duration=[5.8,7.2,7.2,7.2,7.2,7.2,7.2,5.6,8,8.4,5.4][i];
+ move={t:0,from:[...curr],to:target,curve,returning,dur:auto?duration:(i===8||Math.abs(curr[4]-target[4])>.95?3:1.8)};
+ $('hint').style.opacity=0;pose();
+}
+function free(){if(move||tour||index!==-1){move=null;tour=false;index=-1;pose()}$('hint').style.opacity=0;dirty=true}
+function toggle(){if(tour) free();else jump(index<0||index===stops.length-1?0:index+1,true)}
+$('play').onclick=toggle;
+$('home').onclick=()=>{jump(0);$('hint').style.opacity=1};
+$('next').onclick=()=>jump((index+1)%stops.length);
+$('prev').onclick=()=>jump((Math.max(0,index)-1+stops.length)%stops.length);
+$('help').onclick=()=>{$('guide').showModal();keys.clear()};
+$('ok').onclick=()=>$('guide').close();
+$('original').onclick=()=>showOriginal(false);
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+if(!document.fullscreenEnabled)$('full').hidden=true;
+if(matchMedia('(pointer:coarse)').matches)$('hint').textContent='גררו למבט סביב · הזיזו את העיגול לתנועה';
+const stage=$('stage'),pointers=new Map();
+function spread(){const [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
+function translate(x,y,z){
+ const step=new T.Vector3(x,y,-z).applyQuaternion(cam.quaternion);
+ curr[0]+=step.x;curr[1]+=step.y;curr[2]+=step.z;dirty=true;
+}
+stage.oncontextmenu=e=>e.preventDefault();
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})};
+stage.onpointermove=e=>{
+ const prev=pointers.get(e.pointerId);if(!prev)return;
+ const gap=pointers.size===2?spread():0,dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+ prev.x=e.clientX;prev.y=e.clientY;
+ if(!dx&&!dy)return;
+ free();
+ if(gap)translate(0,0,(spread()-gap)*.021);
+ else if(e.buttons===2||e.shiftKey)translate(-dx*.009,dy*.009,0);
+ else{curr[3]-=dx*.003;curr[4]+=dy*.003}
+};
+stage.onpointercancel=stage.onlostpointercapture=stage.onpointerup=e=>pointers.delete(e.pointerId);
+stage.addEventListener('wheel',e=>{e.preventDefault();free();translate(0,0,clamp(-e.deltaY*(e.deltaMode?.15:.0045),-1.1,1.1))},{passive:false});
+stage.ondblclick=e=>{
+ const ray=new T.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-2*e.clientY/innerHeight},cam);
+ const hit=ray.intersectObjects(objects)[0];if(!hit)return;
+ const aim=ray.ray.direction,pos=cam.position.clone().addScaledVector(aim,Math.max(0,hit.distance-2.45));
+ free();let yaw=Math.atan2(aim.x,-aim.z);yaw+=Math.round((curr[3]-yaw)/(2*Math.PI))*Math.PI*2;
+ move={t:0,from:[...curr],to:[...pos.toArray(),yaw,Math.asin(aim.y),0,54],dur:1.65}
+};
+const stick=$('stick');
+function steer(e){const r=stick.getBoundingClientRect();let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,k=Math.max(28,Math.hypot(x,y));joy=[x/k,y/k];stick.firstChild.style.transform='translate('+joy[0]*26+'px,'+joy[1]*26+'px)'}
+stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);free();steer(e)};
+stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))steer(e)};
+stick.onlostpointercapture=()=>{joy=[0,0];stick.firstChild.style.transform=''};
+const drives=['KeyW','KeyS','KeyD','KeyA','ArrowRight','ArrowLeft','ArrowUp','ArrowDown','KeyE','KeyQ','KeyZ','KeyX'];
+window.onkeydown=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||$('guide').open)return;
+ if(e.code==='Escape'||e.code==='KeyO'){
+   if(!e.repeat){if(!$('compare').hidden)firstView();else if(e.code==='KeyO')showOriginal(false)}
+   return
+ }
+ if(!$('compare').hidden)return;
+ if(drives.includes(e.code)){e.preventDefault();keys.add(e.code);free()}
+ else if(e.code==='KeyR')$('home').click();
+ else if(e.code==='Space'&&e.target===document.body){e.preventDefault();if(!e.repeat)toggle()}
+};
+window.onkeyup=e=>keys.delete(e.code);window.onblur=()=>keys.clear();
+function draw(now){
+ const dt=Math.min(.06,(now-last)/1000);last=now;requestAnimationFrame(draw);
+ if($('guide').open||!$('compare').hidden)return;
+ if(move){
+ move.t+=dt/move.dur;let u=Math.min(1,move.t);u=u*u*(3-2*u);
+ curr=move.from.map((v,i)=>v+(move.to[i]-v)*u+((move.curve||[])[i]||0)*Math.sin(u*Math.PI));dirty=true;
+ if(move.t>=1+(tour&&index===8?1.9/move.dur:0)){
+   const complete=move.returning;move=null;
+   if(tour&&!complete)jump((index+1)%stops.length,true);
+   else{tour=false;pose()}
+ }
+ }
+ if(keys.size||joy[0]||joy[1]){
+ const press=(...list)=>list.some(k=>keys.has(k))?1:0,s=dt*3.15;
+ translate(s*(press('KeyD','ArrowRight')-press('KeyA','ArrowLeft')+joy[0]),0,s*(press('KeyW','ArrowUp')-press('KeyS','ArrowDown')-joy[1]));
+ curr[1]+=s*(press('KeyE')-press('KeyQ'));curr[5]+=dt*(press('KeyZ')-press('KeyX'));
+ }
+ if(!dirty)return;
+ dirty=false;curr[0]=clamp(curr[0],-24,24);curr[1]=clamp(curr[1],-7.4,16);curr[2]=clamp(curr[2],-42,16);curr[4]=clamp(curr[4],-1.55,1.55);
+ cam.position.set(...curr.slice(0,3));cam.rotation.set(curr[4],-curr[3],curr[5],'YXZ');
+ cam.fov=clamp(2*Math.atan(Math.tan(curr[6]*deg*.5)*Math.max(1,.765/cam.aspect))/deg,30,110);
+ cam.updateProjectionMatrix();renderer.render(scene,cam);
+}
+async function init(){
+ const shapes=fetch('reliefs.bin').then(response=>{
+   if(!response.ok)throw Error('Mesh '+response.status);
+   return response.arrayBuffer()
+ });
+ [raw]=await Promise.all([shapes,orig.decode(),pan.decode()]);
+ renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));stage.append(renderer.domElement);
+ window.onresize=()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;dirty=true};window.onresize();
+ world();pose();draw(performance.now());$('wait').hidden=true;
+}
+// The original artwork is a separate viewing state shared by both offline pages.
+const artwork=$('compare'),countdown=$('countdown'),returnWorld=$('returnWorld');
+artwork.setAttribute('role','dialog');
+artwork.setAttribute('aria-modal','true');
+artwork.setAttribute('aria-label','הציור המקורי');
+orig.draggable=false;
+let autoEnter=false,deadline=0,progress=null,zoom=1,offsetX=0,offsetY=0,dragged=false;
+const fingers=new Map();
+function cancelEntry(){
+ clearTimeout(deadline);
+ progress?.cancel();progress=null;countdown.hidden=true;
+}
+function scheduleEntry(){
+ cancelEntry();
+ if(!autoEnter||artwork.hidden||fingers.size)return;
+ countdown.hidden=false;
+ progress=countdown.querySelector('i').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:4000,fill:'forwards'});
+ deadline=setTimeout(firstView,4000);
+}
+function firstView(){
+ autoEnter=false;cancelEntry();hideGem();fingers.clear();
+ curr=stops[0].slice(1);index=0;move=null;tour=false;keys.clear();joy=[0,0];pointers.clear();
+ dirty=true;pose();$('hint').style.opacity=1;
+ artwork.hidden=true;$('worldUI').inert=false;
+ returnWorld.blur();
+}
+function showOriginal(fromGallery){
+ hideGem();autoEnter=fromGallery;keys.clear();move=null;tour=false;fingers.clear();dragged=false;
+ $('worldUI').inert=true;artwork.hidden=false;
+ returnWorld.textContent=fromGallery?'כניסה למרחב':'חזרה למרחב';
+ returnWorld.insertAdjacentHTML('afterbegin',icon(fromGallery?'left':'x'));
+ returnWorld.focus({preventScroll:true});
+ resetZoom();scheduleEntry();
+}
+function resetZoom(){
+ zoom=1;offsetX=offsetY=0;orig.style.transform='none';
+}
+function transformOriginal(scale,a,b){
+ const next=clamp(scale,1,5);
+ if(next===1){resetZoom();return}
+ const fit=Math.min(orig.clientWidth/W,orig.clientHeight/H);
+ const limitX=Math.max(0,W*fit*(next-1)/2),limitY=Math.max(0,H*fit*(next-1)/2);
+ const x=innerWidth/2,y=innerHeight/2;
+ offsetX=clamp(b.x-x-(a.x-x-offsetX)*next/zoom,-limitX,limitX);
+ offsetY=clamp(b.y-y-(a.y-y-offsetY)*next/zoom,-limitY,limitY);
+ zoom=next;
+ orig.style.transform='translate3d('+offsetX+'px,'+offsetY+'px,0) scale('+zoom+')';
+}
+window.addEventListener('resize',resetZoom);
+artwork.addEventListener('wheel',e=>{
+ e.preventDefault();
+ const p={x:e.clientX,y:e.clientY};
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
+ transformOriginal(zoom*Math.exp(-clamp(delta,-300,300)*.002),p,p);
+ scheduleEntry();
+},{passive:false});
+function measureArt(){
+ const [a,b]=fingers.values();
+ return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}:{...a,d:1};
+}
+let press;
+artwork.onpointerdown=e=>{
+ if(e.button!==0||returnWorld.contains(e.target))return;
+ cancelEntry();artwork.setPointerCapture(e.pointerId);
+ fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ dragged=fingers.size>1;press=measureArt();
+};
+artwork.onpointermove=e=>{
+ if(!fingers.has(e.pointerId))return;
+ const before=measureArt();
+ fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const after=measureArt();
+ if(Math.hypot(after.x-press.x,after.y-press.y)>5)dragged=true;
+ transformOriginal(zoom*after.d/before.d,before,after);
+};
+artwork.onpointerup=artwork.onpointercancel=artwork.onlostpointercapture=e=>{
+ if(!fingers.delete(e.pointerId))return;
+ if(fingers.size)press=measureArt();else scheduleEntry();
+};
+artwork.onclick=e=>{
+ if(returnWorld.contains(e.target)||!dragged)firstView();
+};
+
+// Project the rotating crown and pavilion onto a transparent cursor canvas.
+const gem=$('gem'),pen=gem.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let gemFrame=0;
+function hideGem(){
+ cancelAnimationFrame(gemFrame);gemFrame=0;
+ gem.hidden=true;document.body.classList.remove('gem-active');
+}
+function spinGem(now){
+ const phase=reduced.matches ? .21 : now*.00094;
+ const ring=(radius,y,shift)=>Array.from({length:8},(_,i)=>{
+   const a=phase+i*Math.PI/4+shift;
+   return [17+radius*Math.sin(a),y+radius*.22*Math.cos(a),Math.cos(a)*radius]
+ });
+ const table=ring(8.7,5,0),rim=ring(15,12,Math.PI/8),tip=[17,31,0];
+ pen.setTransform(3,0,0,3,0,0);pen.clearRect(0,0,34,34);
+ function face(points,fill){
+   pen.beginPath();for(const [x,y] of points)pen.lineTo(x,y);
+   pen.closePath();pen.fillStyle=fill;pen.fill();
+   pen.strokeStyle='rgba(247,250,233,.78)';pen.lineWidth=.48;pen.stroke();
+ }
+ for(let i=0;i<8;i++){
+   const j=(i+1)%8;
+   const shine=phase+i*Math.PI/4;
+   const light=40+48*Math.pow(.5+.5*Math.cos(shine*3+.5),2);
+   if(rim[i][2]+rim[j][2]>=0)face([rim[i],rim[j],tip],'hsl(191,46%,'+light+'%)');
+   face([table[i],table[j],rim[i]],'hsl(183,47%,'+(103-light*.55)+'%)');
+   if(rim[i][2]+rim[j][2]>-6)face([rim[i],rim[j],table[j]],'hsl(40,65%,'+(55+light*.47)+'%)');
+ }
+ face(table,'#f4fffe');
+ if(!reduced.matches)gemFrame=requestAnimationFrame(spinGem);
+}
+function locateGem(e){
+ if(e.pointerType!=='mouse'||!e.target.closest?.('#openArt,#enter,#compare')||returnWorld.contains(e.target)){
+   if(!gem.hidden)hideGem();return;
+ }
+ gem.style.transform='translate3d('+(e.clientX-17)+'px,'+(e.clientY-16)+'px,0)';
+ if(gem.hidden){gem.hidden=false;document.body.classList.add('gem-active');spinGem(performance.now())}
+}
+document.addEventListener('pointerover',locateGem);
+document.addEventListener('pointermove',locateGem);
+document.addEventListener('pointerout',e=>{if(!e.relatedTarget)hideGem()});
+window.addEventListener('blur',hideGem);
+
+
+const backToPainting=()=>location.assign('/enter');
+$('backGallery').onclick=backToPainting;
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!e.repeat&&artwork.hidden&&!$('guide').open&&!document.fullscreenElement){
+   e.stopImmediatePropagation();backToPainting()
+ }
+},true);
+if(location.hash==='#original')showOriginal(true);
+init().then(()=>{
+ if(location.hash==='#enter'&&!reduced.matches){jump(1);move.dur=4.6}
+}).catch(err=>{
+ console.error(err);cancelEntry();
+ $('wait').innerHTML='לתצוגת התלת־ממד נדרש דפדפן תומך WebGL וחיבור תקין.<br><a href="/enter">חזרה ליצירה</a>';
+});
+</script></html>
