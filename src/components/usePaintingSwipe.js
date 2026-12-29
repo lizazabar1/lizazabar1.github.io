@@ -74,7 +74,6 @@ export function usePaintingSwipe(src, left, right, onPinch, mode = 'home', toggl
       // A swipe may change src before the browser sends its trailing click.
       // Clear blockClick only on the next pointer down.
       surface?.removeAttribute('data-margin')
-      surface?.removeAttribute('data-hand')
       if (g.surface) show(g.surface, initial)
       g.surface = null
     }
@@ -118,23 +117,12 @@ export function usePaintingSwipe(src, left, right, onPinch, mode = 'home', toggl
 
   function hover(e) {
     const surface = e.currentTarget
-    if (e.pointerType !== 'mouse') {
-      surface.removeAttribute('data-hand')
-      return
-    }
-    const margin = outside(frame(surface), point(e), g.view)
-    surface.toggleAttribute('data-margin', margin)
-    if (!toggleVersion || margin) return
-    const hand = surface.querySelector('.stagePointer')
-    if (!hand) return
-    // Keep the fingertip on the click point, independent of the image zoom.
-    hand.style.transform = 'translate3d('+(e.clientX-12)+'px,'+(e.clientY-2)+'px,0)'
-    surface.setAttribute('data-hand','')
+    if (e.pointerType === 'mouse')
+      surface.toggleAttribute('data-margin', outside(frame(surface), point(e), g.view))
   }
 
   return {
-    ...(viewer ? {ref:viewport, onPointerEnter:hover,
-      onPointerLeave:e=>e.currentTarget.removeAttribute('data-hand')} : {}),
+    ...(viewer ? {ref:viewport, onPointerEnter:hover} : {}),
     'data-versions':toggleVersion ? 'true' : undefined,
     'data-detail':src && detail===src ? 'true' : undefined,
     onPointerDown(e) {

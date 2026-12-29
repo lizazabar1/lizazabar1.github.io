@@ -1,5 +1,5 @@
 'use client'
-import Painting, {PaintingThumbnail} from '../components/Painting'
+import Painting, {PaintingThumbnail, ZoomPointer} from '../components/Painting'
 
 import {phoneView, usePaintingSwipe} from '../components/usePaintingSwipe'
 import {useMobileSlideshow} from '../components/useMobileSlideshow'
@@ -186,6 +186,7 @@ function Showcase({works,language}) {
     </section>
     <button className="canvas" ref={canvas} {...swipe} type="button" onClick={open} aria-label={full+' — '+title}>
       {!fullscreen && <Painting size={swipe['data-detail']?'large':'view'} src={work.src} alt={title} fetchPriority="high"/>}
+      {!fullscreen && <ZoomPointer src={work.src}/>}
     </button>
     {fullscreen && <HomeFullscreen onExit={()=>setFullscreen(false)}
       src={work.src} title={title} he={he} leftIsNext={he} left={left} right={right}/>}

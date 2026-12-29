@@ -164,16 +164,17 @@ html:has(.blackRoom[open]), body:has(.blackRoom[open]) {overflow:hidden;overscro
   pointer-events:none;
   z-index:5;
 }
+.stageThumbnail .stagePointer {position:absolute}
 @keyframes inkPointer {
   0%, 12%, 100% {filter:grayscale(0)}
   50%, 62% {filter:grayscale(1)}
 }
 @media (any-pointer:fine) and (forced-colors:none) {
-  [data-versions][data-hand]:not([data-margin],[data-zoomed]:active):hover {
+  [data-stage-pointer]:not([data-margin],[data-zoomed]:active):hover,
+  [data-stage-pointer]:not([data-margin],[data-zoomed]:active):hover img {
     cursor:none;
   }
-  [data-versions][data-hand]:not([data-margin],[data-zoomed]:active):hover img {cursor:none}
-  [data-versions][data-hand]:not([data-margin],[data-zoomed]:active):hover .stagePointer {
+  [data-stage-pointer]:not([data-margin],[data-zoomed]:active):hover .stagePointer {
     display:block;
   }
 }

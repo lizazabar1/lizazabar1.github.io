@@ -1,5 +1,5 @@
 'use client'
-import {useId, useState} from 'react'
+import {useId, useLayoutEffect, useRef, useState} from 'react'
 import {underpaintings} from './usePaintingVersion'
 
 export function PaintingThumbnail({src,size='view',...props}) {
@@ -16,13 +16,42 @@ function StageThumbnail({src,size,early,...props}) {
    <img className="stagePreview" alt="" aria-hidden="true" draggable={false}
      src={'/variants/'+size+early} loading={props.loading} decoding="async" fetchPriority="low"
      onLoad={()=>setEarlyReady(true)} data-ready={finishedReady && earlyReady}/>
+   <StagePointer thumbnail/>
  </span>
 }
 
-function StagePointer() {
+export function ZoomPointer({src}) {
+ return underpaintings[src] ? <StagePointer key={src} zoom/> : null
+}
+
+function StagePointer({zoom=false,thumbnail=false}) {
  const id=useId()
+ const ref=useRef(null)
+ useLayoutEffect(()=>{
+   const icon=ref.current, surface=icon.parentElement
+   const clear=()=>surface.removeAttribute('data-stage-pointer')
+   function place(e){
+     if(e.pointerType!=='mouse')return clear()
+     // Gallery columns may be translated, so anchor thumbnail pointers locally.
+     const rect=thumbnail?surface.getBoundingClientRect():{left:0,top:0}
+     const x=e.clientX-rect.left-12, y=e.clientY-rect.top-(zoom?12:2)
+     icon.style.transform='translate3d('+x+'px,'+y+'px,0)'
+     surface.setAttribute('data-stage-pointer','')
+   }
+   surface.addEventListener('pointerenter',place)
+   surface.addEventListener('pointermove',place)
+   surface.addEventListener('pointerleave',clear)
+   surface.addEventListener('pointercancel',clear)
+   return ()=>{
+     surface.removeEventListener('pointerenter',place)
+     surface.removeEventListener('pointermove',place)
+     surface.removeEventListener('pointerleave',clear)
+     surface.removeEventListener('pointercancel',clear)
+     clear()
+   }
+ },[zoom,thumbnail])
  const hand='M10 17V4a2.3 2.3 0 0 1 4.6 0v8a2.3 2.3 0 0 1 4.6 0v1.5a2.3 2.3 0 0 1 4.6 0v2a2.2 2.2 0 0 1 4.4 0v5c0 4-2.7 6-2.7 9H12c-.5-2-2-3.6-3.4-5.2l-5.4-6.7c-1.8-2.5 1-5.2 3.4-3.2Z'
- return <svg className="stagePointer" viewBox="0 0 32 32" width="32" height="32"
+ return <svg ref={ref} className="stagePointer" viewBox="0 0 32 32" width="32" height="32"
    aria-hidden="true" focusable="false" strokeLinejoin="round">
    <defs>
      <linearGradient id={id} x1="0" y1="0" x2="0.7" y2="1">
@@ -30,9 +59,17 @@ function StagePointer() {
        <stop offset=".73" stopColor="#36d6b6"/><stop offset="1" stopColor="#5492ff"/>
      </linearGradient>
    </defs>
+   {zoom ? <g strokeLinecap="round">
+     <path d="M19 19L28.5 28.5" stroke="white" strokeWidth="7"/>
+     <path d="M19 19L28.5 28.5" stroke="#161616" strokeWidth="5"/>
+     <circle cx="12" cy="12" r="10" fill="white" stroke="white" strokeWidth="3.5"/>
+     <circle cx="12" cy="12" r="10" fill={'url(#'+id+')'} stroke="#161616" strokeWidth="1.8"/>
+     <path d="M12 7v10m-5-5h10" stroke="#161616" strokeWidth="2"/>
+   </g> : <>
    <path d={hand} stroke="white" strokeWidth="3.5"/>
    <path d={hand} stroke="#161616" strokeWidth="1.6" fill={'url(#'+id+')'}/>
    <path d="M14.6 12v4m4.6-2.5V17m4.6-1.5V18" stroke="#161616" strokeWidth="1.4" strokeLinecap="round"/>
+   </>}
  </svg>
 }
 
