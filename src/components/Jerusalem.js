@@ -7,6 +7,60 @@ export function worldUrl(he, view = '') {
   return '/jerusalem/world' + (he ? '' : '-en') + '.html' + (view ? '#' + view : '')
 }
 
+// Fullscreen needs the initiating click. Keep the same surface while the
+// original painting gives way to WebGL, including the timed transition.
+export function openWorld(event, he, view = '') {
+  const url = worldUrl(he, view)
+  if (event.currentTarget.tagName === 'A' &&
+      (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return
+  event.preventDefault()
+  if (!window.HTMLDialogElement?.prototype.showModal) {
+    window.location.assign(url)
+    return
+  }
+  const room = document.createElement('dialog')
+  const frame = document.createElement('iframe')
+  room.className = 'jerusalemRoom'
+  frame.title = he ? 'מעל הרי ירושלים' : 'Above the mountains of Jerusalem'
+  room.setAttribute('aria-label', frame.title)
+  frame.allowFullscreen = true
+  frame.src = url
+  room.append(frame)
+  document.body.append(room)
+  room.showModal()
+  frame.focus()
+  // If native fullscreen is unavailable the modal still fills the viewport.
+  if (document.fullscreenEnabled && !document.fullscreenElement) {
+    frame.requestFullscreen({navigationUI:'hide'}).catch(()=>{})
+  }
+  const fromHome = !view
+  const previous = window.location.href
+  history.pushState({jerusalemRoom:true}, '', previous)
+  function dismiss() {
+    window.removeEventListener('popstate', dismiss)
+    window.removeEventListener('pagehide', dismiss)
+    if (document.fullscreenElement === frame) document.exitFullscreen().catch(()=>{})
+    room.close()
+    room.remove()
+  }
+  function leave(toPainting) {
+    dismiss()
+    if (toPainting && fromHome) window.location.replace('/enter')
+    else if (history.state?.jerusalemRoom) history.back()
+  }
+  frame.addEventListener('returnToPainting', ()=>leave(true))
+  frame.addEventListener('load', ()=>{
+    if (!room.open) return
+    if (!frame.contentDocument?.getElementById('worldUI')) {
+      dismiss()
+      window.location.replace(url)
+    } else frame.contentWindow.focus()
+  })
+  room.addEventListener('cancel', e=>{e.preventDefault();leave(false)})
+  window.addEventListener('popstate', dismiss)
+  window.addEventListener('pagehide', dismiss)
+}
+
 // Use the same faceted cursor on the selected work and the gallery entry points.
 export function DiamondCursor() {
   const ref = useRef(null)

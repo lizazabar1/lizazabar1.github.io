@@ -12,7 +12,7 @@ import {classify} from '../../utils/curation.mjs'
 import Socials from '../components/socials'
 import FullscreenArtwork from '../components/FullscreenArtwork'
 import {usePaintingVersion} from '../components/usePaintingVersion'
-import {jerusalemImage, worldUrl, DiamondCursor} from '../components/Jerusalem'
+import {jerusalemImage, openWorld, DiamondCursor} from '../components/Jerusalem'
 import './home.css'
 
 const pad = n => String(n).padStart(2,'0')
@@ -188,7 +188,7 @@ function Showcase({works,language}) {
       </div>
     </section>
     <button className="canvas" ref={canvas} {...swipe} type="button"
-      onClick={hasWorld ? ()=>window.location.assign(worldUrl(he)) : open}
+      onClick={hasWorld ? e=>openWorld(e,he) : open}
       aria-label={(hasWorld ? tr('כניסה למודל התלת־ממדי','Enter the 3D scene') : full)+' — '+title}>
       {!fullscreen && <Painting size={swipe['data-detail']?'large':'view'} src={work.src} alt={title} fetchPriority="high"/>}
       {!fullscreen && (hasWorld ? <DiamondCursor/> : <ZoomPointer src={work.src}/>)}

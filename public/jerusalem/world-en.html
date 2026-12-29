@@ -290,8 +290,14 @@ $('prev').onclick=()=>jump((Math.max(0,index)-1+stops.length)%stops.length);
 $('help').onclick=()=>{$('guide').showModal();keys.clear()};
 $('ok').onclick=()=>$('guide').close();
 $('original').onclick=()=>showOriginal(false);
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-if(!document.fullscreenEnabled)$('full').hidden=true;
+const host=window.frameElement?.closest('.jerusalemRoom') ? window.frameElement : null;
+const screenDoc=host?.ownerDocument || document;
+function enterScreen(){
+ if(screenDoc.fullscreenEnabled && !screenDoc.fullscreenElement)
+   (host || document.documentElement).requestFullscreen({navigationUI:'hide'}).catch(()=>{});
+}
+$('full').onclick=()=>screenDoc.fullscreenElement?screenDoc.exitFullscreen().catch(()=>{}):enterScreen();
+if(!screenDoc.fullscreenEnabled)$('full').hidden=true;
 if(matchMedia('(pointer:coarse)').matches)$('hint').textContent='Swipe to look around · Drag the circle to move';
 const stage=$('stage'),pointers=new Map();
 function spread(){const [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
@@ -396,7 +402,7 @@ function firstView(){
  curr=stops[0].slice(1);index=0;move=null;tour=false;keys.clear();joy=[0,0];pointers.clear();
  dirty=true;pose();$('hint').style.opacity=1;
  artwork.hidden=true;$('worldUI').inert=false;
- returnWorld.blur();
+ returnWorld.blur();scheduleTour();
 }
 function showOriginal(fromGallery){
  hideGem();autoEnter=fromGallery;keys.clear();move=null;tour=false;fingers.clear();dragged=false;
@@ -452,7 +458,7 @@ artwork.onpointerup=artwork.onpointercancel=artwork.onlostpointercapture=e=>{
  if(fingers.size)press=measureArt();else scheduleEntry();
 };
 artwork.onclick=e=>{
- if(returnWorld.contains(e.target)||!dragged)firstView();
+ if(returnWorld.contains(e.target)||!dragged){if(autoEnter)enterScreen();firstView()}
 };
 
 // Project the rotating crown and pavilion onto a transparent cursor canvas.
@@ -499,16 +505,41 @@ document.addEventListener('pointerout',e=>{if(!e.relatedTarget)hideGem()});
 window.addEventListener('blur',hideGem);
 
 
-const backToPainting=()=>location.assign('/enter');
+function backToPainting(){
+ if(host)host.dispatchEvent(new Event('returnToPainting'));
+ else location.assign('/enter');
+}
 $('backGallery').onclick=backToPainting;
 window.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!e.repeat&&artwork.hidden&&!$('guide').open&&!document.fullscreenElement){
+ if(e.key==='Escape'&&!e.repeat&&artwork.hidden&&!$('guide').open&&!screenDoc.fullscreenElement){
    e.stopImmediatePropagation();backToPainting()
  }
 },true);
+// Only the initial, visible 3D view can start a tour on its own.
+let modelReady=false, tourTimer, tourPending=true;
+function cancelTourStart(){
+ clearTimeout(tourTimer);
+ tourPending=false;
+}
+function scheduleTour(){
+ clearTimeout(tourTimer);
+ if(!modelReady||!tourPending||!artwork.hidden||document.hidden||reduced.matches)return;
+ tourTimer=setTimeout(()=>{
+   if(document.hidden||!artwork.hidden||$('guide').open||!tourPending||reduced.matches)return;
+   cancelTourStart();
+   if(!move&&!tour&&index===0)toggle();
+ },5000);
+}
+for(const type of ['pointerdown','keydown','wheel','click']){
+ document.addEventListener(type,()=>{
+   if(artwork.hidden)cancelTourStart();
+ },{capture:true,passive:true});
+}
+document.addEventListener('visibilitychange',scheduleTour);
+window.addEventListener('pagehide',()=>clearTimeout(tourTimer));
 if(location.hash==='#original')showOriginal(true);
 init().then(()=>{
- if(location.hash==='#enter'&&!reduced.matches){jump(1);move.dur=4.6}
+ modelReady=true;scheduleTour();
 }).catch(err=>{
  console.error(err);cancelEntry();
  $('wait').innerHTML='The scene needs WebGL and a working connection.<br><a href="/enter">Back to painting</a>';

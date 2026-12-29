@@ -5,7 +5,7 @@ import {ArrowLeft, ArrowRight, Mail} from 'lucide-react'
 import {ImagePreview} from '../../../utils/ImagePreview'
 import {artistName} from '../../../utils/artist'
 import {formats} from '../../../utils/formats'
-import {jerusalemImage, worldUrl, DiamondCursor} from '../../components/Jerusalem'
+import {jerusalemImage, worldUrl, openWorld, DiamondCursor} from '../../components/Jerusalem'
 import './enter.css'
 
 export default function EnterPainting() {
@@ -18,7 +18,7 @@ export default function EnterPainting() {
     : 'Hello Liza, could you tell me whether “'+title+'” is available, its price, and if I could see it in person?'
   const mail = 'mailto:lizazabar@gmail.com?subject='+encodeURIComponent(title+' ('+date+')')+'&body='+encodeURIComponent(inquiry)
   return <article className="paintingIntro">
-    <a className="introImage" href={worldUrl(he, 'original')}
+    <a className="introImage" href={worldUrl(he, 'original')} onClick={e=>openWorld(e,he,'original')}
        aria-label={he ? 'הצגת הציור המקורי' : 'View the original painting'}>
       <img src={jerusalemImage} alt={title} width="2461" height="3364" fetchPriority="high" draggable="false"/>
       <DiamondCursor/>
@@ -33,7 +33,7 @@ export default function EnterPainting() {
       </> : <>
         A hand reaches toward an upturned face.<br/>What can you see through the gap between them?<br/>Where does the path lead?<br/>And what does the abyss we all fall into look like?
       </>}</p>
-      <a className="enterWorld" href={worldUrl(he,'enter')}>
+      <a className="enterWorld" href={worldUrl(he,'enter')} onClick={e=>openWorld(e,he,'enter')}>
         {he ? <>להיכנס לציור <ArrowLeft size={20}/></> : <>Enter the painting <ArrowRight size={20}/></>}
         <DiamondCursor/>
       </a>
