@@ -10,13 +10,13 @@
   pointer-events:none;
   opacity:0;
 }
-/* Finished for 3s, fade for 0.5s, ink for 2s, fade back for 0.5s. */
+/* 13s loop. Fade to ink from 8 to 9.5s, then back from 11.5 to 13s. */
 @keyframes inkPreview {
-  0%, 50%, 100% {opacity:0}
-  58.333333%, 91.666667% {opacity:1}
+  0%, 61.538462%, 100% {opacity:0}
+  73.076923%, 88.461538% {opacity:1}
 }
 @media (prefers-reduced-motion: no-preference) {
-  .stagePreview[data-ready="true"] {animation:inkPreview 6s linear infinite}
+  .stagePreview[data-ready="true"] {animation:inkPreview 13s linear infinite}
 }
 
 
