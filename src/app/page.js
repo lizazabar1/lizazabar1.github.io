@@ -12,7 +12,7 @@ import {classify} from '../../utils/curation.mjs'
 import Socials from '../components/socials'
 import FullscreenArtwork from '../components/FullscreenArtwork'
 import {usePaintingVersion} from '../components/usePaintingVersion'
-import {jerusalemImage, JerusalemThumbnail, openWorld, DiamondCursor} from '../components/Jerusalem'
+import {jerusalemImage, JerusalemThumbnail, useWorld, DiamondCursor} from '../components/Jerusalem'
 import './home.css'
 
 const pad = n => String(n).padStart(2,'0')
@@ -108,6 +108,7 @@ function Showcase({works,language}) {
     window.history.replaceState(null,'','#work-'+(target+1))
   }, [works.length])
   const [playing, setPlaying] = useMobileSlideshow(canvas, choice, advance)
+  const openWorld = useWorld(he, canvas, hasWorld && !fullscreen, playing)
   const stripDrag = useStripDrag(setPlaying)
   function revealPainting() {
     // The showcase starts directly below the sticky header.
@@ -189,7 +190,7 @@ function Showcase({works,language}) {
       </div>
     </section>
     <button className="canvas" ref={canvas} {...swipe} type="button"
-      onClick={hasWorld ? e=>openWorld(e,he) : open}
+      onClick={hasWorld ? openWorld : open}
       aria-label={(hasWorld ? tr('כניסה למודל התלת־ממדי','Enter the 3D scene') : full)+' — '+title}>
       {!fullscreen && <Painting size={swipe['data-detail']?'large':'view'} src={work.src} alt={title} fetchPriority="high"/>}
       {!fullscreen && (hasWorld ? <DiamondCursor/> : <ZoomPointer src={work.src}/>)}

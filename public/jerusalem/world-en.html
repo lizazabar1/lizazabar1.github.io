@@ -345,7 +345,7 @@ window.onkeydown=e=>{
 };
 window.onkeyup=e=>keys.delete(e.code);window.onblur=()=>keys.clear();
 function draw(now){
- const dt=Math.min(.06,(now-last)/1000);last=now;requestAnimationFrame(draw);
+ const dt=Math.min(.06,(now-last)/1000);last=now;if(!preparing)requestAnimationFrame(draw);
  if($('guide').open||!$('compare').hidden)return;
  if(move){
  move.t+=dt/move.dur;let u=Math.min(1,move.t);u=u*u*(3-2*u);
@@ -517,6 +517,7 @@ window.addEventListener('keydown',e=>{
  }
 },true);
 // Only the initial, visible 3D view can start a tour on its own.
+let preparing=host?.dataset.view==='pending';
 let modelReady=false, tourTimer, tourPending=true;
 function cancelTourStart(){
  clearTimeout(tourTimer);
@@ -524,7 +525,7 @@ function cancelTourStart(){
 }
 function scheduleTour(){
  clearTimeout(tourTimer);
- if(!modelReady||!tourPending||!artwork.hidden||document.hidden||reduced.matches)return;
+ if(preparing||!modelReady||!tourPending||!artwork.hidden||document.hidden||reduced.matches)return;
  tourTimer=setTimeout(()=>{
    if(document.hidden||!artwork.hidden||$('guide').open||!tourPending||reduced.matches)return;
    cancelTourStart();
@@ -538,11 +539,21 @@ for(const type of ['pointerdown','keydown','wheel','click']){
 }
 document.addEventListener('visibilitychange',scheduleTour);
 window.addEventListener('pagehide',()=>clearTimeout(tourTimer));
-if(location.hash==='#original')showOriginal(true);
+// The click can arrive before this script, during init, or after the first render.
+function enterWorld(){
+ preparing=false;
+ if(host?.dataset.view==='original'||location.hash==='#original')showOriginal(true);
+ if(modelReady){
+   dirty=true;draw(performance.now());scheduleTour();
+ }
+}
+if(preparing)host.addEventListener('enterWorld',enterWorld,{once:true});
+else enterWorld();
 init().then(()=>{
  modelReady=true;scheduleTour();
 }).catch(err=>{
  console.error(err);cancelEntry();
+ if(preparing){host.dispatchEvent(new Event('worldFailed'));return}
  $('wait').innerHTML='The scene needs WebGL and a working connection.<br><a href="/enter">Back to painting</a>';
 });
 </script></html>

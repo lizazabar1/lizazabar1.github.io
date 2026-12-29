@@ -1,15 +1,79 @@
 'use client'
 
 import {useEffect, useRef} from 'react'
+import {phoneView} from './usePaintingSwipe'
 
 export const jerusalemImage = '/images/fall 25.jpg'
 export function worldUrl(he, view = '') {
-  return '/jerusalem/world' + (he ? '' : '-en') + '.html' + (view ? '#' + view : '')
+  return '/jerusalem/world' + (he ? '' : '-en') + '.html?v=2' + (view ? '#' + view : '')
+}
+
+function createRoom(he, preparing = false) {
+  const room = document.createElement('dialog')
+  const frame = document.createElement('iframe')
+  room.className = 'jerusalemRoom'
+  frame.title = he ? 'מעל הרי ירושלים' : 'Above the mountains of Jerusalem'
+  room.setAttribute('aria-label', frame.title)
+  room.inert = preparing
+  frame.allowFullscreen = true
+  frame.dataset.view = preparing ? 'pending' : 'enter'
+  frame.src = worldUrl(he)
+  room.append(frame)
+  document.body.append(room)
+  return {room,frame}
+}
+
+// Wait for the large picture. Keep the iframe attached so opening it reuses
+// downloads, decoded textures and the first WebGL frame, even mid-load.
+export function useWorld(he, surface, enabled = true, slideshow = false) {
+  const prepared = useRef(null)
+  useEffect(()=>{
+    const connection = navigator.connection
+    if (!enabled || !window.HTMLDialogElement?.prototype.showModal ||
+        connection?.saveData || ['slow-2g','2g'].includes(connection?.effectiveType) ||
+        (slideshow && matchMedia(phoneView).matches)) return
+    const image = surface.current?.querySelector('img')
+    if (!image) return
+    let idle, timer, cancelled = false
+    function discard() {
+      prepared.current?.room.remove()
+      prepared.current = null
+    }
+    function prepare() {
+      if (cancelled || document.hidden || prepared.current || document.querySelector('.jerusalemRoom[open]')) return
+      const entry = createRoom(he, true)
+      prepared.current = entry
+      function failed() {
+        if (prepared.current === entry) discard()
+      }
+      entry.frame.addEventListener('load', ()=>{
+        if (!entry.frame.contentDocument?.getElementById('worldUI')) failed()
+      }, {once:true})
+      entry.frame.addEventListener('worldFailed',failed,{once:true})
+    }
+    function schedule() {
+      if (document.hidden || !image.complete || !image.naturalWidth) return
+      if (window.requestIdleCallback) idle = requestIdleCallback(prepare,{timeout:1200})
+      else timer = setTimeout(prepare,200)
+    }
+    image.addEventListener('load',schedule)
+    document.addEventListener('visibilitychange',schedule)
+    schedule()
+    return ()=>{
+      cancelled = true
+      clearTimeout(timer)
+      if (idle !== undefined) cancelIdleCallback(idle)
+      image.removeEventListener('load',schedule)
+      document.removeEventListener('visibilitychange',schedule)
+      discard()
+    }
+  },[he,surface,enabled,slideshow])
+  return (event,view)=>openWorld(event,he,view,prepared)
 }
 
 // Fullscreen needs the initiating click. Keep the same surface while the
 // original painting gives way to WebGL, including the timed transition.
-export function openWorld(event, he, view = '') {
+function openWorld(event, he, view = '', prepared) {
   const url = worldUrl(he, view)
   if (event.currentTarget.tagName === 'A' &&
       (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return
@@ -18,21 +82,17 @@ export function openWorld(event, he, view = '') {
     window.location.assign(url)
     return
   }
-  const room = document.createElement('dialog')
-  const frame = document.createElement('iframe')
-  room.className = 'jerusalemRoom'
-  frame.title = he ? 'מעל הרי ירושלים' : 'Above the mountains of Jerusalem'
-  room.setAttribute('aria-label', frame.title)
-  frame.allowFullscreen = true
-  frame.src = url
-  room.append(frame)
-  document.body.append(room)
+  const {room,frame} = prepared.current || createRoom(he)
+  prepared.current = null
+  room.inert = false
+  frame.dataset.view = view || 'enter'
   room.showModal()
   frame.focus()
   // If native fullscreen is unavailable the modal still fills the viewport.
   if (document.fullscreenEnabled && !document.fullscreenElement) {
     frame.requestFullscreen({navigationUI:'hide'}).catch(()=>{})
   }
+  frame.dispatchEvent(new Event('enterWorld'))
   // The gallery page stays mounted. Do not push a duplicate route or ask
   // Next to replay its history when dismissing the scene.
   let leaving = false
