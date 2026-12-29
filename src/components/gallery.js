@@ -7,8 +7,12 @@ import { formats } from "../../utils/formats";
 import { STRINGS } from "../../utils/STRINGS";
 import original from "../../lib/initial-order.json";
 import { SelectionButton, seriesKeys } from "./selection";
+import { underpaintings } from "./usePaintingVersion";
 import Link from "next/link";
 import { classify } from "../../utils/curation.mjs";
+
+// The ink stages are derived from available images, not a manually edited series.
+const oilTabs = ['all', ...seriesKeys, 'underpaint'];
 
 function WorkCount({count}) {
   return <span dir="ltr" className="shrink-0 text-sm text-zinc-600 tabular-nums">({count})</span>;
@@ -73,7 +77,7 @@ export default function Gallery({category, heading, collection}) {
   const oil = heading === 'oil';
   const [subset, setSubset] = useState('all');
   const [review, setReview] = useState([]);
-  const tabs = oil ? ['all', ...seriesKeys, ...(s.canChoose && review.length ? ['review'] : [])]
+  const tabs = oil ? [...oilTabs, ...(s.canChoose && review.length ? ['review'] : [])]
                    : collection ? ['all', collection] : ['all'];
   const [archive, setArchive] = useState(false);
   const showRemoved = s.canEdit && s.editing && archive;
@@ -90,7 +94,7 @@ export default function Gallery({category, heading, collection}) {
     setReview(batch);
     const readHash = () => {
       const key = location.hash.slice(1);
-      const valid = (oil && seriesKeys.includes(key)) || key === collection || (key === 'review' && batch.length);
+      const valid = (oil && oilTabs.includes(key)) || key === collection || (key === 'review' && batch.length);
       setSubset(valid ? key : 'all');
     };
     readHash();
@@ -117,6 +121,7 @@ export default function Gallery({category, heading, collection}) {
   function groupWorks(list, key) {
     if (showRemoved || key === 'all') return list;
     if (key === 'review') return list.filter(a=>s.canChoose && review.includes(a.metadata.reference));
+    if (oil && key === 'underpaint') return list.filter(a=>underpaintings[a.src]);
     if (oil) return list.filter(a=>s.oilSeries[key]?.includes(a.src));
     return list.filter(({metadata:m})=>m.series === key || m.collection === key);
   }

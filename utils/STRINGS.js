@@ -9,6 +9,7 @@ export const STRINGS = {
     all: { en: "All works", he: "כל העבודות" },
     night: { en: "Wandering into the Night", he: "שוטטות אל הלילה" },
     "red-flowers": { en: "Red Flowers", he: "פרחים אדומים" },
+    underpaint: { en: "Beneath the Paint", he: "מתחת לצבע" },
     lighthouse: { en: "Awaken the Lighthouse Guardian", he: "להעיר את שומר המגדלור" },
     viewSeries: { en: "View the paintings", he: "לציורים מתוך הספר" },
     books: { 'en': "Books", 'he': "ספרים" },
