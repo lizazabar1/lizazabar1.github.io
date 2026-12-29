@@ -33,24 +33,30 @@ export function openWorld(event, he, view = '') {
   if (document.fullscreenEnabled && !document.fullscreenElement) {
     frame.requestFullscreen({navigationUI:'hide'}).catch(()=>{})
   }
-  const fromHome = !view
-  const previous = window.location.href
-  history.pushState({jerusalemRoom:true}, '', previous)
+  // The gallery page stays mounted. Do not push a duplicate route or ask
+  // Next to replay its history when dismissing the scene.
+  let leaving = false
   function dismiss() {
     window.removeEventListener('popstate', dismiss)
     window.removeEventListener('pagehide', dismiss)
-    if (document.fullscreenElement === frame) document.exitFullscreen().catch(()=>{})
-    room.close()
+    if (room.open) room.close()
     room.remove()
   }
-  function leave(toPainting) {
+  async function leave(toPainting) {
+    if (leaving || !room.open) return
+    leaving = true
+    // Let the iframe finish its click and fullscreen exit before removing it.
+    await new Promise(resolve=>setTimeout(resolve, 0))
+    if (document.fullscreenElement === frame) {
+      try { await document.exitFullscreen() } catch { /* already exiting */ }
+    }
+    if (!room.open) return
     dismiss()
-    if (toPainting && fromHome) window.location.replace('/enter')
-    else if (history.state?.jerusalemRoom) history.back()
+    if (toPainting && !view) window.location.assign('/enter')
   }
   frame.addEventListener('returnToPainting', ()=>leave(true))
   frame.addEventListener('load', ()=>{
-    if (!room.open) return
+    if (!room.open || leaving) return
     if (!frame.contentDocument?.getElementById('worldUI')) {
       dismiss()
       window.location.replace(url)
@@ -59,6 +65,46 @@ export function openWorld(event, he, view = '') {
   room.addEventListener('cancel', e=>{e.preventDefault();leave(false)})
   window.addEventListener('popstate', dismiss)
   window.addEventListener('pagehide', dismiss)
+}
+
+export function JerusalemThumbnail({title}) {
+  const video = useRef(null)
+  useEffect(()=>{
+    const clip = video.current
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let inView = false
+    function sync() {
+      if (!inView || document.hidden || reduced.matches || document.querySelector('dialog[open]')) {
+        clip.pause()
+        if (reduced.matches && clip.currentTime) clip.currentTime = 0
+      } else {
+        clip.play().catch(()=>{}) // The poster remains if autoplay is blocked.
+      }
+    }
+    const observer = new IntersectionObserver(([entry])=>{
+      inView = entry.isIntersecting
+      sync()
+    })
+    observer.observe(clip)
+    const overlays = new MutationObserver(sync)
+    overlays.observe(document.body,{childList:true})
+    reduced.addEventListener('change',sync)
+    document.addEventListener('visibilitychange',sync)
+    document.addEventListener('fullscreenchange',sync)
+    return ()=>{
+      observer.disconnect()
+      overlays.disconnect()
+      reduced.removeEventListener('change',sync)
+      document.removeEventListener('visibilitychange',sync)
+      document.removeEventListener('fullscreenchange',sync)
+    }
+  },[])
+  return <video ref={video} muted playsInline loop disablePictureInPicture
+    aria-label={title} draggable={false} preload="none"
+    poster="/variants/small/fall%2025.jpg.webp">
+    <source src="/jerusalem/orbit.mp4" type="video/mp4"/>
+    <source src="/jerusalem/orbit.webm" type="video/webm"/>
+  </video>
 }
 
 // Use the same faceted cursor on the selected work and the gallery entry points.

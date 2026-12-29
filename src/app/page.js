@@ -12,7 +12,7 @@ import {classify} from '../../utils/curation.mjs'
 import Socials from '../components/socials'
 import FullscreenArtwork from '../components/FullscreenArtwork'
 import {usePaintingVersion} from '../components/usePaintingVersion'
-import {jerusalemImage, openWorld, DiamondCursor} from '../components/Jerusalem'
+import {jerusalemImage, JerusalemThumbnail, openWorld, DiamondCursor} from '../components/Jerusalem'
 import './home.css'
 
 const pad = n => String(n).padStart(2,'0')
@@ -177,8 +177,9 @@ function Showcase({works,language}) {
         {works.map((art,i)=><button key={art.src} type="button"
           aria-pressed={choice===i} onClick={()=>go(i)}
           title={formats.title(art.metadata,language)}>
-          <PaintingThumbnail size="small" alt={formats.title(art.metadata,language)} src={art.src}/>
-          {art.src === jerusalemImage && <DiamondCursor/>}
+          {art.src === jerusalemImage
+            ? <><JerusalemThumbnail title={formats.title(art.metadata,language)}/><DiamondCursor/></>
+            : <PaintingThumbnail size="small" alt={formats.title(art.metadata,language)} src={art.src}/>}
         </button>)}
       </div>
       <div className="paging">

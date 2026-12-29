@@ -29,7 +29,8 @@
 .miniatures button[aria-pressed=true] {border-color:var(--ochre)}
 .miniatures button:hover {background:#ede9df}
 .miniatures button.diamondActive {cursor:none}
-.miniatures img {width:100%;height:100%;object-fit:contain}
+.miniatures img,.miniatures video {width:100%;height:100%;object-fit:contain}
+.miniatures video {display:block;pointer-events:none}
 .paging {border-top:1px solid var(--hairline);margin-top:clamp(12px,2.2vh,32px);padding-top:10px;font-size:16px}
 .paging > span {font-size:14px;color:var(--ochre);font-variant-numeric:tabular-nums}
 .artistNote {border-block:1px solid var(--hairline);padding:6vh 0 8vh;display:grid;grid-template-columns:1fr 2fr;gap:5vw}
