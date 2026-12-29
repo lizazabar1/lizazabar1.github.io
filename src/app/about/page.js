@@ -1,10 +1,68 @@
 'use client'
 
-import { useContext } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
+import { Pause, Play } from 'lucide-react'
 import Link from 'next/link'
 import { ImagePreview } from '../../../utils/ImagePreview'
 import {artistName} from '../../../utils/artist'
 import './about.css'
+
+const portraits = [
+  {id:'531'},
+  {id:'603', position:'50% 80%'},
+  {id:'808', position:'55% 50%', scale:1.11},
+  {id:'350', position:'50% 94%'},
+  {id:'056', position:'50% 26%'},
+  {id:'337', position:'50% 0%', scale:1.48, origin:'31% 19%'},
+  {id:'608'},
+  {id:'original', src:'/liza-zabarsky.png', filter:'contrast(115%)'}
+]
+
+function ArtistPortraits({ he, name }) {
+  const frame = useRef(null)
+  const [{current, previous}, setSlide] = useState({current:0, previous:null})
+  const [paused, setPaused] = useState(false)
+  useEffect(() => {
+    if (paused) return
+    const images = frame.current.querySelectorAll('img')
+    let timer
+    function schedule() {
+      clearInterval(timer)
+      if (document.hidden) return
+      timer = setInterval(() => {
+        for (let step = 1; step < images.length; step++) {
+          const next = (current + step) % images.length
+          if (!images[next].complete) return
+          if (!images[next].naturalWidth) continue
+          setSlide({current:next, previous:current})
+          return
+        }
+      }, 4000)
+    }
+    schedule()
+    document.addEventListener('visibilitychange', schedule)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', schedule)
+    }
+  }, [current, paused])
+
+  const action = paused
+    ? (he ? 'המשך הצגת הדיוקנאות' : 'Resume portraits')
+    : (he ? 'השהיית הדיוקנאות' : 'Pause portraits')
+  return <div className="artistPortrait" ref={frame}>
+    {portraits.map(({id, src, position, scale, origin, filter}, i) =>
+      <img key={id} src={src || '/portraits/' + id + '.webp'}
+        fetchPriority={i === 0 ? 'high' : 'low'}
+        alt={i === current ? (he ? 'דיוקן של ' : 'Portrait of ') + name : ''}
+        className={i === current ? 'current' : i === previous ? 'previous' : ''}
+        style={{objectPosition:position, scale, transformOrigin:origin, filter}} />
+    )}
+    <button type="button" aria-label={action} title={action} onClick={()=>setPaused(!paused)}>
+      {paused ? <Play size={16}/> : <Pause size={16}/>}
+    </button>
+  </div>
+}
 
 function Biography({ he }) {
   return he ? <>
@@ -68,8 +126,7 @@ export default function About() {
         <span>{he ? 'על האומנית' : 'About the artist'}</span>
         <h1>{name}</h1>
       </div>
-      <img className="artistPortrait" src="/liza-zabarsky.png" width="1235" height="1495"
-        alt={(he ? 'דיוקן של ' : 'Portrait of ') + name} />
+      <ArtistPortraits he={he} name={name}/>
       <div className="artistBio"><Biography he={he}/></div>
     </div>
     <section className="artistStatement">

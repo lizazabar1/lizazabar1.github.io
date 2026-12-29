@@ -31,7 +31,46 @@
   letter-spacing: -.035em;
   font-weight: 400;
 }
-.artistPortrait {grid-area: 1 / 2 / 3 / 3; width: 100%; height: auto; display: block; filter: contrast(115%)}
+.artistPortrait {
+  grid-area: 1 / 2 / 3 / 3;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1235 / 1495;
+  overflow: hidden;
+}
+.artistPortrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+/* Keep the outgoing portrait opaque underneath the incoming one. */
+.artistPortrait img.previous {opacity: 1; z-index: 1}
+.artistPortrait img.current {opacity: 1; z-index: 2; transition: opacity 1s ease-in-out}
+.artistPortrait button {
+  position: absolute;
+  z-index: 3;
+  bottom: 10px;
+  inset-inline-end: 10px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #14201fcc;
+  color: white;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+@media (hover: hover) {
+  .artistPortrait:not(:hover) button:not(:focus-visible) {opacity: 0}
+}
+@media (prefers-reduced-motion: reduce) {
+  .artistPortrait img.current {transition: none}
+}
 .artistBio {grid-area: 2 / 1; color: #41433d}
 .artistPage p + p {margin-block-start: 1em}
 .artistPage .artistLead {
