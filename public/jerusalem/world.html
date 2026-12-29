@@ -36,35 +36,76 @@ dialog::backdrop{backdrop-filter:blur(5px);background:#10161870}dialog h2{margin
 small{color:#d4c9b3;display:block;margin:18px 0;font-size:14px;line-height:1.55}
 #wait{display:grid;place-content:center;position:fixed;inset:0;background:#1e3139;z-index:3;text-align:center;padding:24px}
 [hidden]{display:none!important}
-#stick{display:none;position:fixed;bottom:120px;left:24px;touch-action:none;width:80px;height:80px;border:1px solid #fff7;border-radius:50%;background:#16232550}
-#stick b{width:32px;height:32px;background:#fff9;border-radius:50%;position:absolute;top:23px;left:23px}
+#stick{display:none;position:relative;flex:none;touch-action:none;width:clamp(60px,18vw,80px);aspect-ratio:1;border:1px solid #fff7;border-radius:50%;background:#16232550}
+#stick b{width:42%;height:42%;background:#fff9;border-radius:50%;position:absolute;inset:0;margin:auto}
 @media(pointer:coarse){#stick{display:block}}
-@media(max-width:690px){header{top:24px;right:18px}nav{top:88px;left:14px;flex-direction:column;align-items:start;gap:6px}nav button{height:38px;min-width:38px}#original{padding:0;width:38px}#original span{display:none}#bar button{min-width:36px;height:39px}#play{padding:0 12px!important;font-size:14px}#pose{min-width:105px;font-size:14px}#ticks i{width:10px}#bar{padding:4px;gap:0}#tray{bottom:20px}#hint{font-size:12px}}
-@media(max-height:500px){#hint,header p{display:none}#tray{bottom:12px}#stick{bottom:20px;left:14px}}
+@media(max-width:690px){#bar button{min-width:36px;height:39px}#play{padding:0 12px;font-size:14px}#pose{min-width:105px;font-size:14px}#ticks i{width:10px}#bar{padding:4px;gap:0}#tray{bottom:20px}#hint{font-size:12px}}
+@media(max-height:500px){#hint,header p{display:none}#tray{bottom:12px}}
 #ticks{gap:3px}#ticks i{width:10px}
 #finish{float:none;display:flex;gap:6px;margin:12px 0 16px;border:0;padding:0}
 #finish legend{padding:0 0 6px;color:#f2dfbb}
 #finish label{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;cursor:pointer;background:#ffffff10}
 #finish input{accent-color:#e3bf86;margin:0}
 @media(max-width:690px){#ticks i{width:7px}#finish label{padding:6px 9px}}
-@media(max-width:365px){#bar button{min-width:30px}#pose{min-width:97px}#play{padding:0 8px!important}#home{margin:0}#hint{font-size:11px}}
+@media(max-width:365px){#bar button{min-width:30px}#pose{min-width:97px}#play{padding:0 8px}#home{margin:0}#hint{font-size:11px}}
 #backGallery{padding:0 16px}
 #wait a{padding:14px;color:#f2dfbb}
-@media(max-width:850px){header{top:18px;right:18px}nav{top:86px;left:14px;flex-direction:column;align-items:start;gap:6px}nav button{height:38px;min-width:38px}#original{padding:0;width:38px}#original span{display:none}}
-@media(max-height:450px){header{top:12px}nav{top:50px;gap:4px}}
+#dock{display:flex;align-items:center;justify-content:center;direction:ltr;gap:clamp(6px,2vw,12px)}
+#bar{direction:rtl}
+@media(max-width:1090px){
+ :root{--edge:clamp(8px,2.6vw,16px);--top:max(10px,env(safe-area-inset-top))}
+ header{top:var(--top);right:max(var(--edge),env(safe-area-inset-right))}
+ header p{display:flex;margin:5px 0 0}
+ header{text-shadow:0 1px 5px #112835cc,0 2px 16px #11283585}
+ nav{top:var(--top);left:max(var(--edge),env(safe-area-inset-left));gap:5px;direction:ltr}
+ nav button{height:38px;min-width:38px;padding:0}
+ #original{padding:0;width:38px}#original span{display:none}
+ #backGallery{padding:0 12px}
+ #tray{left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));transform:none;bottom:max(10px,env(safe-area-inset-bottom));pointer-events:none;gap:6px}
+ #dock{width:100%;position:relative}
+ #stick,#bar{pointer-events:auto}
+ #stick{position:absolute;left:0}
+ #hint{white-space:normal;text-align:center;text-wrap:balance}
+}
+@media(pointer:coarse) and (min-width:601px) and (max-width:1090px){
+ #dock{min-height:80px}
+}
+@media(max-width:600px){
+ nav{display:grid;grid-template-columns:repeat(3,clamp(36px,10vw,40px));gap:4px}
+ nav button,#original{width:100%;min-width:0;height:36px}
+ #backGallery{grid-column:1/-1;padding:0 4px;font-size:13px}
+ header{left:calc(var(--edge) + clamp(108px,30vw,120px) + 16px);height:76px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;direction:ltr;text-align:right}
+ header h1{font-size:clamp(24px,7.6vw,30px);margin-top:10px;text-wrap:balance}
+ header p{display:block;font-size:clamp(12px,3.65vw,14px);line-height:1.35;margin:0}
+ header p:before{display:none}
+ :lang(he) header>*{direction:rtl}
+ :lang(en) header h1{font-size:clamp(17px,5vw,21px);margin:4px 0 0}
+ :lang(en) header p{font-size:clamp(11px,3vw,13px)}
+ #stick{position:relative}
+ #bar{flex:1;max-width:335px;min-width:0;justify-content:space-between;padding:4px;gap:0}
+ #bar button{min-width:clamp(31px,10vw,40px);padding:0;flex:none}
+ #bar #play{width:clamp(63px,20vw,82px);gap:4px;font-size:clamp(12px,3.6vw,14px)}
+ #home{margin:0}
+ #pose{min-width:0;flex:1;font-size:clamp(12px,3.5vw,14px);gap:4px;white-space:normal;line-height:1.1}
+ #ticks{width:100%;max-width:108px;gap:2px}
+ #ticks i{flex:1}
+ #hint{font-size:11px}
+}
+@media(pointer:coarse) and (max-width:600px){#dock{justify-content:space-between}}
+@media(max-height:500px){#stick{width:60px}#dock{min-height:60px}}
 </style>
 <div id="worldUI"><div id="stage"></div><div class="shade"></div>
 <header><h1>מעל הרי ירושלים</h1><p>ליזה ליטבק זברסקי &nbsp;·&nbsp; מאי 2025</p></header>
 <nav><button class="glass" id="backGallery">חזרה ליצירה</button><button id="original" class="glass" title="הציור המקורי (O)" aria-label="הציור המקורי" data-icon="image"><span>הציור המקורי</span></button><button id="help" class="glass" data-icon="info" title="איך נעים בציור?" aria-label="עזרה"></button><button id="full" class="glass" data-icon="full" title="מסך מלא" aria-label="מסך מלא"></button></nav>
-<div id="stick"><b></b></div>
 <div id="tray"><div id="hint">גרירה למבט סביב &nbsp; · &nbsp; גלגלת להתקרבות &nbsp; · &nbsp; חצים לתנועה</div>
+<div id="dock"><div id="stick"><b></b></div>
 <div class="glass" id="bar">
 <button id="play"></button>
 <button id="prev" data-icon="right" aria-label="המבט הקודם" title="המבט הקודם"></button>
 <div id="pose"><span id="name"></span><div id="ticks"></div></div>
 <button id="next" data-icon="left" title="המבט הבא" aria-label="המבט הבא"></button><span class="line"></span>
 <button id="home" data-icon="home" title="חזרה להתחלה (R)" aria-label="חזרה להתחלה"></button>
-</div></div>
+</div></div></div>
 <div id="wait">טוען את הנוף…</div>
 </div>
 <div id="compare" hidden><img alt="מעל הרי ירושלים, ליזה ליטבק זברסקי, 2025" src="/images/fall%2025.jpg"><button id="returnWorld" class="glass" data-icon="x">חזרה למרחב</button><span id="countdown" class="glass" hidden>כניסה למרחב בעוד 4 שניות<i></i></span></div>
@@ -324,7 +365,7 @@ stage.ondblclick=e=>{
  move={t:0,from:[...curr],to:[...pos.toArray(),yaw,Math.asin(aim.y),0,54],dur:1.65}
 };
 const stick=$('stick');
-function steer(e){const r=stick.getBoundingClientRect();let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,k=Math.max(28,Math.hypot(x,y));joy=[x/k,y/k];stick.firstChild.style.transform='translate('+joy[0]*26+'px,'+joy[1]*26+'px)'}
+function steer(e){const r=stick.getBoundingClientRect();let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,travel=(r.width-stick.firstChild.offsetWidth)/2-1,k=Math.max(travel,Math.hypot(x,y));joy=[x/k,y/k];stick.firstChild.style.transform='translate('+joy[0]*travel+'px,'+joy[1]*travel+'px)'}
 stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);free();steer(e)};
 stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))steer(e)};
 stick.onlostpointercapture=()=>{joy=[0,0];stick.firstChild.style.transform=''};
