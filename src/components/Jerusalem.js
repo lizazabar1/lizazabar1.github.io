@@ -4,20 +4,20 @@ import {useEffect, useRef} from 'react'
 import {phoneView} from './usePaintingSwipe'
 
 export const jerusalemImage = '/images/fall 25.jpg'
-export function worldUrl(he, view = '') {
-  return '/jerusalem/world' + (he ? '' : '-en') + '.html?v=4' + (view ? '#' + view : '')
+export function worldUrl(he, view = '', work = 'jerusalem') {
+  return '/' + work + '/world' + (he ? '' : '-en') + '.html?v=6' + (view ? '#' + view : '')
 }
 
-function createRoom(he, preparing = false) {
+function createRoom(he, preparing, work) {
   const room = document.createElement('dialog')
   const frame = document.createElement('iframe')
   room.className = 'jerusalemRoom'
-  frame.title = he ? 'מעל הרי ירושלים' : 'Above the mountains of Jerusalem'
+  frame.title = work === 'kapara' ? (he ? 'כפרה' : 'The cow') : (he ? 'מעל הרי ירושלים' : 'Above the mountains of Jerusalem')
   room.setAttribute('aria-label', frame.title)
   room.inert = preparing
   frame.allowFullscreen = true
   frame.dataset.view = preparing ? 'pending' : 'enter'
-  frame.src = worldUrl(he)
+  frame.src = worldUrl(he,'',work)
   room.append(frame)
   document.body.append(room)
   return {room,frame}
@@ -25,7 +25,7 @@ function createRoom(he, preparing = false) {
 
 // Wait for the large picture. Keep the iframe attached so opening it reuses
 // downloads, decoded textures and the first WebGL frame, even mid-load.
-export function useWorld(he, surface, enabled = true, slideshow = false) {
+export function useWorld(he, surface, enabled = true, slideshow = false, work = 'jerusalem') {
   const prepared = useRef(null)
   useEffect(()=>{
     const connection = navigator.connection
@@ -41,7 +41,7 @@ export function useWorld(he, surface, enabled = true, slideshow = false) {
     }
     function prepare() {
       if (cancelled || document.hidden || prepared.current || document.querySelector('.jerusalemRoom[open]')) return
-      const entry = createRoom(he, true)
+      const entry = createRoom(he, true, work)
       prepared.current = entry
       function failed() {
         if (prepared.current === entry) discard()
@@ -67,14 +67,14 @@ export function useWorld(he, surface, enabled = true, slideshow = false) {
       document.removeEventListener('visibilitychange',schedule)
       discard()
     }
-  },[he,surface,enabled,slideshow])
-  return (event,view)=>openWorld(event,he,view,prepared)
+  },[he,surface,enabled,slideshow,work])
+  return (event,view)=>openWorld(event,he,view,prepared,work)
 }
 
 // Fullscreen needs the initiating click. Keep the same surface while the
 // original painting gives way to WebGL, including the timed transition.
-function openWorld(event, he, view = '', prepared) {
-  const url = worldUrl(he, view)
+function openWorld(event, he, view = '', prepared, work) {
+  const url = worldUrl(he, view, work)
   if (event.currentTarget.tagName === 'A' &&
       (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return
   event.preventDefault()
@@ -82,7 +82,7 @@ function openWorld(event, he, view = '', prepared) {
     window.location.assign(url)
     return
   }
-  const {room,frame} = prepared.current || createRoom(he)
+  const {room,frame} = prepared.current || createRoom(he,false,work)
   prepared.current = null
   room.inert = false
   frame.dataset.view = view || 'enter'

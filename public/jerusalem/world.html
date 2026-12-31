@@ -6,15 +6,40 @@
 #stage,#stage canvas,.shade,#compare,.still{position:fixed;inset:0;height:100%;width:100%;touch-action:none}
 #stage{cursor:grab}#stage:active{cursor:grabbing}
 .shade{pointer-events:none;background:linear-gradient(#0b161e61,transparent 26%,transparent 68%,#09121480);box-shadow:inset 0 0 14vw #17130c26}
-header{position:fixed;top:clamp(20px,4.4vh,58px);right:3.1vw;text-shadow:0 2px 16px #11283585;pointer-events:none}
 h1{font-family:"Times New Roman",serif;font-size:clamp(27px,3.05vw,60px);font-weight:400;margin:0;letter-spacing:-.035em;line-height:1.1}
 header p{margin:9px 2px;font-size:clamp(14px,1.2vw,22px);display:flex;gap:10px;align-items:center}header p:before{content:"";width:31px;height:1px;background:#f2d7a4}
 button{border:none;color:inherit;background:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;min-width:42px;border-radius:40px;transition:background .2s,color .2s;touch-action:manipulation}
 button:hover,button:focus-visible{background:#ffffff25}button:focus-visible{outline:2px solid #efcc8e}button:active{transform:scale(.96)}
 svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;fill:none;pointer-events:none}
 .glass{background:#122129a8;backdrop-filter:blur(15px);border:1px solid #fff3;border-radius:40px;box-shadow:0 6px 24px #0a15201c}
-nav{position:fixed;top:4.5vh;left:3vw;display:flex;gap:8px}nav button{font-size:14px}
-#original{padding:0 17px}
+:root{--edge:3vw;--top:max(4.5vh,env(safe-area-inset-top));--control:42px;--switch:148px;--start:max(var(--edge),env(safe-area-inset-right));--end:max(var(--edge),env(safe-area-inset-left))}
+:root[dir=ltr]{--start:max(var(--edge),env(safe-area-inset-left));--end:max(var(--edge),env(safe-area-inset-right));--switch:178px}
+header{position:fixed;top:var(--top);inset-inline-start:var(--start);text-align:start;text-shadow:0 2px 16px #11283585;pointer-events:none}
+#backGallery{display:flex;width:var(--control);min-width:0;height:var(--control);padding:0;margin-bottom:7px;pointer-events:auto}
+nav,#returnWorld{position:fixed;top:var(--top);inset-inline-end:var(--end)}
+nav{display:flex;flex-direction:row-reverse;gap:8px}
+nav button,#returnWorld{min-width:0;width:var(--control);height:var(--control);font-size:14px;padding:0}
+#original,#returnWorld{width:var(--switch);white-space:nowrap}
+:root[dir=ltr] :is(#backGallery,#prev,#next,#returnWorld) svg{transform:scaleX(-1)}
+@media(max-width:1090px){
+ :root,:root[dir=ltr]{--edge:clamp(8px,2.6vw,16px);--top:max(10px,env(safe-area-inset-top));--control:38px;--switch:var(--control)}
+ nav{gap:5px}
+ #original span{display:none}
+ #returnWorld[data-mode=return]{font-size:0;gap:0}
+ #returnWorld[data-mode=enter]{width:auto;padding:0 14px}
+ header p{margin:5px 0 0}
+}
+@media(max-width:600px){
+ :root,:root[dir=ltr]{--control:36px}
+ #backGallery{margin-bottom:4px}
+ nav{gap:4px}
+ header{max-width:calc(100vw - var(--start) - var(--end))}
+ header h1{font-size:clamp(24px,7.6vw,30px);text-wrap:balance}
+ header p{display:block;font-size:clamp(12px,3.65vw,14px);line-height:1.35;margin:2px 0 0}
+ header p:before{display:none}
+ :root[dir=ltr] header h1{font-size:clamp(17px,5vw,21px)}
+ :root[dir=ltr] header p{font-size:clamp(11px,3vw,13px)}
+}
 #tray{display:flex;flex-direction:column;align-items:center;position:fixed;bottom:max(24px,4.2vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:13px}
 #bar{display:flex;align-items:center;padding:6px;gap:2px;background:#152025dc;white-space:nowrap}
 #play{background:#f2dfbb;color:#202a28;padding:0 17px;min-width:106px;font-weight:bold;font-size:15px}
@@ -25,7 +50,6 @@ nav{position:fixed;top:4.5vh;left:3vw;display:flex;gap:8px}nav button{font-size:
 #hint{font-size:14px;text-shadow:0 1px 5px #000,0 0 12px #000;white-space:nowrap;transition:opacity .6s}
 #compare{background:#10181b;z-index:4;display:flex;justify-content:center;align-items:center;overflow:hidden;cursor:pointer}
 #compare img{height:94%;width:95%;object-fit:contain;pointer-events:none}
-#compare button{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;padding:0 16px}
 #countdown{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));font-size:14px;padding:10px 18px;overflow:hidden;pointer-events:none;background:#10191deb}
 #countdown i{position:absolute;bottom:0;right:0;width:100%;height:2px;background:#f4dbad;transform-origin:right}
 #gem{position:fixed;top:0;left:0;width:34px;height:34px;pointer-events:none;z-index:12;filter:drop-shadow(0 1px 2px #092135cc)}
@@ -48,19 +72,28 @@ small{color:#d4c9b3;display:block;margin:18px 0;font-size:14px;line-height:1.55}
 #finish input{accent-color:#e3bf86;margin:0}
 @media(max-width:690px){#ticks i{width:7px}#finish label{padding:6px 9px}}
 @media(max-width:365px){#bar button{min-width:30px}#pose{min-width:97px}#play{padding:0 8px}#home{margin:0}#hint{font-size:11px}}
-#backGallery{padding:0 16px}
+/* Jerusalem tour */
+#tray{inset-inline-start:var(--start);inset-inline-end:auto;transform:none;align-items:flex-start;max-width:calc(100% - var(--start) - var(--end));pointer-events:none}
+#hint{white-space:normal;text-wrap:balance}
+#bar,#stick{pointer-events:auto}
+#tray #dock{justify-content:flex-end}
+@media(max-width:600px){
+ #dock{width:100%}
+ #dock #stick{margin-inline-end:auto}
+}
+#finale{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+ box-sizing:content-box;width:auto;border:.8vmin solid #b89563;
+ border-image:linear-gradient(135deg,#715337,#f4dca7 25%,#ae854d 52%,#ebcd96 78%,#6a4527) 1;
+ outline:1px solid #3a281a;box-shadow:0 3px 20px #20140580}
+#worldUI :is(.shade,header,nav,#tray,#stick),#gem{transition:opacity .35s}
+#worldUI.framing :is(.shade,header,nav,#tray,#stick),#worldUI.framing ~ #gem{opacity:0}
+/* End Jerusalem tour */
 #wait a{padding:14px;color:#f2dfbb}
 #dock{display:flex;align-items:center;justify-content:center;direction:ltr;gap:clamp(6px,2vw,12px)}
 #bar{direction:rtl}
 @media(max-width:1090px){
- :root{--edge:clamp(8px,2.6vw,16px);--top:max(10px,env(safe-area-inset-top))}
- header{top:var(--top);right:max(var(--edge),env(safe-area-inset-right))}
- header p{display:flex;margin:5px 0 0}
+ header p{display:flex}
  header{text-shadow:0 1px 5px #112835cc,0 2px 16px #11283585}
- nav{top:var(--top);left:max(var(--edge),env(safe-area-inset-left));gap:5px;direction:ltr}
- nav button{height:38px;min-width:38px;padding:0}
- #original{padding:0;width:38px}#original span{display:none}
- #backGallery{padding:0 12px}
  #tray{left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));transform:none;bottom:max(10px,env(safe-area-inset-bottom));pointer-events:none;gap:6px}
  #dock{width:100%;position:relative}
  #stick,#bar{pointer-events:auto}
@@ -71,16 +104,7 @@ small{color:#d4c9b3;display:block;margin:18px 0;font-size:14px;line-height:1.55}
  #dock{min-height:80px}
 }
 @media(max-width:600px){
- nav{display:grid;grid-template-columns:repeat(3,clamp(36px,10vw,40px));gap:4px}
- nav button,#original{width:100%;min-width:0;height:36px}
- #backGallery{grid-column:1/-1;padding:0 4px;font-size:13px}
- header{left:calc(var(--edge) + clamp(108px,30vw,120px) + 16px);height:76px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;direction:ltr;text-align:right}
- header h1{font-size:clamp(24px,7.6vw,30px);margin-top:10px;text-wrap:balance}
- header p{display:block;font-size:clamp(12px,3.65vw,14px);line-height:1.35;margin:0}
- header p:before{display:none}
- :lang(he) header>*{direction:rtl}
- :lang(en) header h1{font-size:clamp(17px,5vw,21px);margin:4px 0 0}
- :lang(en) header p{font-size:clamp(11px,3vw,13px)}
+ header p{display:block}
  #stick{position:relative}
  #bar{flex:1;max-width:335px;min-width:0;justify-content:space-between;padding:4px;gap:0}
  #bar button{min-width:clamp(31px,10vw,40px);padding:0;flex:none}
@@ -104,8 +128,8 @@ small{color:#d4c9b3;display:block;margin:18px 0;font-size:14px;line-height:1.55}
 }
 </style>
 <div id="worldUI"><div id="stage"></div><div class="shade"></div>
-<header><h1>מעל הרי ירושלים</h1><p>ליזה ליטבק זברסקי &nbsp;·&nbsp; מאי 2025</p></header>
-<nav><button class="glass" id="backGallery">חזרה ליצירה</button><button id="original" class="glass" title="הציור המקורי (O)" aria-label="הציור המקורי" data-icon="image"><span>הציור המקורי</span></button><button id="help" class="glass" data-icon="info" title="איך נעים בציור?" aria-label="עזרה"></button><button id="full" class="glass" data-icon="full" title="מסך מלא" aria-label="מסך מלא"></button></nav>
+<header><button class="glass" id="backGallery" title="חזרה ליצירה" aria-label="חזרה ליצירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><h1>מעל הרי ירושלים</h1><p>ליזה ליטבק זברסקי &nbsp;·&nbsp; מאי 2025</p></header>
+<nav><button id="original" class="glass" title="הציור המקורי (O)" aria-label="הציור המקורי" data-icon="image"><span>הציור המקורי</span></button><button id="help" class="glass" data-icon="info" title="איך נעים בציור?" aria-label="עזרה"></button><button id="full" class="glass" data-icon="full" title="מסך מלא" aria-label="מסך מלא"></button></nav>
 <div id="tray"><div id="hint">גרירה למבט סביב &nbsp; · &nbsp; גלגלת להתקרבות &nbsp; · &nbsp; חצים לתנועה</div>
 <div id="dock"><div id="stick"><b></b></div>
 <div class="glass" id="bar">
@@ -391,6 +415,31 @@ window.onkeydown=e=>{
  else if(e.code==='Space'&&e.target===document.body){e.preventDefault();if(!e.repeat)toggle()}
 };
 window.onkeyup=e=>keys.delete(e.code);window.onblur=()=>keys.clear();
+// Jerusalem tour finale. Match the projection of the figures at the first view.
+function showFinale(){
+ const ui=$('worldUI'),picture=new Image();
+ picture.src=orig.src;
+ picture.alt=orig.alt;
+ picture.id='finale';
+ stage.append(picture);
+ ui.classList.add('framing');
+ const fade=450,hold=5000,duration=hold+2*fade;
+ const animation=picture.animate([
+   {opacity:0},{opacity:1,offset:fade/duration},
+   {opacity:1,offset:1-fade/duration},{opacity:0}
+ ],{duration,fill:'both'});
+ const events=new AbortController();
+ function close(){
+   events.abort();
+   animation.cancel();
+   picture.remove();
+   ui.classList.remove('framing');
+ }
+ animation.onfinish=close;
+ for(const event of ['pointerdown','keydown','wheel','click']){
+   document.addEventListener(event,close,{capture:true,passive:true,signal:events.signal});
+ }
+}
 function draw(now){
  const dt=Math.min(.06,(now-last)/1000);last=now;if(!preparing)requestAnimationFrame(draw);
  if($('guide').open||!$('compare').hidden)return;
@@ -400,7 +449,7 @@ function draw(now){
  if(move.t>=1+(tour&&index===8?1.9/move.dur:0)){
    const complete=move.returning;move=null;
    if(tour&&!complete)jump((index+1)%stops.length,true);
-   else{tour=false;pose()}
+   else{tour=false;pose();if(complete)showFinale()}
  }
  }
  if(keys.size||joy[0]||joy[1]){
@@ -411,8 +460,10 @@ function draw(now){
  if(!dirty)return;
  dirty=false;curr[0]=clamp(curr[0],-24,24);curr[1]=clamp(curr[1],-7.4,16);curr[2]=clamp(curr[2],-42,16);curr[4]=clamp(curr[4],-1.55,1.55);
  cam.position.set(...curr.slice(0,3));cam.rotation.set(curr[4],-curr[3],curr[5],'YXZ');
- cam.fov=clamp(2*Math.atan(Math.tan(curr[6]*deg*.5)*Math.max(1,.765/cam.aspect))/deg,30,110);
+ cam.fov=clamp(2*Math.atan(Math.tan(curr[6]*deg*.5)*Math.max(1,.765/cam.aspect))/deg,30,Math.max(110,2*Math.atan(W/(1.9*F*cam.aspect))/deg));
  cam.updateProjectionMatrix();renderer.render(scene,cam);
+ const picture=$('finale');
+ if(picture)picture.style.height=innerHeight*H/(2*F)*cam.projectionMatrix.elements[5]+'px';
 }
 async function init(){
  const shapes=fetch('reliefs.bin').then(response=>{
@@ -455,6 +506,9 @@ function showOriginal(fromGallery){
  autoEnter=fromGallery;keys.clear();move=null;tour=false;fingers.clear();dragged=false;
  $('worldUI').inert=true;artwork.hidden=false;
  returnWorld.textContent=fromGallery?'כניסה למרחב':'חזרה למרחב';
+ returnWorld.setAttribute('data-mode',fromGallery?'enter':'return');
+ returnWorld.setAttribute('aria-label',returnWorld.textContent);
+ returnWorld.title=returnWorld.textContent;
  returnWorld.insertAdjacentHTML('afterbegin',icon(fromGallery?'left':'x'));
  returnWorld.focus({preventScroll:true});
  resetZoom();scheduleEntry();

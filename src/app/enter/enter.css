@@ -10,6 +10,12 @@
 }
 .introImage {display:block;justify-self:center;min-width:0;width:100%;box-shadow:0 18px 38px #25180324,0 2px 6px #30221140;background:#ded8cd}
 .introImage img {display:block;width:100%;height:auto}
+.paintingIntro[data-work=kapara] {
+  --art-width:calc((100svh - var(--header-height) - 2 * var(--inset)) * 4039 / 3388);
+  grid-template-columns:minmax(0,min(var(--art-width),1280px)) min(37vw,550px);
+  align-items:center;
+}
+.paintingIntro[data-work=kapara] section {margin-top:0}
 .paintingIntro section {min-width:0;max-width:590px;justify-self:center;width:100%}
 @media(min-width:960px) and (min-height:660px){
  .paintingIntro section {margin-top:clamp(0px,min(14svh - 92px,18vw - 173px),88px)}
@@ -28,6 +34,7 @@
 @media(max-width:790px) and (orientation:portrait){
  .paintingIntro {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:22px 16px 30px}
  .introImage {width:min(31svh,68vw);max-width:100%}
+ .paintingIntro[data-work=kapara] .introImage {width:min(45svh,89vw)}
  .paintingIntro section {text-align:center}
  .introArtist {display:none}
  .paintingIntro h1,.paintingIntro section[dir=ltr] h1 {font-size:clamp(26px,8vw,42px);margin-bottom:8px}

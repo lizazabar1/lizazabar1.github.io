@@ -11,12 +11,21 @@ const portraits = [
   {id:'531'},
   {id:'603', position:'50% 80%'},
   {id:'808', position:'55% 50%', scale:1.11},
-  {id:'350', position:'50% 94%'},
   {id:'056', position:'50% 26%'},
   {id:'337', position:'50% 0%', scale:1.48, origin:'31% 19%'},
   {id:'608'},
   {id:'original', src:'/liza-zabarsky.png', filter:'contrast(115%)'}
 ]
+
+function nextPortrait(images, current, manual = false) {
+  for (let step = 1; step < images.length; step++) {
+    const next = (current + step) % images.length
+    const image = images[next]
+    if (!image.complete && !manual) return
+    if (image.complete && !image.naturalWidth) continue
+    return {current:next, previous:current}
+  }
+}
 
 function ArtistPortraits({ he, name }) {
   const frame = useRef(null)
@@ -30,13 +39,8 @@ function ArtistPortraits({ he, name }) {
       clearInterval(timer)
       if (document.hidden) return
       timer = setInterval(() => {
-        for (let step = 1; step < images.length; step++) {
-          const next = (current + step) % images.length
-          if (!images[next].complete) return
-          if (!images[next].naturalWidth) continue
-          setSlide({current:next, previous:current})
-          return
-        }
+        const next = nextPortrait(images, current)
+        if (next) setSlide(next)
       }, 4000)
     }
     schedule()
@@ -47,6 +51,14 @@ function ArtistPortraits({ he, name }) {
     }
   }, [current, paused])
 
+  function advance() {
+    setPaused(true)
+    const next = nextPortrait(frame.current.querySelectorAll('img'), current, true)
+    if (next) setSlide(next)
+  }
+  const nextLabel = paused
+    ? (he ? 'לתמונה הבאה' : 'Next portrait')
+    : (he ? 'לתמונה הבאה ועצירת הסבב' : 'Next portrait and pause slideshow')
   const action = paused
     ? (he ? 'המשך הצגת הדיוקנאות' : 'Resume portraits')
     : (he ? 'השהיית הדיוקנאות' : 'Pause portraits')
@@ -58,7 +70,8 @@ function ArtistPortraits({ he, name }) {
         className={i === current ? 'current' : i === previous ? 'previous' : ''}
         style={{objectPosition:position, scale, transformOrigin:origin, filter}} />
     )}
-    <button type="button" aria-label={action} title={action} onClick={()=>setPaused(!paused)}>
+    <button className="portraitNext" type="button" aria-label={nextLabel} title={nextLabel} onClick={advance}/>
+    <button className="portraitToggle" data-paused={paused} type="button" aria-label={action} title={action} onClick={()=>setPaused(!paused)}>
       {paused ? <Play size={16}/> : <Pause size={16}/>}
     </button>
   </div>
