@@ -210,15 +210,22 @@ const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
 const W=4039,H=3388,F=2200,scene=new T.Scene(),cam=new T.PerspectiveCamera(75,1,.035,450),objects=[];
 const orig=$('compare').querySelector('img'),pan=new Image();pan.src="/jerusalem/landscape-atlas.jpg";
+const studies=['/jerusalem/figures-v9/newAB.png', '/jerusalem/figures-v9/legs.png', '/jerusalem/figures-v9/birds.png', '/jerusalem/figures-v9/right-charcoal.png'].map(url=>{const im=new Image();im.src=url;return im});
 function sculptures(T,raw){
  let off=0;const group=[];
  while(off<raw.byteLength){
    const [n,t]=new Uint32Array(raw.slice(off,off+8));off+=8;
    const v=new Uint16Array(raw,off,4*n);off+=8*n;
    const idx=new Uint16Array(raw,off,3*t);off+=6*t;
+   const expanded=[0,7,10,11,12,13,14].includes(group.length);
+   const chart=new Float32Array(8*n);
+   if(expanded){
+     const q=new Int16Array(raw,off,n*4);off+=8*n;
+     for(let i=0;i<4*n;i++)chart[i]=chart[i+n*4]=q[i]/[32767,32767,1,10000][i%4];
+   }
    const a=[],uv=[],b=[],faces=[];
    for(let k=0;k<2;k++)for(let i=0;i<n;i++){
-     const x=v[4*i],y=v[4*i+1],d=v[4*i+2+k]/1000*(group.length===7?8.7/13.3:1);
+     const x=v[4*i]-(expanded?1200:0),y=v[4*i+1]-(expanded?600:0),d=v[4*i+2+k]/1000*(group.length===7?8.7/13.3:1);
      a.push((x-1230.5)*d/2200,(1682-y)*d/2200,-d);uv.push(x/2461,y/3364);b.push(k)
    }
    for(let i=0;i<idx.length;i+=3)faces.push(idx[i+2],idx[i+1],idx[i],n+idx[i],n+idx[i+1],n+idx[i+2]);
@@ -245,6 +252,7 @@ function sculptures(T,raw){
      }
    }
    const shape=new T.BufferGeometry();
+   shape.setAttribute('chart',new T.BufferAttribute(chart,4));
    for(const [key,data,size] of [['position',a,3],['uv',uv,2],['back',b,1]])shape.setAttribute(key,new T.Float32BufferAttribute(data,size));
    shape.setIndex(faces);shape.computeVertexNormals();
    shape.setAttribute('graphiteNormal',shape.attributes.normal.clone());
@@ -339,11 +347,11 @@ stop('מבט ראשון',6,[.815,4.33,15,0,0,0,360/Math.PI*Math.atan(1160/(3000*
 stop('עין בעין',8,near(-1.43,3.98,7.45,-2.02,3.70,1.76,35))
 stop('כפות הידיים',6,near(-4.3,1.75,4.25,-1.57,.665,.02,34))
 stop('בפרופיל',6,near(-10.64,3.29,2.78,-.8,2.44,.83,44))
-stop('הצד הנסתר',7,near(-7.6,3.84,-7.74,-.24,2.23,.1,46))
-stop('מעבר לגב',7,near(.48,3.25,-10.65,0,2.22,.19,44))
-stop('בקצה הזנב',7,near(8.3,3.23,-6.45,.17,2.22,.2,47))
-stop('בין המצוקים',6,near(10.91,4.28,.76,.22,2.16,.2,45))
-stop('סיבוב שלם',8,near(5.43,5.45,9.81,.05,2.19,.21,44))
+stop('הצד הנסתר',5.1,near(-7.6,3.84,-7.74,-.24,2.23,.1,46))
+stop('מעבר לגב',3,near(.48,3.25,-10.65,0,2.22,.19,44))
+stop('בקצה הזנב',3.15,near(8.3,3.23,-6.45,.17,2.22,.2,47))
+stop('בין המצוקים',2.8,near(10.91,4.28,.76,.22,2.16,.2,45))
+stop('סיבוב שלם',4.45,near(5.43,5.45,9.81,.05,2.19,.21,44))
 stop('בעקבות המבט',7,near(-1.3,4.86,7.1,-6.45,4.17,6.62,58))
 stop('אל המדבר',7,via(15,4.4,-3.3,51,1.5,2,56))
 stop('השיטה הבודדת',9,via(46,5.7,1.9,78,2.,1,56))
@@ -377,14 +385,43 @@ function flightArc(a,b) {
  }
  return [];
 }
+// Keep the camera on a circular path from the profile to the desert turn.
+// Unwrap both angles once so the rear view crosses pi without reversing.
+const circling=i=>i>=3&&i<8;
+const orbitKeys=stops.slice(3,9).map(([,x,y,z,yaw,pitch,roll,fov])=>{
+ const turn=a=>a<0?a+2*Math.PI:a;
+ return [turn(Math.atan2(-x,z)),y,Math.hypot(x,z),turn(yaw),pitch,roll,fov];
+});
+// The camera keeps travelling as the gaze changes direction at stop 8.
+const exitRate=.13;
+const orbitRates=orbitKeys.map((v,i,keys)=>v.map((_,m)=>{
+ if(i===0)return 0;
+ if(i===keys.length-1)return m===0?exitRate:0;
+ // The longer lead-in and exit should not slow the middle of the sweep.
+ if(m===0||m===3){
+   if(i===1)return (keys[2][m]-keys[1][m])/times[5];
+   if(i===keys.length-2)return (keys[i][m]-keys[i-1][m])/times[7];
+ }
+ return (keys[i+1][m]-keys[i-1][m])/(times[i+3]+times[i+4]);
+}));
+function circlePose(i,u){
+ const j=i-3,dt=times[i+1],t=u*u*(3-2*u);
+ const v=orbitKeys[j].map((a,m)=>a+(orbitKeys[j+1][m]-a)*t+
+   dt*u*(1-u)*((1-u)*orbitRates[j][m]-u*orbitRates[j+1][m]));
+ const [angle,,radius]=v;
+ v[0]=-radius*Math.sin(angle);v[2]=radius*Math.cos(angle);
+ return v;
+}
 // Hermite segments in space and time join through each travelling waypoint.
 // The deliberate still views around the paintings retain eased endpoints.
 function routePose(i,u){
+ if(circling(i))return circlePose(i,u);
  const k=(i+1)%stops.length,a=stops[i].slice(1),b=stops[k].slice(1);
  b[3]+=Math.round((a[3]-b[3])/(2*Math.PI))*2*Math.PI;
  const curve=flightArc(i,k);
  const moving=j=>(j>=10&&j<=15)||(j>=23&&j<=26);
  const tangent=(j,m)=>{
+   if(j===8)return times[k]*exitRate*(m===0?-a[2]:m===2?a[0]:0);
    if(!moving(j))return 0;
    let v=stops[j+1][m+1]-stops[j-1][m+1];
    if(m===3)v=Math.atan2(Math.sin(v),Math.cos(v));
@@ -872,16 +909,64 @@ function tex(im){
  const t=new T.Texture(im);t.flipY=false;t.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true;return t;
 }
 function addJerusalem(city,art){
- const uniforms={art:{value:art},graphite:useGraphite};
+ const uniforms={art:{value:art},graphite:useGraphite,upper:{value:tex(studies[0])},feet:{value:tex(studies[1])},wings:{value:tex(studies[2])},rightMan:{value:tex(studies[3])}};
  const clay=new T.ShaderMaterial({uniforms,transparent:true,side:T.DoubleSide,
  vertexShader:`varying vec2 st;varying vec3 n;varying vec3 view;varying float rev;
- attribute float back,rim;attribute vec3 graphiteNormal;
+ attribute vec4 chart;varying vec4 extra;attribute float back,rim;attribute vec3 graphiteNormal;
  uniform float graphite;varying float s;varying vec3 surface;
- void main(){st=uv;n=mix(normal,graphiteNormal,graphite);view=(vec4(cameraPosition-modelMatrix[3].xyz,0.)*modelMatrix).xyz-position;rev=back;s=rim;surface=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`uniform sampler2D art;varying vec2 st;varying vec3 n,view;varying float rev;
+ void main(){extra=chart;st=uv;n=mix(normal,graphiteNormal,graphite);view=(vec4(cameraPosition-modelMatrix[3].xyz,0.)*modelMatrix).xyz-position;rev=back;s=rim;surface=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform sampler2D upper,feet,wings,rightMan;varying vec4 extra;uniform sampler2D art;varying vec2 st;varying vec3 n,view;varying float rev;
  uniform float graphite;varying float s;varying vec3 surface;
  void main(){
  vec3 c=texture2D(art,st).rgb;
+ vec2 pixel=st*vec2(2461.,3364.);
+ float edge=max(max(-pixel.x,-pixel.y),max(pixel.x-2457.,pixel.y-3353.));
+ if(edge>0. && extra.z>.4){
+    float ink=extra.z<1.5 ? texture2D(upper,extra.xy,-.32).r :
+              extra.z<2.5 ? texture2D(feet,extra.xy,-.32).r : extra.z<3.5 ? texture2D(wings,extra.xy,-.32).r : texture2D(rightMan,extra.xy,-.32).r;
+    float paper=fract(sin(dot(floor(pixel),vec2(21.7,37.23)))*15488.);
+    float tooth=sin(pixel.y*1.95+sin(pixel.x*.032))*sin(pixel.x*.39+.81*pixel.y);
+    vec3 drawn=vec3(.984,.908,.85)*(ink*extra.w+.042*(paper-.5)+.022*tooth);
+    vec3 margin=texture2D(art,clamp(st,vec2(.0016,.0018),vec2(.9978,.9968))).rgb;
+    float fade=smoothstep(0.,47.,edge);
+    if(extra.z>3.5){
+       // Retain the weave at the original scale across the shoulder.
+       // Sample just the high frequencies of an interior patch of the
+       // painted arm. Mirrored repeats avoid a hard edge in the canvas.
+       vec2 tile=vec2(117.,58.);
+       vec2 weave=abs(mod(pixel-vec2(2450.,1266.),2.*tile)-tile);
+       vec2 linen=(vec2(2333.,1208.)+weave)/vec2(2461.,3364.);
+       float grain=texture2D(art,linen,-.45).g-texture2D(art,linen,1.55).g;
+       vec2 p=extra.xy*vec2(1174.,1340.);
+       float cloth=smoothstep(586.,633.,p.y)*(1.-smoothstep(831.,881.,p.y));
+       cloth*=1.-smoothstep(782.,848.,p.x)*(1.-smoothstep(670.,752.,p.y));
+       float value=ink*extra.w*(.955-.129*cloth);
+       drawn=vec3(.984,.924,.885)*value+vec3(.78*grain+.012*(paper-.5));
+       // Continue the painted side diagonally onto the ribs, while leaving
+       // the pectoral contour and collarbone well defined.
+       float ribs=smoothstep(1210.,1310.,pixel.y)*(1.-smoothstep(1360.,1405.,pixel.y));
+       float sourceY=pixel.y-.28*ribs*edge;
+       margin=texture2D(art,vec2((2455.-.55*edge)/2461.,min(1391.,sourceY)/3364.)).rgb;
+       fade=smoothstep(0.,mix(47.,76.,ribs),edge);
+       fade=max(fade,max(1.-smoothstep(1158.,1176.,pixel.y),smoothstep(1382.,1411.,pixel.y)));
+    }
+    if(extra.z>2.5&&extra.z<3.5&&pixel.x<10.) {
+       margin=texture2D(art,vec2((5.+.45*edge)/2461.,st.y)).rgb;
+       margin=mix(margin,vec3(.13,.10,.095),.35*smoothstep(0.,12.,edge));
+       fade=smoothstep(0.,34.,edge);
+    }
+    if(extra.z>2.5&&extra.z<3.5&&pixel.y>3352.){
+       margin=texture2D(art,vec2(st.x,(3353.-.33*edge)/3364.)).rgb;
+       margin=mix(margin,vec3(.117,.092,.08),.21*smoothstep(0.,20.,edge));
+       fade=smoothstep(0.,43.,edge+sin(pixel.x*.143)*4.);
+       if(pixel.x>1667.)fade=1.;
+    }
+    if(extra.z<1.5&&pixel.x<0.) {
+       margin=texture2D(art,vec2((5.+.39*edge)/2461.,max(.002,st.y))).rgb;
+       fade=smoothstep(0.,79.,edge);
+    }
+    c=mix(margin,drawn,fade);
+ }
  vec3 N=normalize(n),V=normalize(view);
  float key=dot(N,normalize(vec3(-.48,.76,.42)));
  float side=pow(1.-abs(dot(V,N)),2.);
@@ -945,7 +1030,7 @@ if(matchMedia('(pointer:coarse)').matches)$('hint').textContent='גררו למב
 // angular size fixed inside the wider field of the two matching viewpoints.
 const fadeSeconds=.45,displaySeconds=7,canvasSeconds=displaySeconds+2*fadeSeconds;
 const isCanvas=i=>i===0||i===17;
-const holdFor=(i,auto)=>isCanvas(i)?canvasSeconds:auto&&[1,5,21].includes(i)?1.7:0;
+const holdFor=(i,auto)=>isCanvas(i)?canvasSeconds:auto&&[1,21].includes(i)?1.7:0;
 function stillAtCanvas(){
  if(isCanvas(index))move={t:1,dur:1,from:[...curr],to:[...curr]};
 }
@@ -1113,7 +1198,13 @@ function draw(now){
  const dt=Math.max(0,Math.min(.14,(now-last)/1000));last=now;requestAnimationFrame(draw);if(preparing&&!dirty)return;
  if($('stations').open||$('guide').open||!$('compare').hidden)return;
  if(move){
- move.t+=dt/move.dur;let u=Math.min(1,move.t);u=u*u*(3-2*u);
+ move.t+=dt/move.dur;
+ if(tour&&circling(move.start)&&move.t>=1){
+   const remainder=(move.t-1)*move.dur;
+   curr=move.to.slice();jump(index+1,true);
+   move.t=remainder/move.dur;
+ }
+ let u=Math.min(1,move.t);u=u*u*(3-2*u);
  curr=move.settle?settlePose(move,u):move.orbit?orbitPose(move.from,Math.min(1,move.t)):move.start!=null ? routePose(move.start,Math.min(1,move.t)) : move.from.map((v,i)=>v+(move.to[i]-v)*u+((move.curve||[])[i]||0)*Math.sin(u*Math.PI));dirty=true;
  if(move.orbit&&move.t>=1){settleCow()}else if(move.t>=1+holdFor(index,tour)/move.dur){
    const complete=move.returning;move=null;
@@ -1141,7 +1232,7 @@ async function init(){
    if(!response.ok)throw Error('Mesh '+response.status);
    return response.arrayBuffer()
  }
- [raw,cowRaw]=await Promise.all([mesh('/jerusalem/reliefs.bin'),mesh('cow.bin'),orig.decode(),pan.decode(),
+ [raw,cowRaw]=await Promise.all([mesh('/jerusalem/figures-v9/extended.bin'),mesh('cow.bin'),orig.decode(),pan.decode(),...studies.map(im=>im.decode()),
    ...Object.entries({"fall": "/images/fall%2025.jpg", "flank": "flank.webp", "surface": "surface.webp", "clouds": "sky.webp", "trees": "trees.webp", "gravel": "earth.webp", "grass": "grass.webp", "clearView": "clean.webp", "wadi": "wadi.webp", "plain": "plain.webp"}).map(([k,url])=>{const img=imgs[k]=new Image();img.src=url;return img.decode()})]);
  renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.85,Math.sqrt(5350000/(innerWidth*innerHeight))));stage.append(renderer.domElement);

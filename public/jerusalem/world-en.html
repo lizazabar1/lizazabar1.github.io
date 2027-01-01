@@ -199,15 +199,22 @@ function landGeometry(T) {
  }
  geo.computeVertexNormals();return geo;
 }
+const studies=['/jerusalem/figures-v9/newAB.png', '/jerusalem/figures-v9/legs.png', '/jerusalem/figures-v9/birds.png', '/jerusalem/figures-v9/right-charcoal.png'].map(url=>{const im=new Image();im.src=url;return im});
 function sculptures(T,raw){
  let off=0;const group=[];
  while(off<raw.byteLength){
    const [n,t]=new Uint32Array(raw.slice(off,off+8));off+=8;
    const v=new Uint16Array(raw,off,4*n);off+=8*n;
    const idx=new Uint16Array(raw,off,3*t);off+=6*t;
+   const expanded=[0,7,10,11,12,13,14].includes(group.length);
+   const chart=new Float32Array(8*n);
+   if(expanded){
+     const q=new Int16Array(raw,off,n*4);off+=8*n;
+     for(let i=0;i<4*n;i++)chart[i]=chart[i+n*4]=q[i]/[32767,32767,1,10000][i%4];
+   }
    const a=[],uv=[],b=[],faces=[];
    for(let k=0;k<2;k++)for(let i=0;i<n;i++){
-     const x=v[4*i],y=v[4*i+1],d=v[4*i+2+k]/1000*(group.length===7?8.7/13.3:1);
+     const x=v[4*i]-(expanded?1200:0),y=v[4*i+1]-(expanded?600:0),d=v[4*i+2+k]/1000*(group.length===7?8.7/13.3:1);
      a.push((x-1230.5)*d/2200,(1682-y)*d/2200,-d);uv.push(x/2461,y/3364);b.push(k)
    }
    for(let i=0;i<idx.length;i+=3)faces.push(idx[i+2],idx[i+1],idx[i],n+idx[i],n+idx[i+1],n+idx[i+2]);
@@ -234,6 +241,7 @@ function sculptures(T,raw){
      }
    }
    const shape=new T.BufferGeometry();
+   shape.setAttribute('chart',new T.BufferAttribute(chart,4));
    for(const [key,data,size] of [['position',a,3],['uv',uv,2],['back',b,1]])shape.setAttribute(key,new T.Float32BufferAttribute(data,size));
    shape.setIndex(faces);shape.computeVertexNormals();
    shape.setAttribute('graphiteNormal',shape.attributes.normal.clone());
@@ -306,7 +314,7 @@ function tex(im){
 }
 function world(){
  const art=tex(orig),pano=tex(pan);
- const uniforms={art:{value:art},graphite:useGraphite};
+ const uniforms={art:{value:art},graphite:useGraphite,upper:{value:tex(studies[0])},feet:{value:tex(studies[1])},wings:{value:tex(studies[2])},rightMan:{value:tex(studies[3])}};
  const geo=landGeometry(T);
  const surround=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{pano:{value:pano}},
  vertexShader:`varying vec2 st;void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -315,13 +323,61 @@ function world(){
  scene.add(new T.Mesh(geo,surround));
  const clay=new T.ShaderMaterial({uniforms,side:T.DoubleSide,
  vertexShader:`varying vec2 st;varying vec3 n;varying vec3 view;varying float rev;
- attribute float back,rim;attribute vec3 graphiteNormal;
+ attribute vec4 chart;varying vec4 extra;attribute float back,rim;attribute vec3 graphiteNormal;
  uniform float graphite;varying float s;varying vec3 surface;
- void main(){st=uv;n=mix(normal,graphiteNormal,graphite);view=cameraPosition-position;rev=back;s=rim;surface=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`uniform sampler2D art;varying vec2 st;varying vec3 n,view;varying float rev;
+ void main(){extra=chart;st=uv;n=mix(normal,graphiteNormal,graphite);view=cameraPosition-position;rev=back;s=rim;surface=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform sampler2D upper,feet,wings,rightMan;varying vec4 extra;uniform sampler2D art;varying vec2 st;varying vec3 n,view;varying float rev;
  uniform float graphite;varying float s;varying vec3 surface;
  void main(){
  vec3 c=texture2D(art,st).rgb;
+ vec2 pixel=st*vec2(2461.,3364.);
+ float edge=max(max(-pixel.x,-pixel.y),max(pixel.x-2457.,pixel.y-3353.));
+ if(edge>0. && extra.z>.4){
+    float ink=extra.z<1.5 ? texture2D(upper,extra.xy,-.32).r :
+              extra.z<2.5 ? texture2D(feet,extra.xy,-.32).r : extra.z<3.5 ? texture2D(wings,extra.xy,-.32).r : texture2D(rightMan,extra.xy,-.32).r;
+    float paper=fract(sin(dot(floor(pixel),vec2(21.7,37.23)))*15488.);
+    float tooth=sin(pixel.y*1.95+sin(pixel.x*.032))*sin(pixel.x*.39+.81*pixel.y);
+    vec3 drawn=vec3(.984,.908,.85)*(ink*extra.w+.042*(paper-.5)+.022*tooth);
+    vec3 margin=texture2D(art,clamp(st,vec2(.0016,.0018),vec2(.9978,.9968))).rgb;
+    float fade=smoothstep(0.,47.,edge);
+    if(extra.z>3.5){
+       // Retain the weave at the original scale across the shoulder.
+       // Sample just the high frequencies of an interior patch of the
+       // painted arm. Mirrored repeats avoid a hard edge in the canvas.
+       vec2 tile=vec2(117.,58.);
+       vec2 weave=abs(mod(pixel-vec2(2450.,1266.),2.*tile)-tile);
+       vec2 linen=(vec2(2333.,1208.)+weave)/vec2(2461.,3364.);
+       float grain=texture2D(art,linen,-.45).g-texture2D(art,linen,1.55).g;
+       vec2 p=extra.xy*vec2(1174.,1340.);
+       float cloth=smoothstep(586.,633.,p.y)*(1.-smoothstep(831.,881.,p.y));
+       cloth*=1.-smoothstep(782.,848.,p.x)*(1.-smoothstep(670.,752.,p.y));
+       float value=ink*extra.w*(.955-.129*cloth);
+       drawn=vec3(.984,.924,.885)*value+vec3(.78*grain+.012*(paper-.5));
+       // Continue the painted side diagonally onto the ribs, while leaving
+       // the pectoral contour and collarbone well defined.
+       float ribs=smoothstep(1210.,1310.,pixel.y)*(1.-smoothstep(1360.,1405.,pixel.y));
+       float sourceY=pixel.y-.28*ribs*edge;
+       margin=texture2D(art,vec2((2455.-.55*edge)/2461.,min(1391.,sourceY)/3364.)).rgb;
+       fade=smoothstep(0.,mix(47.,76.,ribs),edge);
+       fade=max(fade,max(1.-smoothstep(1158.,1176.,pixel.y),smoothstep(1382.,1411.,pixel.y)));
+    }
+    if(extra.z>2.5&&extra.z<3.5&&pixel.x<10.) {
+       margin=texture2D(art,vec2((5.+.45*edge)/2461.,st.y)).rgb;
+       margin=mix(margin,vec3(.13,.10,.095),.35*smoothstep(0.,12.,edge));
+       fade=smoothstep(0.,34.,edge);
+    }
+    if(extra.z>2.5&&extra.z<3.5&&pixel.y>3352.){
+       margin=texture2D(art,vec2(st.x,(3353.-.33*edge)/3364.)).rgb;
+       margin=mix(margin,vec3(.117,.092,.08),.21*smoothstep(0.,20.,edge));
+       fade=smoothstep(0.,43.,edge+sin(pixel.x*.143)*4.);
+       if(pixel.x>1667.)fade=1.;
+    }
+    if(extra.z<1.5&&pixel.x<0.) {
+       margin=texture2D(art,vec2((5.+.39*edge)/2461.,max(.002,st.y))).rgb;
+       fade=smoothstep(0.,79.,edge);
+    }
+    c=mix(margin,drawn,fade);
+ }
  vec3 N=normalize(n),V=normalize(view);
  float key=dot(N,normalize(vec3(-.48,.76,.42)));
  float side=pow(1.-abs(dot(V,N)),2.);
@@ -396,6 +452,39 @@ stage.onpointermove=e=>{
 stage.onpointercancel=stage.onlostpointercapture=stage.onpointerup=e=>pointers.delete(e.pointerId);
 stage.addEventListener('wheel',e=>{e.preventDefault();free();translate(0,0,clamp(-e.deltaY*(e.deltaMode?.15:.0045),-1.1,1.1))},{passive:false});
 // Jerusalem figure navigation
+// Keep the lens near the original projection axis on the far edges.
+// Orbit targets stand clear of the body. Fit the projected vertices,
+// including outstretched fingers and primary feathers, in the viewport.
+function frameExtension(g,center,aspect,upright){
+ const point=g.attributes.position;
+ const eye=center.clone().multiplyScalar(.42);
+ // This tall figure reaches the far right of the panorama. Move the
+ // lens across the stage to avoid squeezing her face in perspective.
+ if(upright)eye.set(center.x*.73,2.2,center.z*.32);
+ const v=new T.Vector3(),inv=new T.Quaternion();
+ const aim=center.clone().sub(eye);
+ let yaw=Math.atan2(aim.x,-aim.z),pitch=Math.atan2(aim.y,Math.hypot(aim.x,aim.z));
+ // Wide angles amplify the correction at the edges. Dampen it so
+ // recentering the tall figure converges even on portrait screens.
+ const passes=upright?10:4, gain=upright ? .45 : 1;
+ for(let pass=0;pass<passes;pass++){
+   inv.setFromEuler(new T.Euler(pitch,-yaw,0,'YXZ')).invert();
+   let l=99,r=-99,b=99,t=-99;
+   for(let j=0;j<point.count;j++){
+     v.fromBufferAttribute(point,j).sub(eye).applyQuaternion(inv);
+     const u=-v.x/v.z,w=-v.y/v.z;
+     l=Math.min(l,u);r=Math.max(r,u);b=Math.min(b,w);t=Math.max(t,w);
+   }
+   if(pass<passes-1){
+     yaw+=gain*Math.atan((l+r)/2)/Math.cos(pitch);
+     pitch+=gain*Math.atan((t+b)/2);
+   }else{
+     const span=Math.max(Math.max(r,-l)/(.83*aspect),Math.max(t,-b)/.71);
+     return [...eye.toArray(),yaw,pitch,0,2*Math.atan(span)/deg];
+   }
+ }
+}
+
 function frontView(mesh){
  // All reliefs were painted looking down -Z. Both shells share this axis,
  // even when the ray hit the rim, an outstretched hand or the stone back.
@@ -403,6 +492,7 @@ function frontView(mesh){
  if(!g.boundingBox)g.computeBoundingBox();
  const box=g.boundingBox,center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
  const aspect=Math.max(.765,cam.aspect);
+ if([0,7,10,11,12,13,14].includes(objects.indexOf(mesh)))return frameExtension(g,center,aspect,mesh===objects[7]);
  // The embrace is seen between the two black wings. Frame it from the
  // original sightline so that the foreground bird stays below the faces.
  if(mesh===objects[9])return [-.08,-.08,-.65,-.113,-.208,0,Math.max(41,35/aspect)];
@@ -545,11 +635,11 @@ function draw(now){
  if(picture)picture.style.height=innerHeight*H/(2*F)*cam.projectionMatrix.elements[5]+'px';
 }
 async function init(){
- const shapes=fetch('reliefs.bin').then(response=>{
+ const shapes=fetch('/jerusalem/figures-v9/extended.bin').then(response=>{
    if(!response.ok)throw Error('Mesh '+response.status);
    return response.arrayBuffer()
  });
- [raw]=await Promise.all([shapes,orig.decode(),pan.decode()]);
+ [raw]=await Promise.all([shapes,orig.decode(),pan.decode(),...studies.map(im=>im.decode())]);
  renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));stage.append(renderer.domElement);
  window.onresize=()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;dirty=true};window.onresize();
