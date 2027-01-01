@@ -176,6 +176,13 @@ body.gem-active #stations::backdrop{cursor:none}
 #worldUI.framing :is(header,nav,#tray):is(:hover,:focus-within){opacity:1}
 #worldUI.framing ~ #gem{opacity:0}
 #worldUI.framing:has(:is(header,nav,#tray):hover) ~ #gem{opacity:1}
+/* The small pool falls behind the controls in a wide, fitted view. */
+@media(min-aspect-ratio: 1/1){
+ #worldUI.watching #tray:not(:has(:focus-visible)){opacity:0;transition-duration:.7s}
+ #worldUI.watching #tray:not(:has(:focus-visible)),#worldUI.watching #tray:not(:has(:focus-visible)) *{pointer-events:none}
+ #worldUI.watching .shade{opacity:.45}
+ #worldUI.watching ~ #gem{opacity:0}
+}
 </style>
 <div id="worldUI"><div id="stage"></div><div class="shade"></div>
 <header><button class="glass" id="backGallery" title="חזרה ליצירה" aria-label="חזרה ליצירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><h1 id="titleText">כפרה</h1><p>ליזה ליטבק זברסקי &nbsp;·&nbsp; <span id="dateText">פברואר 2025</span></p></header>
@@ -629,6 +636,7 @@ function addCow(U,bytes){
  varying vec2 st,b;varying vec3 p,n;varying float w;
  void main(){st=uv;b=reverse;w=paint;p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
  fragmentShader:`uniform sampler2D kapara,flank,surface;varying vec2 st,b;varying vec3 p,n;varying float w;
+ uniform vec2 tearTrace;
  void main(){
     vec3 N=normalize(n),V=normalize(cameraPosition-p);
     vec3 spot=texture2D(kapara,st).rgb;
@@ -802,6 +810,13 @@ function addCow(U,bytes){
     float registration=1.-smoothstep(.035,1.75,distance(cameraPosition,vec3(.815,4.33,15.)));
     float portrait=(1.-smoothstep(485.,542.,paper.x))*(1.-smoothstep(780.,808.,paper.y));
     color=mix(color,spot,registration*max(portrait,smoothstep(734.,814.,paper.y)));
+    if(tearTrace.y>0. && p.z>2. && p.y<3.82 && p.y>3.32){
+      float dy=3.8032-p.y;
+      float dx=p.x+1.8315-.11*min(0.,p.y-3.8032)+.006*sin(dy*19.);
+      float film=smoothstep(0.,.036,dy)*smoothstep(tearTrace.x-.012,tearTrace.x+.022,p.y)*tearTrace.y;
+      color*=1.-film*.032*(1.-smoothstep(.003,.017,abs(dx)));
+      color+=vec3(.018,.023,.025)*film*(1.-smoothstep(.001,.009,abs(dx+.006)));
+    }
     float dist=distance(cameraPosition,p);
     color*=1.-(1.-registration)*.15*(1.-smoothstep(0.,.105,above));
     color=mix(color,vec3(.721,.66,.625),.67*smoothstep(10.,109.,dist));
@@ -879,6 +894,7 @@ function world(){
     U[k]={value:t}
  }
  displayFrame=installFrames(U);const sky=buildLand(U),cow=addCow(U,cowRaw),trees=grow(U);
+ tears=installTears(cow,U);
  scree(U);
  const city=new T.Group();
  city.position.set(...xyz(J,11,0));city.rotation.y=-az;
@@ -1084,7 +1100,7 @@ function cameraFov(v,s,aspect){
 // A free orbit eases out to a safe distance, makes one revolution and
 // then approaches the viewpoint of the original. Dragging cancels the move.
 function orbitCow(){
- cancelTourStart();free();
+ free();
  const from=[...curr];
  move={orbit:true,from,t:0,dur:18};
  pose();
@@ -1194,11 +1210,233 @@ window.onkeydown=e=>{
  else if(e.code==='Space'&&e.target===document.body){e.preventDefault();if(!e.repeat)toggle()}
 };
 window.onkeyup=e=>keys.delete(e.code);window.onblur=()=>keys.clear();
+// Kapara's still view. Time is measured in visible seconds, independently of
+// the tour's capped frame delta. One bead and one surface are reused for hours.
+let tears;
+function installTears(cow,U){
+ const delay=4,period=15,capacity=6*3600/period;
+ const eye=new T.Vector3(-1.8315,3.8032,2.2561);
+ const trace=new T.Vector2();
+ U.tearTrace={value:trace};
+ // Survey of the front surface of cow.bin below the painted outer canthus.
+ // Follow the small bulge of the eyelid, then the turning edge of the cheek.
+ const face=new T.CatmullRomCurve3([
+   eye.toArray(),[-1.833,3.77,2.258],[-1.835,3.72,2.25],[-1.84,3.66,2.26],
+   [-1.85,3.57,2.267],[-1.86,3.49,2.269],[-1.87,3.42,2.252],
+   [-1.879,3.38,2.228],[-1.882,3.35,2.20]
+ ].map(p=>new T.Vector3(...p)));
+ const end=face.getPoint(1);
+ const dropRadius=.057*.60;
+ // Pin the top of the forming bead to the canthus. Start the slide
+ // one vertical radius down the surface so the centre never rises.
+ const startOfSlide=dropRadius*1.12/face.getLength();
+ const anchorOffset=eye.y-dropRadius*1.12-face.getPointAt(startOfSlide).y;
+ const form=1.35,release=5.15,fall=.86,impact=release+fall,rest=impact+2.45;
+ const geo=new T.SphereGeometry(1,32,24);
+ const pos=geo.attributes.position;
+ for(let i=0;i<pos.count;i++){
+   const y=pos.getY(i),r=1-.28*y-.12*y*y;
+   pos.setXYZ(i,pos.getX(i)*r,y,pos.getZ(i)*r);
+ }
+ geo.computeVertexNormals();
+ const bead=new T.Mesh(geo,new T.ShaderMaterial({
+   transparent:true,depthWrite:false,
+   vertexShader:`varying vec3 N;
+    void main(){
+     N=normalize(normalMatrix*normal);
+     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+    }`,
+   fragmentShader:`varying vec3 N;
+    void main(){
+     vec3 v=normalize(N);
+     float rim=pow(1.-clamp(v.z,0.,1.),1.35);
+     float sky=smoothstep(.04,.63,v.y);
+     float glint=pow(max(0.,dot(v,normalize(vec3(-.47,.58,.77)))),58.);
+     float light=pow(max(0.,dot(v,normalize(vec3(.33,-.8,.64)))),12.);
+     vec3 c=mix(vec3(.22,.34,.38),vec3(.90,.95,.98),sky);
+     c=mix(c,vec3(.15,.22,.24),smoothstep(.2,.62,rim));
+     c+=vec3(.8,.78,.69)*light+vec3(.97,1.,.97)*glint;
+     gl_FragColor=vec4(c,min(.97,.24+.46*rim+.85*glint+.36*light));
+    }`
+ }));
+ bead.visible=false;bead.renderOrder=4;scene.add(bead);
+
+ // The pool is anchored under the eye. Its long axis follows the line to
+ // the far hind hoof. Use the actual ground triangles at its uneven margin.
+ const centre=new T.Vector2(eye.x,eye.z);
+ const hit=new T.Vector2(end.x,end.z+dropRadius);
+ const level=.054;
+ const patch=new T.PlaneGeometry(13,13,112,112);
+ patch.rotateX(-Math.PI/2);patch.translate(centre.x,0,centre.y);
+ const vertices=patch.attributes.position;
+ for(let i=0;i<vertices.count;i++){
+   const x=vertices.getX(i),z=vertices.getZ(i);
+   vertices.setY(i,meshHeight(sn*x-cs*z,cs*x+sn*z));
+ }
+ const reflection=new T.WebGLRenderTarget(640,384);
+ const mirror=new T.Scene(),reflected=new T.Mesh(cow.geometry,cow.material);
+ mirror.add(reflected);
+ const reflectedCam=new T.PerspectiveCamera();
+ reflectedCam.matrixAutoUpdate=false;
+ const flip=new T.Matrix4().makeScale(1,-1,1);
+ const view=new T.Matrix4(),previous=new T.Matrix4(),invertY=new T.Vector3(1,-1,1);
+ const water={
+   centre:{value:centre},hit:{value:hit},size:{value:0},age:{value:0},level:{value:level},
+   image:{value:reflection.texture},gravel:U.gravel,clouds:U.clouds
+ };
+ const pool=new T.Mesh(patch,new T.ShaderMaterial({
+   uniforms:water,transparent:true,depthWrite:false,
+   vertexShader:`uniform vec2 centre;uniform float size,level;
+    varying vec2 local;varying vec4 screen;varying vec3 P;
+    void main(){
+     P=position;
+     vec2 d=P.xz-centre;
+     local=vec2(dot(d,vec2(.851,-.526)),dot(d,vec2(.526,.851)));
+     float r=length(local*vec2(1.,1.36));
+     float edge=smoothstep(.94,1.05,r/max(.01,size));
+     // Both hands and the near hoof rest at zero. The far hoof stands
+     // on a lower shelf. Keep only a shallow film over each sole.
+     P.y+=mix(level,.008,edge);
+     gl_Position=projectionMatrix*modelViewMatrix*vec4(P,1.);
+     // Reproject this lower contact point into the common mirror pass.
+     vec3 reflectedPoint=vec3(P.x,2.*level-P.y,P.z);
+     screen=projectionMatrix*modelViewMatrix*vec4(reflectedPoint,1.);
+    }`,
+   fragmentShader:`uniform sampler2D image,gravel,clouds;
+    uniform vec2 hit;uniform float age,size;
+    varying vec2 local;varying vec4 screen;varying vec3 P;
+    void main(){
+     vec2 q=local*vec2(1.,1.36);
+     float r=length(q);
+     if(r>size*1.16)discard;
+     vec2 d=q/max(.001,r);
+     vec3 grit=texture2D(gravel,P.xz*.23).rgb;
+     float shore=size*(1.+.031*sin(7.*d.x+4.*d.y)+.022*sin(13.*d.y-5.*d.x)
+                    +.017*sin(21.*d.x+13.*d.y)+.092*(grit.g-.38));
+     float edge=shore-r;
+     float aa=max(.005,fwidth(r)*.67);
+     float mask=smoothstep(-aa,aa,edge);
+     float distanceToHit=length(P.xz-hit);
+     float t=distanceToHit-age*min(.54,.32*size+.045);
+     float wave=sin(61.*t)*exp(-56.*t*t)*(1.-smoothstep(.18,2.4,age));
+     float ripple=sin(P.z*19.+3.*sin(P.x*5.7)+grit.r*9.)+.55*sin(P.z*49.+P.x*12.+grit.g*8.);
+     vec2 warp=vec2(.002,.006)*(ripple+1.7*wave)+vec2(.016*wave,.0);
+     vec3 V=normalize(cameraPosition-P);
+     vec2 uv=screen.xy/screen.w*vec2(.5,-.5)+.5;
+     vec4 cow=texture2D(image,uv+warp);
+     vec3 sky=texture2D(clouds,vec2(.52,.45)-V.xz*.38+warp).rgb;
+     vec3 c=mix(sky*vec3(.82,.95,1.),vec3(.24,.37,.42),.39);
+     c=mix(c,cow.rgb*.81,cow.a*.88);
+     float lip=1.-smoothstep(0.,.019+aa,edge);
+     c+=.021*ripple+.28*wave+.25*lip*sign(d.y);
+     c+=.33*exp(-110.*distanceToHit*distanceToHit)*(1.-smoothstep(.0,.48,age));
+     float alpha=.38+.35*pow(1.-max(0.,V.y),2.)+.21*lip+.19*abs(wave);
+     gl_FragColor=vec4(c,mask*min(.93,alpha)*(1.-smoothstep(21.,38.,distance(cameraPosition,P))));
+    }`
+ }));
+ pool.visible=false;pool.renderOrder=2;scene.add(pool);
+ function reflect(){
+   if(!pool.visible||cam.position.length()>46||water.size.value<.65)return;
+   cam.updateMatrixWorld();
+   view.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
+   if(previous.equals(view)&&flip.elements[13]===2*water.level.value)return;
+   previous.copy(view);
+   flip.setPosition(0,2*water.level.value,0);
+   // Reflect the camera, including its orientation, then undo the upside-down
+   // projection in the water shader. Cache this pass while the viewer rests.
+   reflectedCam.matrix.multiplyMatrices(flip,cam.matrixWorld).scale(invertY);
+   reflectedCam.matrixWorldNeedsUpdate=true;
+   reflectedCam.projectionMatrix.copy(cam.projectionMatrix);
+   // Mirror the vertical lens shift too for off-centre close-ups.
+   reflectedCam.projectionMatrix.elements[9]*=-1;
+   reflectedCam.projectionMatrixInverse.copy(reflectedCam.projectionMatrix).invert();
+   const target=renderer.getRenderTarget(),alpha=renderer.getClearAlpha();
+   renderer.setRenderTarget(reflection);
+   renderer.setClearAlpha(0);
+   renderer.render(mirror,reflectedCam);
+   renderer.setClearAlpha(alpha);
+   renderer.setRenderTarget(target);
+ }
+ function radius(n){
+   // Nearly constant area per drop, with an initial wet spot on dry earth.
+   return n<=0?0:Math.sqrt(.033+(5.56**2-.033)*Math.min(1,n/capacity));
+ }
+ function render(age,count,priorCount){
+   const growth=smooth(0,form,age),slide=smooth(form,release,age);
+   const air=clamp((age-release)/fall,0,1);
+   bead.visible=age>=0&&age<impact;
+   if(bead.visible){
+     const radius=dropRadius*growth;
+     bead.scale.set(radius*(1-.19*air),radius*(1.12+.36*slide+.54*air),radius*(.71+.29*slide));
+     face.getPointAt(startOfSlide+(1-startOfSlide)*slide,bead.position);
+     bead.position.y+=anchorOffset*(1-slide);
+     if(age<form)bead.position.lerp(eye,1-growth);
+     bead.position.z+=radius*(.37+.63*smooth(.75,1,slide));
+     bead.position.y-=(end.y-dropRadius*2.02-(priorCount?water.level.value:0))*air*air;
+   }
+   trace.set(bead.position.y,smooth(form,form+.45,age)*(1-smooth(release,impact+1.45,age)));
+   const landed=age>=impact;
+   const r=radius(count),prior=radius(priorCount);
+   water.age.value=landed?age-impact:10;
+   water.size.value=landed?prior+(r-prior)*smooth(impact,impact+1.45,age):r;
+   water.level.value=level*Math.min(1,.14+.2*water.size.value);
+   pool.visible=water.size.value>0;
+ }
+ let previousTime=null,clock=0,next=null,start=null,count=0,priorCount=0,landed=false;
+ let lastRender=-1;
+ const ui=$('worldUI');
+ let watchedSince=null;
+ function revealControls(){
+   watchedSince=null;
+   ui.classList.remove('watching');
+ }
+ for(const type of ['pointermove','pointerdown','keydown','wheel'])
+   document.addEventListener(type,revealControls,{capture:true,passive:true});
+ function pause(){previousTime=null}
+ function restart(){
+   pause();revealControls();next=start=null;
+   render(rest,count,count);
+ }
+ document.addEventListener('visibilitychange',pause);
+ function tick(now,idle){
+   if(document.hidden){pause();return false}
+   if(previousTime!==null)clock+=Math.max(0,now-previousTime)/1000;
+   previousTime=now;
+   if(!idle){
+     if(watchedSince!==null)revealControls();
+     next=null;
+   }else{
+     if(watchedSince===null)watchedSince=clock;
+     if(clock-watchedSince>=3&&!ui.classList.contains('watching'))ui.classList.add('watching');
+     if(next===null)next=Math.max(clock+delay,start===null?0:start+period);
+   }
+   if(next!==null&&clock>=next){
+     // Account for missed frames without queuing animations or timers.
+     const skipped=Math.floor((clock-next)/period);
+     count=Math.min(capacity,count+skipped+Number(start!==null&&!landed));
+     priorCount=count;
+     start=next+skipped*period;next=start+period;landed=false;
+   }
+   if(start===null)return false;
+   const age=clock-start;
+   // Keep a long still viewing light on the GPU. The short free fall runs
+   // at the display's refresh rate, the slow cheek and ripples at 24 fps.
+   if(idle&&(age<release||age>impact)&&age<rest&&clock-lastRender<1/24)return false;
+   lastRender=clock;
+   if(!landed&&age>=impact){count=Math.min(capacity,count+1);landed=true}
+   render(age,count,priorCount);
+   if(age>=rest)start=null;
+   return true;
+ }
+ return {tick,pause,restart,reflect};
+}
+
 function draw(now){
  const dt=Math.max(0,Math.min(.14,(now-last)/1000));last=now;requestAnimationFrame(draw);if(preparing&&!dirty)return;
- if($('stations').open||$('guide').open||!$('compare').hidden)return;
+ if($('stations').open||$('guide').open||!$('compare').hidden){tears.pause();return}
  if(move){
  move.t+=dt/move.dur;
+ // Carry fractional frames across the orbit's waypoints, including its exit.
  if(tour&&circling(move.start)&&move.t>=1){
    const remainder=(move.t-1)*move.dur;
    curr=move.to.slice();jump(index+1,true);
@@ -1217,6 +1455,7 @@ function draw(now){
  translate(s*(press('KeyD','ArrowRight')-press('KeyA','ArrowLeft')+joy[0]),0,s*(press('KeyW','ArrowUp')-press('KeyS','ArrowDown')-joy[1]));
  curr[1]+=s*(press('KeyE')-press('KeyQ'));curr[5]+=dt*(press('KeyZ')-press('KeyX'));
  }
+ if(tears.tick(now,index===0&&!tour&&!move&&!suspended&&!preparing&&modelReady))dirty=true;
  if(!dirty)return;
  dirty=false;
  const [s,r]=[clamp(curr[0]*sn-curr[2]*cs,-43,299),clamp(curr[0]*cs+curr[2]*sn,-49,49)];
@@ -1224,7 +1463,7 @@ function draw(now){
  curr[4]=clamp(curr[4],-1.55,1.55);
  cam.position.set(...curr.slice(0,3));cam.rotation.set(curr[4],-curr[3],curr[5],'YXZ');
  cam.fov=cameraFov(curr[6],s,cam.aspect);
- cam.updateProjectionMatrix();updateWorld();renderer.render(scene,cam);
+ cam.updateProjectionMatrix();updateWorld();tears.reflect();renderer.render(scene,cam);
 }
 async function init(){
  async function mesh(url){
@@ -1266,15 +1505,15 @@ function scheduleEntry(){
  progress=countdown.querySelector('i').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:4000,fill:'forwards'});
  deadline=setTimeout(firstView,4000);
 }
-function firstView(){dissolveOriginal();
+function firstView(){tears?.restart();dissolveOriginal();
  autoEnter=false;cancelEntry();fingers.clear();
  curr=stops[0].slice(1);index=0;suspended=null;move=null;tour=false;keys.clear();joy=[0,0];pointers.clear();
  dirty=true;pose();$('hint').style.opacity=1;
  artwork.hidden=true;$('worldUI').inert=false;
  if(backGallery.parentElement===artwork)titleBar.prepend(backGallery);
- returnWorld.blur();scheduleTour();
+ returnWorld.blur();
 }
-function showOriginal(fromGallery){
+function showOriginal(fromGallery){tears?.pause();
  autoEnter=fromGallery;keys.clear();move=null;tour=false;fingers.clear();dragged=false;
  $('worldUI').inert=true;artwork.hidden=false;
  if(!backGallery.hidden)artwork.append(backGallery);
@@ -1394,7 +1633,7 @@ window.addEventListener('keydown',e=>{
 // is paused while the menu is visible. Cross-fade on non-adjacent jumps.
 const stations=$('stations'),label=$('pose');
 function showStations(){
-  cancelTourStart();keys.clear();
+  keys.clear();
   const rows=$('chapters');
   rows.replaceChildren();
   for(const [i,view] of stops.entries()){
@@ -1427,41 +1666,20 @@ stations.addEventListener('click',e=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)stations.close()
 });
 
-// Only the initial, visible 3D view can start a tour on its own.
 let preparing=host?.dataset.view==='pending';
-let modelReady=false, tourTimer, tourPending=true;
-function cancelTourStart(){
- clearTimeout(tourTimer);
- tourPending=false;
-}
-function scheduleTour(){
- clearTimeout(tourTimer);
- if(preparing||!modelReady||!tourPending||!artwork.hidden||document.hidden||reduced.matches)return;
- tourTimer=setTimeout(()=>{
-   if(document.hidden||!artwork.hidden||$('guide').open||!tourPending||reduced.matches)return;
-   cancelTourStart();
-   if(!move&&!tour&&index===0)toggle();
- },5000);
-}
-for(const type of ['pointerdown','keydown','wheel','click']){
- document.addEventListener(type,()=>{
-   if(!preparing&&artwork.hidden)cancelTourStart();
- },{capture:true,passive:true});
-}
-document.addEventListener('visibilitychange',scheduleTour);
-window.addEventListener('pagehide',()=>clearTimeout(tourTimer));
+let modelReady=false;
 // The click can arrive before this script, during init, or after the first render.
 function enterWorld(){
  preparing=false;
  if(host?.dataset.view==='original'||location.hash==='#original')showOriginal(true);
  if(modelReady){
-   dirty=true;scheduleTour();
+   dirty=true;
  }
 }
 if(preparing)host.addEventListener('enterWorld',enterWorld,{once:true});
 else enterWorld();
 init().then(()=>{
- modelReady=true;scheduleTour();
+ modelReady=true;
 }).catch(err=>{
  console.error(err);cancelEntry();
  if(preparing){host.dispatchEvent(new Event('worldFailed'));return}
