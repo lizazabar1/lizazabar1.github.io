@@ -49,6 +49,7 @@ nav button,#returnWorld{min-width:0;width:var(--control);height:var(--control);f
 #home{margin:0 3px}#bar span.line{height:24px;width:1px;background:#fff3}
 #hint{font-size:14px;text-shadow:0 1px 5px #000,0 0 12px #000;white-space:nowrap;transition:opacity .6s}
 #compare{background:#10181b;z-index:4;display:flex;justify-content:center;align-items:center;overflow:hidden;cursor:pointer}
+#compare #backGallery{position:fixed;top:var(--top);inset-inline-start:var(--start);margin:0}
 #compare img{height:94%;width:95%;object-fit:contain;pointer-events:none}
 #countdown{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));font-size:14px;padding:10px 18px;overflow:hidden;pointer-events:none;background:#10191deb}
 #countdown i{position:absolute;bottom:0;right:0;width:100%;height:2px;background:#f4dbad;transform-origin:right}
@@ -144,9 +145,9 @@ small{color:#d4c9b3;display:block;margin:18px 0;font-size:14px;line-height:1.55}
 <div id="compare" hidden><img alt="מעל הרי ירושלים, ליזה ליטבק זברסקי, 2025" src="/images/fall%2025.jpg"><button id="returnWorld" class="glass" data-icon="x">חזרה למרחב</button><span id="countdown" class="glass" hidden>כניסה למרחב בעוד 4 שניות<i></i></span></div>
 <canvas id="gem" width="102" height="102" aria-hidden="true" hidden></canvas>
 <dialog id="guide"><h2>לנוע בתוך הציור</h2>
-<p class="desktopHelp">גררו כדי להביט סביב. גלגלו כדי להתקדם או לסגת. לחיצה כפולה על דמות מקרבת אתכם אליה.</p>
+<p class="desktopHelp">גררו כדי להביט סביב. גלגלו כדי להתקדם או לסגת. בתנועה חופשית לחצו פעמיים על דמות כדי לראות אותה מלפנים.</p>
 <p class="desktopHelp">השתמשו בחצים או ב־<bdi>W A S D</bdi> כדי לנוע. <bdi>E / Q</bdi> לעלייה ולירידה, <bdi>Z / X</bdi> להטיית המבט ו־<bdi>R</bdi> לחזרה להתחלה. אפשר גם לגרור בלחצן הימני לתנועה הצידה ולגובה.</p>
-<p>במסך מגע גררו את העיגול לתנועה, החליקו כדי להסתכל וצבטו בשתי אצבעות כדי לשנות מרחק.</p>
+<p>במסך מגע גררו את העיגול לתנועה, החליקו כדי להסתכל וצבטו בשתי אצבעות כדי לשנות מרחק. בתנועה חופשית הקישו פעמיים על דמות כדי לראות אותה מלפנים.</p>
 <small>מחקר תלת־ממדי על פי ציור של ליזה ליטבק זברסקי. נפחי הדמויות משוערים. הנוף שמעבר למסגרת והשטחים המוסתרים הושלמו בעזרת בינה מלאכותית.</small>
 <fieldset id="finish"><legend>גב הדמויות</legend><label><input type="radio" name="material" value="stone" checked>אבן בהירה</label><label><input type="radio" name="material" value="graphite">גרפיט מקורי</label></fieldset>
 <button id="ok">חזרה למרחב</button></dialog>
@@ -390,12 +391,86 @@ stage.onpointermove=e=>{
 };
 stage.onpointercancel=stage.onlostpointercapture=stage.onpointerup=e=>pointers.delete(e.pointerId);
 stage.addEventListener('wheel',e=>{e.preventDefault();free();translate(0,0,clamp(-e.deltaY*(e.deltaMode?.15:.0045),-1.1,1.1))},{passive:false});
-stage.ondblclick=e=>{
+// Jerusalem figure navigation
+function frontView(mesh){
+ // All reliefs were painted looking down -Z. Both shells share this axis,
+ // even when the ray hit the rim, an outstretched hand or the stone back.
+ const g=mesh.geometry;
+ if(!g.boundingBox)g.computeBoundingBox();
+ const box=g.boundingBox,center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
+ const aspect=Math.max(.765,cam.aspect);
+ // The embrace is seen between the two black wings. Frame it from the
+ // original sightline so that the foreground bird stays below the faces.
+ if(mesh===objects[9])return [-.08,-.08,-.65,-.113,-.208,0,Math.max(41,35/aspect)];
+ const span=Math.max(size.x/(.82*aspect),size.y/.72);
+ const z=center.z+span*1.08+size.z*.2;
+ const p=g.attributes.position;
+ let x=center.x,y=center.y,half;
+ // Fit actual projected vertices rather than the corners of a box.
+ for(let pass=0;pass<3;pass++){
+   let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;
+   for(let i=0;i<p.count;i++){
+     const depth=z-p.getZ(i),u=(p.getX(i)-x)/depth,v=(p.getY(i)-y)/depth;
+     left=Math.min(left,u);right=Math.max(right,u);
+     bottom=Math.min(bottom,v);top=Math.max(top,v);
+   }
+   if(pass<2){
+     x+=(left+right)*.5*(z-box.max.z);
+     y+=(bottom+top)*.5*(z-box.max.z);
+   }else half=Math.max(Math.max(right,-left)/(.82*aspect),Math.max(top,-bottom)/.72);
+ }
+ return [x,y,z,0,0,0,2*Math.atan(half)/deg];
+}
+function faceFigure(mesh){
+ const to=frontView(mesh),from=[...curr];
+ const center=mesh.geometry.boundingBox.getCenter(new T.Vector3());
+ const dx=from[0]-center.x,dz=from[2]-center.z;
+ const angle=Math.atan2(dx,dz),radius=Math.hypot(dx,dz);
+ const endAngle=Math.atan2(to[0]-center.x,to[2]-center.z);
+ const endRadius=Math.hypot(to[0]-center.x,to[2]-center.z);
+ const turn=Math.PI*2;
+ // Follow the shorter arc around the figure instead of flying through it.
+ const arc=endAngle-angle-turn*Math.round((endAngle-angle)/turn);
+ to[3]+=turn*Math.round((from[3]-arc-to[3])/turn);
+ to[5]=turn*Math.round(from[5]/turn);
+ const focus=u=>{
+   const v=from.map((a,i)=>a+(to[i]-a)*u);
+   const a=angle+arc*u,r=radius+(endRadius-radius)*u;
+   v[0]=center.x+r*Math.sin(a);
+   v[2]=center.z+r*Math.cos(a);
+   return v;
+ };
+ free();
+ move={t:0,from,to,focus,dur:1.55+Math.abs(arc)*.55};
+}
+function pickFigure(e){
+ if(tour)return;
  const ray=new T.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-2*e.clientY/innerHeight},cam);
  const hit=ray.intersectObjects(objects)[0];if(!hit)return;
- const aim=ray.ray.direction,pos=cam.position.clone().addScaledVector(aim,Math.max(0,hit.distance-2.45));
- free();let yaw=Math.atan2(aim.x,-aim.z);yaw+=Math.round((curr[3]-yaw)/(2*Math.PI))*Math.PI*2;
- move={t:0,from:[...curr],to:[...pos.toArray(),yaw,Math.asin(aim.y),0,54],dur:1.65}
+ faceFigure(hit.object);
+}
+// Handle double taps explicitly: touch-action:none suppresses native double
+// clicks on some phones. A drag or a pinch must never count as a tap.
+let pressPoint=null,lastTap=null;
+stage.addEventListener('pointerdown',e=>{
+ pressPoint=e.pointerType==='touch'&&pointers.size===1?e:null;
+ if(!pressPoint)lastTap=null;
+});
+stage.addEventListener('pointermove',e=>{
+ if(pressPoint&&Math.hypot(e.clientX-pressPoint.clientX,e.clientY-pressPoint.clientY)>10)pressPoint=lastTap=null;
+});
+stage.addEventListener('pointerup',e=>{
+ if(!pressPoint||e.pointerId!==pressPoint.pointerId)return;
+ const near=(a,b,max)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)<max;
+ const tap=e.timeStamp-pressPoint.timeStamp<320&&near(e,pressPoint,10);
+ pressPoint=null;
+ if(tap&&lastTap&&e.timeStamp-lastTap.timeStamp<380&&near(e,lastTap,28)){
+   lastTap=null;pickFigure(e);
+ }else lastTap=tap?e:null;
+});
+stage.addEventListener('pointercancel',()=>{pressPoint=lastTap=null});
+stage.ondblclick=e=>{
+ if(e.pointerType!=='touch'&&!e.sourceCapabilities?.firesTouchEvents)pickFigure(e);
 };
 const stick=$('stick');
 function steer(e){const r=stick.getBoundingClientRect();let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,travel=(r.width-stick.firstChild.offsetWidth)/2-1,k=Math.max(travel,Math.hypot(x,y));joy=[x/k,y/k];stick.firstChild.style.transform='translate('+joy[0]*travel+'px,'+joy[1]*travel+'px)'}
@@ -445,7 +520,7 @@ function draw(now){
  if($('guide').open||!$('compare').hidden)return;
  if(move){
  move.t+=dt/move.dur;let u=Math.min(1,move.t);u=u*u*(3-2*u);
- curr=move.from.map((v,i)=>v+(move.to[i]-v)*u+((move.curve||[])[i]||0)*Math.sin(u*Math.PI));dirty=true;
+ curr=move.focus?move.focus(u):move.from.map((v,i)=>v+(move.to[i]-v)*u+((move.curve||[])[i]||0)*Math.sin(u*Math.PI));dirty=true;
  if(move.t>=1+(tour&&index===8?1.9/move.dur:0)){
    const complete=move.returning;move=null;
    if(tour&&!complete)jump((index+1)%stops.length,true);
@@ -478,6 +553,7 @@ async function init(){
 }
 // The original artwork is a separate viewing state shared by both offline pages.
 const artwork=$('compare'),countdown=$('countdown'),returnWorld=$('returnWorld');
+const backGallery=$('backGallery'),titleBar=backGallery.parentElement;
 artwork.setAttribute('role','dialog');
 artwork.setAttribute('aria-modal','true');
 artwork.setAttribute('aria-label','הציור המקורי');
@@ -488,6 +564,13 @@ function cancelEntry(){
  clearTimeout(deadline);
  progress?.cancel();progress=null;countdown.hidden=true;
 }
+// The exit belongs to the active surface. Never treat its click as an
+// instruction to enter the model, even if the image is zoomed or timed.
+backGallery.addEventListener('click',e=>{
+ if(artwork.hidden)return;
+ e.stopPropagation();
+ autoEnter=false;cancelEntry();
+});
 function scheduleEntry(){
  cancelEntry();
  if(!autoEnter||artwork.hidden||fingers.size)return;
@@ -500,11 +583,13 @@ function firstView(){
  curr=stops[0].slice(1);index=0;move=null;tour=false;keys.clear();joy=[0,0];pointers.clear();
  dirty=true;pose();$('hint').style.opacity=1;
  artwork.hidden=true;$('worldUI').inert=false;
+ if(backGallery.parentElement===artwork)titleBar.prepend(backGallery);
  returnWorld.blur();scheduleTour();
 }
 function showOriginal(fromGallery){
  autoEnter=fromGallery;keys.clear();move=null;tour=false;fingers.clear();dragged=false;
  $('worldUI').inert=true;artwork.hidden=false;
+ if(!backGallery.hidden)artwork.append(backGallery);
  returnWorld.textContent=fromGallery?'כניסה למרחב':'חזרה למרחב';
  returnWorld.setAttribute('data-mode',fromGallery?'enter':'return');
  returnWorld.setAttribute('aria-label',returnWorld.textContent);
@@ -541,7 +626,7 @@ function measureArt(){
 }
 let press;
 artwork.onpointerdown=e=>{
- if(e.button!==0||returnWorld.contains(e.target))return;
+ if(e.button!==0||returnWorld.contains(e.target)||backGallery.contains(e.target))return;
  cancelEntry();artwork.setPointerCapture(e.pointerId);
  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  dragged=fingers.size>1;press=measureArt();

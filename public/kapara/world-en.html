@@ -49,6 +49,7 @@ nav button,#returnWorld{min-width:0;width:var(--control);height:var(--control);f
 #home{margin:0 3px}#bar span.line{height:24px;width:1px;background:#fff3}
 #hint{font-size:14px;text-shadow:0 1px 5px #000,0 0 12px #000;white-space:nowrap;transition:opacity .6s}
 #compare{background:#10181b;z-index:4;display:flex;justify-content:center;align-items:center;overflow:hidden;cursor:pointer}
+#compare #backGallery{position:fixed;top:var(--top);inset-inline-start:var(--start);margin:0}
 #compare img{height:94%;width:95%;object-fit:contain;pointer-events:none}
 #countdown{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));font-size:14px;padding:10px 18px;overflow:hidden;pointer-events:none;background:#10191deb}
 #countdown i{position:absolute;bottom:0;right:0;width:100%;height:2px;background:#f4dbad;transform-origin:right}
@@ -1153,6 +1154,7 @@ async function init(){
 }
 // The original artwork is a separate viewing state shared by both offline pages.
 const artwork=$('compare'),countdown=$('countdown'),returnWorld=$('returnWorld');
+const backGallery=$('backGallery'),titleBar=backGallery.parentElement;
 artwork.setAttribute('role','dialog');
 artwork.setAttribute('aria-modal','true');
 artwork.setAttribute('aria-label','Original painting');
@@ -1163,6 +1165,13 @@ function cancelEntry(){
  clearTimeout(deadline);
  progress?.cancel();progress=null;countdown.hidden=true;
 }
+// The exit belongs to the active surface. Never treat its click as an
+// instruction to enter the model, even if the image is zoomed or timed.
+backGallery.addEventListener('click',e=>{
+ if(artwork.hidden)return;
+ e.stopPropagation();
+ autoEnter=false;cancelEntry();
+});
 function scheduleEntry(){
  cancelEntry();
  if(!autoEnter||artwork.hidden||fingers.size)return;
@@ -1175,11 +1184,13 @@ function firstView(){dissolveOriginal();
  curr=stops[0].slice(1);index=0;suspended=null;move=null;tour=false;keys.clear();joy=[0,0];pointers.clear();
  dirty=true;pose();$('hint').style.opacity=1;
  artwork.hidden=true;$('worldUI').inert=false;
+ if(backGallery.parentElement===artwork)titleBar.prepend(backGallery);
  returnWorld.blur();scheduleTour();
 }
 function showOriginal(fromGallery){
  autoEnter=fromGallery;keys.clear();move=null;tour=false;fingers.clear();dragged=false;
  $('worldUI').inert=true;artwork.hidden=false;
+ if(!backGallery.hidden)artwork.append(backGallery);
  returnWorld.textContent=fromGallery?'Enter scene':'Back to scene';
  returnWorld.setAttribute('data-mode',fromGallery?'enter':'return');
  returnWorld.setAttribute('aria-label',returnWorld.textContent);
@@ -1216,7 +1227,7 @@ function measureArt(){
 }
 let press;
 artwork.onpointerdown=e=>{
- if(e.button!==0||returnWorld.contains(e.target))return;
+ if(e.button!==0||returnWorld.contains(e.target)||backGallery.contains(e.target))return;
  cancelEntry();artwork.setPointerCapture(e.pointerId);
  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  dragged=fingers.size>1;press=measureArt();
